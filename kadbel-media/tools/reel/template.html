@@ -33,13 +33,13 @@ function render(t){let h='';
  // SCENE 2 count 2.0-~6.0
  else if(t<2.0+COUNTLEN+0.3){const u=t-COUNT0, up=EB(P(u,0,.45));
   const k=E(P(u,.7,1.3)),z=1,ox=0,oy=0;
-  let tap='';const taps=C.taps?C.taps.map(x=>x[2]):[1.0,1.65,2.33,3.05];for(const tt of taps){const q=P(u,tt,tt+.35);if(q>0&&q<1){const j=taps.indexOf(tt),ys=C.taps?C.taps[j][1]:[722,912,1072,1228][j],xs=C.taps?C.taps[j][0]:616;tap+=`<div class="tap" style="left:${xs}px;top:${ys}px;transform:scale(${.6+q});opacity:${1-q}"></div>`}}
+  let tap='';const taps=C.taps?C.taps.map(x=>x[2]):[1.0,1.65,2.33,3.05];for(const tt of taps){const q=P(u,tt,tt+.35);if(q>0&&q<1){const j=taps.indexOf(tt),ys=C.taps?C.taps[j][1]:[771,917,1112,1304][j],xs=C.taps?C.taps[j][0]:615;tap+=`<div class="tap" style="left:${xs}px;top:${ys}px;transform:scale(${.6+q});opacity:${1-q}"></div>`}}
   h+=`<div id="phone" style="transform:translateY(${(1-up)*1400}px) rotate(${(1-up)*-8}deg)"><div id="cam" style="transform:translate(${ox}px,${oy}px) scale(${z})"><img src="screens/${countImg(u)}">${tap}</div></div>`;
   const cp=EB(P(u,.2,.55));h+=`<div class="cap" style="transform:scale(${cp});opacity:${cl(cp)}">${C.cap1[0]}<br><span class="chip">${C.cap1[1]}</span></div>`;
   const w=P(t,2.0+COUNTLEN,2.0+COUNTLEN+.3); if(w>0)h+=`<div style="position:absolute;inset:0;background:#F97316;transform:translateX(${(1-E(w))*1080}px)"></div>`}
  // SCENE 3 report
  else if(t<9.0){const s0=2.3+COUNTLEN,u=t-s0;const sw=E(P(u,0,.3));
-  const k=E(P(u,.5,1.2)),z=1,ox=0,oy=-120*k;
+  const k=E(P(u,.5,1.2)),z=1,ox=0,oy=0;
   const pulse=u>1.2?(0.6+0.4*Math.abs(Math.sin((u-1.2)*6))):0;
   h+=`<div style="position:absolute;inset:0;background:#F97316;transform:translateX(${-sw*1080}px)"></div>`;
   h+=`<div id="phone" style="transform:translateX(${(1-sw)*1080}px)"><div id="cam" style="transform:translate(${ox}px,${oy}px) scale(${z})"><img src="screens/${C.s3}">${C.hl?`<div class="hl" style="left:${C.hl[0]}px;top:${C.hl[1]}px;width:${C.hl[2]}px;height:${C.hl[3]}px;opacity:${pulse}"></div>`:""}</div></div>`;
