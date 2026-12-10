@@ -26,5 +26,5 @@ with sync_playwright() as pw:
   for i in range(375):
     pg.evaluate(f'render({i/30})');ff.stdin.write(pg.screenshot(type='jpeg',quality=92))
   ff.stdin.close();ff.wait()
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',tmp,'-ss','82.9','-t','12.5','-i',os.path.join(HERE,'music-mixkit-738.mp3'),'-map','0:v','-map','1:a','-c:v','copy','-af','afade=t=in:d=0.05,afade=t=out:st=11.6:d=0.9,volume=0.9','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',tmp,'-ss','29.85','-t','12.5','-i',os.path.join(HERE,'music-mixkit-371.mp3'),'-map','0:v','-map','1:a','-c:v','copy','-af','afade=t=in:d=0.05,afade=t=out:st=11.6:d=0.9,volume=0.9','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],check=True)
 os.remove(tmp);print(out)
