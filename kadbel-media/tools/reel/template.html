@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(Inter-Black.otf)}@font-face{font-family:IBo;src:url(Inter-Bold.otf)}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0A0A}
+#st{position:absolute;inset:0;overflow:hidden;background:#0A0A0A}
+.full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.w{font-family:IB;color:#fff;font-size:190px;line-height:1;letter-spacing:-6px;display:block;text-align:center}
+.o{color:#F97316}
+#phone{position:absolute;left:119px;top:330px;width:842px;height:1497px;border-radius:64px;overflow:hidden;box-shadow:0 0 0 14px #262626,0 40px 120px rgba(249,115,22,.25)}
+#phone img{position:absolute;left:0;top:0;width:842px;height:1497px}
+#cam{position:absolute;inset:0;transform-origin:0 0}
+.cap{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:IB;font-size:92px;color:#fff;letter-spacing:-3px;line-height:1.05}
+.chip{display:inline-block;background:#F97316;color:#0A0A0A;padding:6px 26px;border-radius:18px}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;border:8px solid #F97316;margin:-45px 0 0 -45px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hl{position:absolute;border:10px solid #F97316;border-radius:26px}
+</style></head><body><div id="st"></div><script>
+const S=document.getElementById('st');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),E=t=>1-Math.pow(1-cl(t),3),EB=t=>{t=cl(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},P=(t,a,b)=>cl((t-a)/(b-a));
+const seq=[[0,1.0],[1,.25],[2,.18],[3,.3],[4,.22],[5,.18],[6,.3],[7,.22],[8,.15],[9,.15],[10,.3],[11,.22],[12,.18],[13,.3],[14,.5]];
+const pad=n=>String(n).padStart(4,'0')+'.png';
+const C=Object.assign({hook:[['WHERE',0],['DID',0],['€68',1],['GO?',0]],num:68,cap1:['Count on your','phone.'],cap2:['See what went','missing. In €.'],s3:'0016.png',hl:[36,468,770,132],words:['Waste.','Expiry.','Orders.'],s2:null,taps:null},window.CFG||{});
+function countImg(u){if(C.s2){let a=0;for(const [f,d] of C.s2){a+=d;if(u<a)return f}return C.s2[C.s2.length-1][0]}let a=0;for(const [i,d] of seq){a+=d;if(u<a)return pad(i)}return pad(14)}
+const COUNT0=2.0,COUNTLEN=4.45;
+function render(t){let h='';
+ // SCENE 1 hook 0-2.0: words slam in
+ if(t<2.0){const words=C.hook.map((h,i)=>[h[0],[0,.28,.56,.95][i]??i*.3,h[1]?'o':'']);
+  h+='<div class="full">';for(const [w,s,c] of words){const p=P(t,s,s+.22);if(p<=0)continue;let txt=w;
+   if(c&&/\d/.test(w)&&C.num){txt=w.replace(/\d+/,Math.round(C.num*E(P(t,s,s+.4))))}
+   const sc=1+ (1-EB(p))*1.2, sh=(t-s<.12)?(Math.sin(t*180)*10):0;
+   h+=`<span class="w ${c||''}" style="font-size:${c?300:190}px;transform:translate(${sh}px,0) scale(${sc});opacity:${cl(p*3)}">${txt}</span>`}
+  h+='</div>'; const fo=P(t,1.75,2.0); if(fo>0)h+=`<div id="flash" style="opacity:${fo*0.9}"></div>`}
+ // SCENE 2 count 2.0-~6.0
+ else if(t<2.0+COUNTLEN+0.3){const u=t-COUNT0, up=EB(P(u,0,.45));
+  const k=E(P(u,.7,1.3)),z=1,ox=0,oy=0;
+  let tap='';const taps=C.taps?C.taps.map(x=>x[2]):[1.0,1.65,2.33,3.05];for(const tt of taps){const q=P(u,tt,tt+.35);if(q>0&&q<1){const j=taps.indexOf(tt),ys=C.taps?C.taps[j][1]:[722,912,1072,1228][j],xs=C.taps?C.taps[j][0]:616;tap+=`<div class="tap" style="left:${xs}px;top:${ys}px;transform:scale(${.6+q});opacity:${1-q}"></div>`}}
+  h+=`<div id="phone" style="transform:translateY(${(1-up)*1400}px) rotate(${(1-up)*-8}deg)"><div id="cam" style="transform:translate(${ox}px,${oy}px) scale(${z})"><img src="screens/${countImg(u)}">${tap}</div></div>`;
+  const cp=EB(P(u,.2,.55));h+=`<div class="cap" style="transform:scale(${cp});opacity:${cl(cp)}">${C.cap1[0]}<br><span class="chip">${C.cap1[1]}</span></div>`;
+  const w=P(t,2.0+COUNTLEN,2.0+COUNTLEN+.3); if(w>0)h+=`<div style="position:absolute;inset:0;background:#F97316;transform:translateX(${(1-E(w))*1080}px)"></div>`}
+ // SCENE 3 report
+ else if(t<9.0){const s0=2.3+COUNTLEN,u=t-s0;const sw=E(P(u,0,.3));
+  const k=E(P(u,.5,1.2)),z=1,ox=0,oy=-120*k;
+  const pulse=u>1.2?(0.6+0.4*Math.abs(Math.sin((u-1.2)*6))):0;
+  h+=`<div style="position:absolute;inset:0;background:#F97316;transform:translateX(${-sw*1080}px)"></div>`;
+  h+=`<div id="phone" style="transform:translateX(${(1-sw)*1080}px)"><div id="cam" style="transform:translate(${ox}px,${oy}px) scale(${z})"><img src="screens/${C.s3}">${C.hl?`<div class="hl" style="left:${C.hl[0]}px;top:${C.hl[1]}px;width:${C.hl[2]}px;height:${C.hl[3]}px;opacity:${pulse}"></div>`:""}</div></div>`;
+  const cp=EB(P(u,.25,.6));h+=`<div class="cap" style="transform:scale(${cp});opacity:${cl(cp)}">${C.cap2[0]}<br><span class="chip">${C.cap2[1]}</span></div>`}
+ // SCENE 4 rapid words 9.0-10.5
+ else if(t<10.5){const ws=[[C.words[0],'#F97316','#0A0A0A'],[C.words[1],'#0A0A0A','#fff'],[C.words[2],'#fff','#0A0A0A']];const i=Math.min(2,Math.floor((t-9)/.5)),u=(t-9)-i*.5;const [w,bg,fg]=ws[i];
+  h+=`<div class="big" style="background:${bg}"><span class="w" style="font-size:170px;color:${fg};transform:scale(${1+ (1-E(P(u,0,.18)))*.35}) rotate(${(1-E(P(u,0,.2)))*-6}deg)">${w}</span></div>`}
+ // SCENE 5 end
+ else {const u=t-10.5;const lp=EB(P(u,0,.4)),a=EB(P(u,.25,.6)),b=EB(P(u,.45,.8)),pul=1+0.05*Math.sin(u*8);
+  h+=`<div class="full"><img src="logo.png" style="width:240px;transform:scale(${lp})"><div style="height:60px"></div><span class="w" style="font-size:150px;transform:scale(${a})">Message</span><span class="w o" style="font-size:210px;transform:scale(${b*pul})">STOCK</span><div style="height:50px"></div><span style="font-family:IBo;font-size:58px;color:#D6D3D1;opacity:${cl(P(u,.7,1))}">Free for 30 days · @get.kadbel</span></div>`}
+ S.innerHTML=h}
+window.render=render;
+</script></body></html>

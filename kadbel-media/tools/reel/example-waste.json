@@ -1,0 +1,6 @@
+{"hook":[["BINNING",0],["€40",1],["A",0],["WEEK?",0]],"num":40,
+ "cap1":["Log waste in","3 seconds."],
+ "s2":[["dashboard.png",1.0],["waste-dialog.png",1.4],["waste-filled.png",2.05]],
+ "taps":[[110,355,0.85],[450,760,2.2],[600,1180,3.3]],
+ "cap2":["See where the","money goes."],"s3":"0016.png","hl":[36,468,770,132],
+ "words":["Waste.","Reason.","Fixed."]}
