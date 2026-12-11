@@ -1,7 +1,7 @@
 {
- "version": "2.9.13",
- "url": "https://raw.githubusercontent.com/savvassoteriou223/Personal-Projects/main/kadbel-updates/kadbel-2.9.13.kup",
- "sha256": "dddb1645f23a5ed9e050aeca77e4e5084cf3f83a7281a9d8427a81937d54065e",
- "built": "2026-12-11T11:18:32.573Z",
- "urgent": true
+ "version": "2.9.14",
+ "url": "https://raw.githubusercontent.com/savvassoteriou223/Personal-Projects/main/kadbel-updates/kadbel-2.9.14.kup",
+ "sha256": "ec6becfbc0ec9288b384972130043bd64e32ffe2daa777e2694b823499b142e8",
+ "built": "2026-12-11T15:20:55.841Z",
+ "urgent": false
 }
