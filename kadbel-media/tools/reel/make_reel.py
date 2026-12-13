@@ -9,6 +9,8 @@ config.json keys (all optional, defaults = the "WHERE DID €68 GO?" stock count
   cap2:  caption over scene 3
   s3:    screen file for scene 3; hl: [left, top, width, height] pulsing orange box in phone pixels, or null
   words: 3 short words for the fast colour-flash cuts
+  music: audio file relative to this folder (default music-mixkit-872.mp3); music_start: seconds into it (default 55.68 for the Mixkit track, else 0).
+         Use a different track every day: music/*.wav are original tracks made with make_music.py (styles: house funk trap disco lofi synthwave afro).
 Screens live in screens/. Needs: pip install playwright --break-system-packages; python3 -m playwright install chromium; ffmpeg; numpy.
 """
 import sys,os,json,subprocess
@@ -26,5 +28,5 @@ with sync_playwright() as pw:
   for i in range(375):
     pg.evaluate(f'render({i/30})');ff.stdin.write(pg.screenshot(type='jpeg',quality=92))
   ff.stdin.close();ff.wait()
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',tmp,'-ss','55.68','-t','12.5','-i',os.path.join(HERE,'music-mixkit-872.mp3'),'-map','0:v','-map','1:a','-c:v','copy','-af','afade=t=in:d=0.05,afade=t=out:st=11.6:d=0.9,volume=0.9','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',tmp,'-ss',str(cfg.get('music_start',55.68 if 'music' not in cfg else 0)),'-t','12.5','-i',os.path.join(HERE,cfg.get('music','music-mixkit-872.mp3')),'-map','0:v','-map','1:a','-c:v','copy','-af','afade=t=in:d=0.05,afade=t=out:st=11.6:d=0.9,volume=0.9','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],check=True)
 os.remove(tmp);print(out)

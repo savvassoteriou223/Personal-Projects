@@ -1,1 +1,2 @@
 - Music: Mixkit track 872 "Gimme that Groove!" (Mixkit Stock Music Free License, commercial social media and ads, no attribution). Section 55.68 s to 68.18 s. Chosen by Savvas.
+- Rotate the music: never use the same track two days running. music/*.wav are original 12.5 s tracks made in code by make_music.py (house, funk, trap, disco, lofi, synthwave, afro; all 120 BPM so beats hit the cuts). Set "music": "music/STYLE.wav" in the Reel config. Make new ones with: python3 make_music.py STYLE music/NAME.wav SEED (a new seed changes the drums).
