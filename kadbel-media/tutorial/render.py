@@ -67,12 +67,17 @@ def ring(img, tap, t):
     return cv2.addWeighted(o, 0.85 * a + 0.15, img, 1 - (0.85 * a + 0.15), 0)
 
 shots = json.load(open(f'{HERE}/shots.json'))
+import wave
+LEAD = 0.3
+def vo_len(i):
+    w = wave.open(f'{HERE}/vo{i:02d}.wav'); return w.getnframes() / w.getframerate()
+DUR = [max(2.4, LEAD + vo_len(i) + 0.6) for i in range(len(shots) + 2)]  # intro, shots, outro
 segs = []
 intro = title_card([('How Kadbel works', 84, WHITE, BLACK), ('Stock control for cafés, bars and restaurants', 46, GREY, BOLD)])
-segs.append(encode('00-intro', lambda i: intro, int(3.0 * FPS)))
+segs.append(encode('00-intro', lambda i: intro, int(DUR[0] * FPS)))
 prev = intro
 for k, s in enumerate(shots):
-    cur = card(s['file'], s['cap']); n = int(s['hold'] * SLOW * FPS); nf = int(FADE * FPS)
+    cur = card(s['file'], s['cap']); n = int(DUR[k + 1] * FPS); nf = int(FADE * FPS)
     tap_start = n - int(1.0 * FPS) if s['tap'] else n
     def fr(i, cur=cur, prev=prev, s=s, n=n, nf=nf, tap_start=tap_start):
         img = cur if i >= nf else cv2.addWeighted(cur, i / nf, prev, 1 - i / nf, 0)
@@ -81,12 +86,19 @@ for k, s in enumerate(shots):
     segs.append(encode(f'{k+1:02d}-{os.path.basename(s["file"])[3:-4]}', fr, n)); prev = cur
 outro = title_card([('Try it free for 30 days', 76, WHITE, BLACK), ('No card needed. We set it up for you.', 44, GREY, BOLD), ('kadbel.com', 64, ORANGE, BLACK), ('Instagram @get.kadbel', 40, GREY, BOLD)])
 nf = int(FADE * FPS)
-segs.append(encode('99-outro', lambda i: outro if i >= nf else cv2.addWeighted(outro, i / nf, prev, 1 - i / nf, 0), int(4.5 * FPS)))
+segs.append(encode('99-outro', lambda i: outro if i >= nf else cv2.addWeighted(outro, i / nf, prev, 1 - i / nf, 0), int((DUR[-1] + 0.8) * FPS)))
 with open(f'{seg_dir}/list.txt', 'w') as f:
     for p in segs: f.write(f"file '{p}'\n")
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{seg_dir}/list.txt', '-c', 'copy', f'{HERE}/silent.mp4'], check=True)
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{HERE}/silent.mp4'], capture_output=True, text=True).stdout)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{HERE}/silent.mp4', '-ss', '20', '-t', f'{dur:.2f}', '-i', f'{KIT}/music-mixkit-872.mp3',
-                '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'afade=in:st=0:d=1,afade=out:st={dur-2:.2f}:d=2,volume=0.55', '-c:a', 'aac', '-b:a', '192k',
-                '-movflags', '+faststart', '-shortest', f'{HERE}/Kadbel tutorial.mp4'], check=True)
+# voice-over: each line starts LEAD seconds into its segment; segments are cut on whole frames, so place lines by frame count
+import numpy as np
+RATE = 22050; track = []; t = 0
+for i, p in enumerate(segs):
+    frames = int(float(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout))
+    seg = np.zeros(int(round(frames / FPS * RATE)), np.int16); w = wave.open(f'{HERE}/vo{i:02d}.wav'); v = np.frombuffer(w.readframes(w.getnframes()), np.int16)
+    o = int(LEAD * RATE); seg[o:o + len(v)] = v[:len(seg) - o]; track.append(seg)
+out = wave.open(f'{HERE}/voice.wav', 'wb'); out.setnchannels(1); out.setsampwidth(2); out.setframerate(RATE); out.writeframes(np.concatenate(track).tobytes()); out.close()
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{HERE}/silent.mp4', '-i', f'{HERE}/voice.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', f'{HERE}/Kadbel tutorial.mp4'], check=True)
 print('done', round(dur, 1), 's')
