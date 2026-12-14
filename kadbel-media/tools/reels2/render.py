@@ -3,7 +3,9 @@ python3 render.py [name ...]   writes ../../weekN/<name>-v2.mp4 (folder from REE
 Formats: slide_text (text cards), phone_scene (app screen in a phone with caption and tap ring), kenburns (full-screen
 screen with a slow zoom and an orange label), paper_scene (hand-written count), question_scene, end() (shared end card).
 App screens (new black and orange look) are in shots/ with tap points in shots.json; capture.py remakes them from a
-local Kadbel. Each Reel has its own track from ../reel/music; never the same track twice in a week."""
+local Kadbel. Scenes ('paper', {lines, title}) and ('question', {lines, orange}) take options.
+To make another week: in weekN.py do `import render; render.REELS = {...}; [render.render(n) for n in render.REELS]`.
+Each Reel has its own track from ../reel/music; never the same track twice in a week."""
 import json, subprocess, os, sys, math
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -141,16 +143,18 @@ REELS = {
    end(2.4)], 'music/disco.wav'),
 }
 
-def paper_scene(dur=3.8):
-    P = paper([('Coffee beans', '8.6 kg', False), ('Croissants', '44', False), ('Milk', '?', True), ('Sugar', "didn't check", True), ('Cups', '?', True)])
-    lab = text_layer([('Before:', F(BLACK, 66), WH), ('the shelf nobody counts.', F(BLACK, 66), OR)])
+def paper_scene(dur=3.8, lines=None, title=('Before:', 'the shelf nobody counts.')):
+    """lines: [(item, quantity, wrong?)] written on the paper; wrong ones are red"""
+    P = paper(lines or [('Coffee beans', '8.6 kg', False), ('Croissants', '44', False), ('Milk', '?', True), ('Sugar', "didn't check", True), ('Cups', '?', True)])
+    lab = text_layer([(title[0], F(BLACK, 66), WH), (title[1], F(BLACK, 66), OR)])
     def fr(t):
         c = blank(); paste(c, lab, 0, 110, ease(t / 0.4)); k = ease((t - 0.2) / 0.5)
         return paste(c, P, (W - P.size[0]) // 2, int(380 + 80 * (1 - k)), k)
     return dur, fr
 
-def question_scene(dur=4.0):
-    f = F(BLACK, 118); layers = [text_layer([(w, f, OR if 'first' in w else WH)]) for w in ['What runs', 'out first', 'in your business?']]
+def question_scene(dur=4.0, lines=('What runs', 'out first', 'in your business?'), orange=1):
+    """lines appear one by one; lines[orange] is orange"""
+    f = F(BLACK, 118); layers = [text_layer([(w, f, OR if i == orange else WH)]) for i, w in enumerate(lines)]
     def fr(t):
         c = blank(); y = 620
         for i, L in enumerate(layers):
@@ -159,7 +163,7 @@ def question_scene(dur=4.0):
     return dur, fr
 
 def render(name):
-    scenes, track = REELS[name]; scenes = [paper_scene() if s == ('paper',) else question_scene() if s == ('question',) else s for s in scenes]
+    scenes, track = REELS[name]; scenes = [s if not (isinstance(s, tuple) and isinstance(s[0], str)) else (paper_scene if s[0] == 'paper' else question_scene)(**(s[1] if len(s) > 1 else {})) for s in scenes]
     total = sum(d for d, _ in scenes); FADE = 0.25
     os.makedirs(OUT, exist_ok=True); tmp = f'{OUT}/{name}.part.mp4'; silent = f'{OUT}/{name}-silent.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
