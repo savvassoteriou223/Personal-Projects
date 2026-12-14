@@ -1,14 +1,18 @@
-"""Week-2 Reels, 1080x1920 at 30 fps: six formats, one brand. python3 render.py [name ...]"""
+"""Kadbel Reels, 1080x1920 at 30 fps: one brand, a different format per weekday.
+python3 render.py [name ...]   writes ../../weekN/<name>-v2.mp4 (folder from REELS_OUT, default ../../week2).
+Formats: slide_text (text cards), phone_scene (app screen in a phone with caption and tap ring), kenburns (full-screen
+screen with a slow zoom and an orange label), paper_scene (hand-written count), question_scene, end() (shared end card).
+App screens (new black and orange look) are in shots/ with tap points in shots.json; capture.py remakes them from a
+local Kadbel. Each Reel has its own track from ../reel/music; never the same track twice in a week."""
 import json, subprocess, os, sys, math
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
-HERE = '/home/claude/reels2'; KIT = '/home/claude/personal-projects/kadbel-media/tools/reel'
-OUT = '/home/claude/personal-projects/kadbel-media/week2'
+HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.join(HERE, '..', 'reel')
+OUT = os.environ.get('REELS_OUT', os.path.join(HERE, '..', '..', 'week2'))
 W, H, FPS = 1080, 1920, 30
 BG = (11, 11, 11); OR = (249, 115, 22); WH = (255, 255, 255); GR = (163, 163, 163)
 BLACK = f'{KIT}/Inter-Black.otf'; BOLD = f'{KIT}/Inter-Bold.otf'; HAND = f'{HERE}/Caveat-700.ttf'
-SONG = f'{KIT}/music-mixkit-872.mp3'
-SH = json.load(open(f'{HERE}/shots.json'))
+SH = {k: {**v, 'file': os.path.join(HERE, v['file'])} for k, v in json.load(open(f'{HERE}/shots.json')).items()}
 F = lambda p, s: ImageFont.truetype(p, s)
 ease = lambda x: 1 - (1 - min(max(x, 0), 1)) ** 3
 
@@ -109,32 +113,32 @@ REELS = {
    slide_text([('1', F(BLACK, 150), OR), ('Put a date on every delivery.', F(BLACK, 88), WH)], 2.4),
    slide_text([('2', F(BLACK, 150), OR), ('Use the oldest batch first.', F(BLACK, 88), WH)], 2.4),
    slide_text([('3', F(BLACK, 150), OR), ("Check what's close to its date before you order more.", F(BLACK, 80), WH)], 2.8),
-   end()], 0.0),
+   end()], 'music/lofi.wav'),
  '3-wed-feature': ([
    phone_scene('cafe-home', 'Boxes just arrived?', 2.8, tap_at=1.8),
    phone_scene('cafe-receive', 'Pick the item. Type how much.', 3.2, tap_at=2.2),
    phone_scene('cafe-received', 'Saved, with the date and amount.', 2.8),
-   end()], 20.0),
+   end()], 'music/funk.wav'),
  '4-thu-mistake': ([
    ('paper',),
    phone_scene('cafe-tocount', 'After: Kadbel lists what nobody counted.', 3.6, tap_at=2.5),
    phone_scene('cafe-count', 'Nothing gets skipped.', 2.6),
-   end()], 34.0),
+   end()], 'music/trap.wav'),
  '5-fri-offer': ([
    slide_text([('€19', F(BLACK, 300), OR), ('a month', F(BLACK, 80), WH), ('Every feature. Free for 30 days.', F(BOLD, 54), GR)], 3.2, label='LAUNCH OFFER'),
    kenburns('cafe-home', 'Log deliveries', 1.9),
    kenburns('cafe-count-typed', 'Count on your phone', 1.9),
    kenburns('cafe-reports', 'See losses in euros', 2.2),
-   end()], 55.68),
+   end()], 'music/house.wav'),
  '6-sat-bakeries': ([
    slide_text([('For bakeries.', F(BLACK, 110), WH), ('Flour. Butter. Eggs.', F(BLACK, 70), OR)], 2.2),
    phone_scene('bakery-low', 'Running low? Kadbel sees it.', 3.2, tap_at=2.2),
    phone_scene('bakery-orders', 'The order is ready to send.', 2.8),
-   end()], 8.0),
+   end()], 'music/afro.wav'),
  '7-sun-question': ([
    ('question',),
    slide_text([('Tell us in the comments.', F(BLACK, 80), WH), ('We read every answer.', F(BOLD, 52), GR)], 2.4),
-   end(2.4)], 62.0),
+   end(2.4)], 'music/disco.wav'),
 }
 
 def paper_scene(dur=3.8):
@@ -155,9 +159,9 @@ def question_scene(dur=4.0):
     return dur, fr
 
 def render(name):
-    scenes, start = REELS[name]; scenes = [paper_scene() if s == ('paper',) else question_scene() if s == ('question',) else s for s in scenes]
+    scenes, track = REELS[name]; scenes = [paper_scene() if s == ('paper',) else question_scene() if s == ('question',) else s for s in scenes]
     total = sum(d for d, _ in scenes); FADE = 0.25
-    tmp = f'{HERE}/{name}.part.mp4'; silent = f'{HERE}/{name}-silent.mp4'
+    os.makedirs(OUT, exist_ok=True); tmp = f'{OUT}/{name}.part.mp4'; silent = f'{OUT}/{name}-silent.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     prev = None
@@ -172,9 +176,9 @@ def render(name):
     if p.wait(): raise SystemExit('encode failed ' + name)
     os.replace(tmp, silent)
     out = f'{OUT}/{name}-v2.mp4'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-ss', f'{start}', '-t', f'{total:.2f}', '-i', SONG, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                    '-af', f'afade=in:st=0:d=0.05,afade=out:st={total - 1:.2f}:d=1,volume=0.9', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', out], check=True)
-    print(name, round(total, 1), 's ->', out)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-i', os.path.join(KIT, track), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    '-af', f'apad,atrim=0:{total:.2f},afade=out:st={total - 1:.2f}:d=1', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{total:.2f}', out], check=True)
+    os.remove(silent); print(name, round(total, 1), 's ->', out)
 
 if __name__ == '__main__':
     for n in (sys.argv[1:] or REELS): render(n)
