@@ -1,0 +1,80 @@
+[
+ {
+  "file": "/home/claude/tutorial/shots/00-home.jpg",
+  "tap": null,
+  "cap": "Your stock, in euros. At a glance.",
+  "hold": 3.5
+ },
+ {
+  "file": "/home/claude/tutorial/shots/01-home-tap-receive.jpg",
+  "tap": [
+   282.46153846153845,
+   437.3653846153846
+  ],
+  "cap": "1. A delivery arrives: tap Receive",
+  "hold": 2.2
+ },
+ {
+  "file": "/home/claude/tutorial/shots/02-receive-form.jpg",
+  "tap": [
+   877.4134615384615,
+   1734.4903846153845
+  ],
+  "cap": "Pick the item, type how much, Save",
+  "hold": 3.2
+ },
+ {
+  "file": "/home/claude/tutorial/shots/03-receive-done.jpg",
+  "tap": null,
+  "cap": "Stock and value update straight away",
+  "hold": 2.4
+ },
+ {
+  "file": "/home/claude/tutorial/shots/04-home-tap-waste.jpg",
+  "tap": [
+   282.46153846153845,
+   677.4230769230769
+  ],
+  "cap": "2. Something spoiled? Tap Waste",
+  "hold": 2.2
+ },
+ {
+  "file": "/home/claude/tutorial/shots/05-waste-form.jpg",
+  "tap": [
+   877.4134615384615,
+   1734.4903846153845
+  ],
+  "cap": "Choose a reason. Waste stops hiding in the totals",
+  "hold": 3.4
+ },
+ {
+  "file": "/home/claude/tutorial/shots/06-count.jpg",
+  "tap": null,
+  "cap": "3. Count on your phone, shelf by shelf",
+  "hold": 2.6
+ },
+ {
+  "file": "/home/claude/tutorial/shots/07-count-typed.jpg",
+  "tap": [
+   755.3942307692307,
+   217.64423076923077
+  ],
+  "cap": "Type what you see, then Post count",
+  "hold": 3.4
+ },
+ {
+  "file": "/home/claude/tutorial/shots/08-reports.jpg",
+  "tap": null,
+  "cap": "4. See exactly what went missing, in euros",
+  "hold": 3.8
+ },
+ {
+  "file": "/home/claude/tutorial/shots/09-orders.jpg",
+  "tap": [
+   844.8533653846154,
+   958.8461538461538
+  ],
+  "cap": "5. Running low? One tap makes the supplier order",
+  "hold": 3.4
+ }
+]

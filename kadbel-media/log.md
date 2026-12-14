@@ -7,3 +7,4 @@
 
 ## 2026-12-14
 - New app screenshots (1080x1920, black and orange look) in app-screens/: warehouse home, pick list, count by bin, business type settings, cafe home, cafe waste. Remake with tools/app_screens.py. Use these for the Saturday warehouse Reel.
+- Tutorial video (49 s, 1080x1920, captions, music Mixkit 872) in tutorial/. Remake: run a local Kadbel on port 4995, then tutorial/capture.py and tutorial/render.py.
