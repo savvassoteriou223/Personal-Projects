@@ -8,3 +8,4 @@
 ## 2026-12-14
 - New app screenshots (1080x1920, black and orange look) in app-screens/: warehouse home, pick list, count by bin, business type settings, cafe home, cafe waste. Remake with tools/app_screens.py. Use these for the Saturday warehouse Reel.
 - Tutorial video (54 s, 1080x1920, captions, voice-over by Piper TTS voice en-us-ryan-high from tutorial/narration.json, no music) in tutorial/. Remake: local Kadbel on port 4995, tutorial/capture.py, generate vo00..vo11.wav with piper, then tutorial/render.py.
+- Week 2 Reels rebuilt (14 Dec): six formats, one brand (new look, same end card, Mixkit 872 at different sections): tue tips, wed walkthrough, thu before/after, fri offer, sat bakery, sun question. Files week2/*-v2.mp4; scripts tools/reels2/.

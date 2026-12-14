@@ -1,0 +1,64 @@
+{
+ "cafe-home": {
+  "file": "/home/claude/reels2/shots/cafe-home.jpg",
+  "tap": [
+   282.46153846153845,
+   437.3653846153846
+  ]
+ },
+ "cafe-receive": {
+  "file": "/home/claude/reels2/shots/cafe-receive.jpg",
+  "tap": [
+   877.4134615384615,
+   1734.4903846153845
+  ]
+ },
+ "cafe-received": {
+  "file": "/home/claude/reels2/shots/cafe-received.jpg",
+  "tap": null
+ },
+ "cafe-tocount": {
+  "file": "/home/claude/reels2/shots/cafe-tocount.jpg",
+  "tap": [
+   867.65625,
+   1673.3076923076924
+  ]
+ },
+ "cafe-count": {
+  "file": "/home/claude/reels2/shots/cafe-count.jpg",
+  "tap": null
+ },
+ "cafe-count-typed": {
+  "file": "/home/claude/reels2/shots/cafe-count-typed.jpg",
+  "tap": [
+   755.3942307692307,
+   217.64423076923077
+  ]
+ },
+ "cafe-reports": {
+  "file": "/home/claude/reels2/shots/cafe-reports.jpg",
+  "tap": null
+ },
+ "bakery-home": {
+  "file": "/home/claude/reels2/shots/bakery-home.jpg",
+  "tap": null
+ },
+ "bakery-low": {
+  "file": "/home/claude/reels2/shots/bakery-low.jpg",
+  "tap": [
+   844.8533653846154,
+   200.07692307692307
+  ]
+ },
+ "bakery-order-dialog": {
+  "file": "/home/claude/reels2/shots/bakery-order-dialog.jpg",
+  "tap": [
+   859.0024038461538,
+   1144.0817307692307
+  ]
+ },
+ "bakery-orders": {
+  "file": "/home/claude/reels2/shots/bakery-orders.jpg",
+  "tap": null
+ }
+}
