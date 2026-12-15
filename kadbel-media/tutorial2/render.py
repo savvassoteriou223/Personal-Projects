@@ -94,7 +94,7 @@ def encode(name, frames_iter, n):
 film = json.load(open(f'{HERE}/film.json'))
 first_home = next(e['file'] for l in film if l['line'] == 2 for e in l['events'] if e['t'] == 'frame')
 INTRO = title('How Kadbel works', 'Stock control for cafés, bars and restaurants', base=place(first_home, 'desk'))
-OUTRO = title('Try it free for 30 days', 'No card needed. We set it up with you.', [('kadbel.com', (249, 115, 22)), ('Instagram @get.kadbel', (170, 170, 170))])
+OUTRO = title('Try it free for 30 days', 'No card needed. We set it up with you.', [('kadbel.com', (249, 115, 22)), ('Instagram @kadbel.app', (170, 170, 170))])
 
 def timeline(events, start_img, start_pos, mode0):
     """turn events into a list of (seconds, draw(t)->img) pieces"""

@@ -65,7 +65,7 @@ def ring(img, shot, geo, t):
 
 def end_card():
     c = blank(); paste(c, LOGO, (W - 150) // 2, 560)
-    paste(c, text_layer([('Free for 30 days', F(BLACK, 84), WH), ('Message us STOCK', F(BLACK, 64), OR), ('@get.kadbel', F(BOLD, 44), GR)]), 0, 780)
+    paste(c, text_layer([('Free for 30 days', F(BLACK, 84), WH), ('kadbel.com', F(BLACK, 64), OR), ('@kadbel.app', F(BOLD, 44), GR)]), 0, 780)
     return c
 END = end_card()
 
