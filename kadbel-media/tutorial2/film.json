@@ -1,0 +1,1024 @@
+[
+ {
+  "line": 0,
+  "events": [
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/01-desk-000.jpg",
+    "hold": 1.0,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 1,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     949.5,
+     305.53125
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-001.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-002.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-003.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-004.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-005.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-006.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-007.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-008.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-009.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-010.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-011.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1134.0,
+     429.28125
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-012.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     791.25,
+     500.53125
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-013.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     823.67578125,
+     568.78125
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-014.jpg",
+    "hold": 0.3,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/02-desk-015.jpg",
+    "hold": 0.8,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 2,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     1134.0,
+     333.97265625
+    ]
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/03-desk-016.jpg",
+    "hold": 1.2,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     759.0,
+     720.4453125
+    ]
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/03-desk-017.jpg",
+    "hold": 1.0,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 3,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     174.0,
+     516.75
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/04-desk-018.jpg",
+    "hold": 1.0,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1134.0,
+     611.25
+    ]
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/04-desk-019.jpg",
+    "hold": 1.0,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 4,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     1513.40625,
+     71.25
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-020.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     549.0,
+     290.390625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-021.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-022.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-023.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-024.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-025.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-026.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-027.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-028.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     549.0,
+     411.140625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-029.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     549.0,
+     773.390625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-030.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-031.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-032.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-033.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     549.0,
+     652.640625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-034.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1371.0,
+     531.890625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-035.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1520.765625,
+     896.8359375
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/05-desk-036.jpg",
+    "hold": 1.0,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 5,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     174.0,
+     209.25
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/06-desk-037.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     573.75,
+     189.0
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/06-desk-038.jpg",
+    "hold": 0.6,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 6,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     960.0,
+     348.75
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/07-desk-039.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1179.0,
+     472.5
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "move",
+    "to": [
+     741.0,
+     472.5
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/07-desk-040.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1179.0,
+     596.25
+    ]
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/07-desk-041.jpg",
+    "hold": 0.6,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1340.765625,
+     980.25
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/07-desk-042.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 7,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     1134.0,
+     333.97265625
+    ]
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/08-desk-043.jpg",
+    "hold": 1.5,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 8,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     1320.75,
+     189.0
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/09-desk-044.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     960.0,
+     375.515625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/09-desk-045.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     741.0,
+     473.015625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/09-desk-046.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1179.0,
+     596.765625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/09-desk-047.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1340.765625,
+     961.7109375
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/09-desk-048.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 9,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     174.0,
+     701.25
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/10-desk-049.jpg",
+    "hold": 1.0,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1134.0,
+     306.375
+    ]
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/10-desk-050.jpg",
+    "hold": 1.2,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 10,
+  "events": [
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/11-phone-000.jpg",
+    "hold": 0.6,
+    "mode": "phone"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/11-phone-001.jpg",
+    "hold": 1.0,
+    "mode": "phone"
+   }
+  ]
+ },
+ {
+  "line": 11,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     570.0,
+     613.1875
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/12-phone-002.jpg",
+    "hold": 0.4,
+    "mode": "phone"
+   },
+   {
+    "t": "move",
+    "to": [
+     570.0,
+     750.1875
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/12-phone-003.jpg",
+    "hold": 0.075,
+    "mode": "phone"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/12-phone-004.jpg",
+    "hold": 0.4,
+    "mode": "phone"
+   },
+   {
+    "t": "move",
+    "to": [
+     570.0,
+     929.1875
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/12-phone-005.jpg",
+    "hold": 0.075,
+    "mode": "phone"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/12-phone-006.jpg",
+    "hold": 0.4,
+    "mode": "phone"
+   }
+  ]
+ },
+ {
+  "line": 12,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     545.5625,
+     157.1875
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/13-phone-007.jpg",
+    "hold": 2.2,
+    "mode": "phone"
+   },
+   {
+    "t": "move",
+    "to": [
+     635.5,
+     977.28125
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/13-phone-008.jpg",
+    "hold": 0.5,
+    "mode": "phone"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/13-phone-009.jpg",
+    "hold": 1.5,
+    "mode": "phone"
+   }
+  ]
+ },
+ {
+  "line": 13,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     174.0,
+     455.25
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/14-desk-051.jpg",
+    "hold": 0.6,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1577.47265625,
+     71.25
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/14-desk-052.jpg",
+    "hold": 0.6,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1330.79296875,
+     624.2109375
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/14-desk-053.jpg",
+    "hold": 0.6,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/14-desk-054.jpg",
+    "hold": 1.2,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 14,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     1660.06640625,
+     245.625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/15-desk-055.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1324.32421875,
+     639.9609375
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/15-desk-056.jpg",
+    "hold": 0.6,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1681.6640625,
+     245.625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/15-desk-057.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1325.34375,
+     675.9609375
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/15-desk-058.jpg",
+    "hold": 0.8,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 15,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     174.0,
+     639.75
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/16-desk-059.jpg",
+    "hold": 1.5,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 16,
+  "events": [
+   {
+    "t": "move",
+    "to": [
+     174.0,
+     885.75
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-060.jpg",
+    "hold": 0.6,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1769.77734375,
+     1504.875
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-061.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     741.0,
+     470.015625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-062.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-063.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-064.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-065.jpg",
+    "hold": 0.075,
+    "mode": "desk"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-066.jpg",
+    "hold": 0.4,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1179.0,
+     470.015625
+    ]
+   },
+   {
+    "t": "click"
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-067.jpg",
+    "hold": 0.5,
+    "mode": "desk"
+   },
+   {
+    "t": "move",
+    "to": [
+     1340.765625,
+     717.2109375
+    ]
+   },
+   {
+    "t": "frame",
+    "file": "/home/claude/personal-projects/kadbel-media/tutorial2/frames/17-desk-068.jpg",
+    "hold": 1.0,
+    "mode": "desk"
+   }
+  ]
+ },
+ {
+  "line": 17,
+  "events": []
+ }
+]
