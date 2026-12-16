@@ -1,12 +1,12 @@
 {
- "version": "2.9.44",
- "url": "https://raw.githubusercontent.com/savvassoteriou223/Personal-Projects/main/kadbel-updates/kadbel-2.9.44.kup",
- "sha256": "bd88320fda6b6ddaf9d507e2f2662d86157b1f5a1b2c04073ac623eced13bcd8",
- "built": "2026-12-16T10:53:58.710Z",
+ "version": "2.9.45",
+ "url": "https://raw.githubusercontent.com/savvassoteriou223/Personal-Projects/main/kadbel-updates/kadbel-2.9.45.kup",
+ "sha256": "373d10c18f34153041358fb39445b6cf8f9f91e5f770850ccabce0f5a978f180",
+ "built": "2026-12-16T12:13:15.937Z",
  "urgent": true,
  "desktop": {
-  "version": "2.9.44",
-  "url": "https://raw.githubusercontent.com/savvassoteriou223/Personal-Projects/main/kadbel-updates/kadbel-desktop-2.9.44.kdu",
-  "sha256": "9f71f50164e16d252327c3fed6c857086e5c002ed8560af2c9850c2fed721144"
+  "version": "2.9.45",
+  "url": "https://raw.githubusercontent.com/savvassoteriou223/Personal-Projects/main/kadbel-updates/kadbel-desktop-2.9.45.kdu",
+  "sha256": "3ed4d2cf4ed25f6f4ebc8a6386fd082596b39b7281d1a0ff0877d69d7e81b9b7"
  }
 }
