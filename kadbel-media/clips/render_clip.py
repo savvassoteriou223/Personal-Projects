@@ -190,7 +190,7 @@ def clip(c):
         if not pieces:  # nothing moves on screen in this line: hold the last picture, with the cursor
             def hold(t, im=img, p=list(pos)): o = im.copy(); cursor(o, *p); return o
             pieces = [(0.1, hold)]
-        total = sum(d for d, _ in pieces); need = LEAD + vdur + 0.7
+        total = sum(d for d, _ in pieces); need = LEAD + vdur + 1.0
         if need > total: pieces[-1] = (pieces[-1][0] + need - total, pieces[-1][1])
         total = sum(d for d, _ in pieces); text = NARR[i]; nw = len(text.split())
         for s in spots:
