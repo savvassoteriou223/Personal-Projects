@@ -20,7 +20,7 @@ for i, q in enumerate(e < 300):
     if not q and s0 is not None: runs.append((s0, i)); s0 = None
 mid = lambda r: (r[0] + r[1]) // 2 * win
 cuts = [mid(r) for r in runs if r[1] - r[0] >= 100]  # paragraph pauses (2 s or more)
-words = [len(t.split()) for t in json.load(open(f'{HERE}/narration.json'))]
+words = [len(t.split()) for t in json.load(open(f'{HERE}/narration.v1.json'))]
 while len(cuts) < 17:  # the model ran two paragraphs together: find which piece, split where the words say
     bd = [0] + sorted(cuts) + [len(pcm)]; dur = np.array([(e[x // win:y // win] > 300).sum() for x, y in zip(bd, bd[1:])], float); n = len(dur); rate = dur.sum() / sum(words)
     def err(k):  # piece k holds paragraphs k and k+1
@@ -36,6 +36,12 @@ for a, b in zip(bounds, bounds[1:]):
     seg = seg[max(0, loud[0] - RATE // 20):loud[-1] + RATE // 10] if len(loud) else seg
     lines.append(seg)
 assert len(lines) == 18, len(lines)
+NEW = {10: 'vo-recipes.pcm', 11: 'vo-till.pcm', 18: 'vo-loss.pcm'}
+def trim(seg):
+    loud = np.where(np.abs(seg) > 400)[0]
+    return seg[max(0, loud[0] - RATE // 20):loud[-1] + RATE // 10] if len(loud) else seg
+for k in sorted(NEW): lines.insert(k, trim(np.fromfile(f'{HERE}/{NEW[k]}', np.int16)))
+assert len(lines) == 21
 print('voice lines', [round(len(l) / RATE, 1) for l in lines])
 
 # ---------- drawing helpers ----------
@@ -49,6 +55,27 @@ def ring(img, x, y, t):
 def dot(img, x, y, t):
     o = img.copy(); cv2.circle(o, (int(x), int(y)), int(24 + 20 * t), ORANGE, -1, cv2.LINE_AA)
     return cv2.addWeighted(o, 0.45 * (1 - t), img, 1 - 0.45 * (1 - t), 0)
+
+def rrect(img, x0, y0, x1, y1, r, col, th):
+    r = int(max(2, min(r, (x1 - x0) // 2, (y1 - y0) // 2)))
+    for p, q in [((x0 + r, y0), (x1 - r, y0)), ((x0 + r, y1), (x1 - r, y1)), ((x0, y0 + r), (x0, y1 - r)), ((x1, y0 + r), (x1, y1 - r))]: cv2.line(img, p, q, col, th, cv2.LINE_AA)
+    for c, a in [((x0 + r, y0 + r), 180), ((x1 - r, y0 + r), 270), ((x1 - r, y1 - r), 0), ((x0 + r, y1 - r), 90)]: cv2.ellipse(img, c, (r, r), a, 0, 90, col, th, cv2.LINE_AA)
+GLOW = {}
+def light(img, box, a, t, phone=False):
+    # dims the rest of the screen and puts a soft, slowly breathing orange glow around box
+    x, y, w, h = box; x0, y0, x1, y1 = int(max(4, x)), int(max(4, y)), int(min(W - 5, x + w)), int(min(H - 5, y + h))
+    o = cv2.convertScaleAbs(img, alpha=1 - 0.42 * a); o[y0:y1, x0:x1] = img[y0:y1, x0:x1]
+    if phone:  # dim only the phone screen, keep the title beside it bright
+        keep = img.copy(); keep[PY:PY + PH_H, PX:PX + PH_W] = o[PY:PY + PH_H, PX:PX + PH_W]; o = keep
+    m = 40; X0, Y0, X1, Y1 = max(0, x0 - m), max(0, y0 - m), min(W, x1 + m), min(H, y1 + m)
+    key = (X0, Y0, X1, Y1)
+    if key not in GLOW:
+        g = np.zeros((Y1 - Y0, X1 - X0, 3), np.uint8); rrect(g, x0 - X0, y0 - Y0, x1 - X0, y1 - Y0, 14, ORANGE, 12)
+        GLOW[key] = cv2.GaussianBlur(g, (0, 0), 11)
+    pulse = 0.75 + 0.25 * np.cos(t * 2 * np.pi / 1.6)
+    roi = o[Y0:Y1, X0:X1]; o[Y0:Y1, X0:X1] = cv2.addWeighted(roi, 1, GLOW[key], 1.6 * a * pulse, 0)
+    e = o.copy(); rrect(e, x0, y0, x1, y1, 14, ORANGE, 4)
+    return cv2.addWeighted(e, a, o, 1 - a, 0)
 
 BG = np.zeros((H, W, 3), np.uint8); BG[:] = (12, 12, 12)
 PH_H = 1000; PH_W = int(390 * PH_H / 844); PX = (W - PH_W) // 2 + 300; PY = (H - PH_H) // 2
@@ -84,22 +111,39 @@ def title(big, small, extra=None, base=None):
     return np.array(p)[:, :, ::-1].copy()
 
 # ---------- frames ----------
+STILLS = os.environ.get('STILLS')
 def encode(name, frames_iter, n):
+    if STILLS:
+        for f in range(0, n, int(FPS * 1.5)):
+            if int(name) in map(int, STILLS.split(',')): cv2.imwrite(f'/tmp/st/{name}-{f:04d}.jpg', frames_iter(f))
+        return None
     tmp = f'{SEG}/{name}.tmp.mp4'
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     for i in range(n): pr.stdin.write(frames_iter(i).tobytes())
     pr.stdin.close(); assert pr.wait() == 0; os.replace(tmp, f'{SEG}/{name}.mp4'); return f'{SEG}/{name}.mp4'
 
-film = json.load(open(f'{HERE}/film.json'))
+film = json.load(open(f'{HERE}/film.json')); LAST = len(film) - 1
+_m = [next((e['mode'] for e in L['events'] if e['t'] == 'frame'), None) for L in film]
+FADES = {1, LAST} | {i for i in range(2, LAST) if _m[i] and _m[i - 1] and _m[i] != _m[i - 1]}
+NARR = json.load(open(f'{HERE}/narration.json'))
 first_home = next(e['file'] for l in film if l['line'] == 2 for e in l['events'] if e['t'] == 'frame')
 INTRO = title('How Kadbel works', 'Stock control for cafés, bars and restaurants', base=place(first_home, 'desk'))
 OUTRO = title('Try it free for 30 days', 'No card needed. We set it up with you.', [('kadbel.com', (249, 115, 22)), ('Instagram @kadbel.app', (170, 170, 170))])
 
 def timeline(events, start_img, start_pos, mode0):
     """turn events into a list of (seconds, draw(t)->img) pieces"""
-    pieces = []; img, pos, mode = start_img, start_pos, mode0; pending_click = False
+    pieces = []; img, pos, mode = start_img, start_pos, mode0; pending_click = False; spots = []; shown = 0.0
+    now = lambda: sum(d for d, _ in pieces)
     for ev in events:
+        if ev['t'] == 'spot':
+            b = ev['box']
+            if ev['mode'] == 'phone': p = to_screen(b[:2], 'phone'); b = [p[0], p[1], b[2] * PK, b[3] * PK]
+            spots.append({'box': b, 'at': ev['at'], 't': shown, 'end': None, 'phone': ev['mode'] == 'phone'}); continue
+        if ev['t'] == 'unspot':
+            for s in spots:
+                if s['end'] is None: s['end'] = now()
+            continue
         if ev['t'] == 'move':
             a = list(pos); b = to_screen(ev['to'], mode); d = min(0.7, max(0.3, np.hypot(b[0] - a[0], b[1] - a[1]) / 2400))
             def mv(t, img=img, a=a, b=b, d=d, mode=mode):
@@ -116,30 +160,50 @@ def timeline(events, start_img, start_pos, mode0):
                 if click and t < 0.4: o = (ring if mode == 'desk' else dot)(o, pos[0], pos[1], t / 0.4)
                 if mode == 'desk': cursor(o, *pos)
                 return o
-            pieces.append((ev['hold'], fr)); img = new
-    return pieces, img, pos, mode
+            shown = now(); pieces.append((ev['hold'], fr)); img = new
+    return pieces, img, pos, mode, spots
 
 segs, audio = [], []; img, pos, mode = INTRO, [W * 0.6, H * 0.6], 'desk'; LEAD = 0.35
 for L in film:
     i = L['line']; v = lines[i]; vdur = len(v) / RATE
-    if i == 17: pieces = [(0.1, lambda t: OUTRO)]
+    spots = []
+    if i == LAST: pieces = [(0.1, lambda t: OUTRO)]
     elif i == 0: pieces = [(0.1, lambda t: INTRO)]
     else:
-        pieces, nimg, npos, nmode = timeline(L['events'], img, pos, mode)
-    total = sum(d for d, _ in pieces); need = LEAD + vdur + (0.9 if i < 17 else 2.0)
+        pieces, nimg, npos, nmode, spots = timeline(L['events'], img, pos, mode)
+    total = sum(d for d, _ in pieces); need = LEAD + vdur + (0.9 if i < LAST else 2.0)
     if need > total: pieces[-1] = (pieces[-1][0] + need - total, pieces[-1][1])
+    total = sum(d for d, _ in pieces); text = NARR[i]; nw = len(text.split())
+    for s in spots:
+        s['t0'] = s['t']
+        if s['at']:
+            k = text.lower().find(s['at'].lower()); assert k >= 0, (i, s['at'])
+            s['t'] = max(s['t'], LEAD + vdur * len(text[:k].split()) / nw - 0.2)
+    for s in spots:  # hard end: the unspot, or the end of the line
+        s['hard'] = total - 0.3 if s['end'] is None else min(s['end'], total - 0.3)
+        if s['t'] > s['hard'] - 0.6: s['t'] = s['t0']  # the screen moves on before the voice gets there: follow the screen
+    for a, b in zip([None] + spots, spots):  # one at a time, in order
+        if a: b['t'] = max(b['t'], a['t'] + 0.6)
+    for a, b in zip(spots, spots[1:] + [None]):
+        a['end'] = min(a['hard'], b['t'] if b else 1e9)
+    print('  spots', i, [(round(s['t'], 1), round(s['end'], 1)) for s in spots])
     n = int(round(sum(d for d, _ in pieces) * FPS)); starts = np.cumsum([0] + [d for d, _ in pieces])
     prev_last = img
-    def frame(f, pieces=pieces, starts=starts, i=i, prev=prev_last):
+    def frame(f, pieces=pieces, starts=starts, i=i, prev=prev_last, spots=spots):
         t = f / FPS; k = min(len(pieces) - 1, int(np.searchsorted(starts, t, 'right') - 1)); o = pieces[k][1](t - starts[k])
-        if i in (1, 17, 10, 13) and t < 0.4: o = cv2.addWeighted(o, t / 0.4, prev, 1 - t / 0.4, 0)
+        if i in FADES and t < 0.4: o = cv2.addWeighted(o, t / 0.4, prev, 1 - t / 0.4, 0)
+        for s in spots:
+            if s['t'] <= t < s['end']:
+                a = min(1, (t - s['t']) / 0.25, (s['end'] - t) / 0.25)
+                o = light(o, s['box'], a * a * (3 - 2 * a), t - s['t'], s['phone']); break
         return o
     segs.append(encode(f'{i:02d}', frame, n))
-    if i not in (0, 17): img, pos, mode = nimg, npos, nmode
+    if i not in (0, LAST): img, pos, mode = nimg, npos, nmode
     else: img = INTRO if i == 0 else OUTRO
     a = np.zeros(int(round(n / FPS * RATE)), np.int16); o = int(LEAD * RATE); a[o:o + len(v)] = v[:len(a) - o]; audio.append(a)
     print(i, round(n / FPS, 1), 's')
 
+if STILLS: raise SystemExit
 with open(f'{SEG}/list.txt', 'w') as f:
     for p in segs: f.write(f"file '{p}'\n")
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{SEG}/list.txt', '-c', 'copy', f'{HERE}/silent.mp4'], check=True)

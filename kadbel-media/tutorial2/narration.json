@@ -1,4 +1,5 @@
-["This is Kadbel. In the next few minutes, I'll show you how a café runs its stock with it, from the first login to the weekly order.",
+[
+"This is Kadbel. In the next few minutes, I'll show you how a café runs its stock with it, from the first login to the weekly order.",
 "When you sign up, Kadbel asks what kind of business you run. Let's pick café, and load some sample stock, so there's something to look at.",
 "This is your home screen. At the top, what your stock is worth right now. Below that, what's running low, and what's about to expire.",
 "Under Items, you'll find everything you keep. Coffee beans, milk, cups. Each one has a unit, a cost, and a minimum level.",
@@ -8,11 +9,15 @@
 "Your stock goes up, and its value updates straight away.",
 "If milk goes off, or something breaks, tap Waste, and pick a reason.",
 "Now waste is tracked on its own, so you can see exactly what you throw away each week, in euros.",
+"Selling drinks or food? Add your recipes. One cappuccino uses eighteen grams of coffee, and a hundred and fifty millilitres of milk.",
+"At the end of the day, load the sales report from your till. Match each name once, and Kadbel takes everything you sold out of stock by itself.",
 "Once a week, do a stock count. Open Count on your phone, and walk the shelves.",
 "Type what you actually see on the shelf. You don't have to count everything in one go.",
 "Post the count, and Kadbel shows the difference between what should be there, and what really is. That gap is money you'd never notice otherwise.",
 "When things run low, open Orders, and tap Auto order. Kadbel works out what to buy from each supplier, based on your minimum levels.",
 "Check it, send it to your supplier, and when the delivery arrives, receive the whole order in one tap.",
 "Reports show what you used, what you wasted, and what your stock cost you, for any week or month.",
+"Further down, the loss report compares, item by item, what should be left after sales and waste, with what you really counted. The gap is in euros.",
 "Last thing. Add your staff in Settings. Each person gets their own login, and every change shows who made it.",
-"That's Kadbel. Try it free for thirty days. No card needed, and we'll set it up with you. Go to kadbel dot com."]
+"That's Kadbel. Try it free for thirty days. No card needed, and we'll set it up with you. Go to kadbel dot com."
+]
