@@ -151,6 +151,7 @@ def load(path, index, key_of):
     assert pos == len(raw) * 2, (path, pos, len(raw) * 2)
 load(f'{HERE}/kadbel-clips-voice.pcm', json.load(open(f'{HERE}/voice_index.json')), lambda r: ('A', r[1]) if r[0] == 'line' else ('C', r[1]))
 load(f'{HERE}/kadbel-clips-voice-2.pcm', json.load(open(f'{HERE}/voice_index2.json')), lambda r: ('N', r[0]))
+if os.path.exists(f'{HERE}/kadbel-clips-voice-3.pcm'): load(f'{HERE}/kadbel-clips-voice-3.pcm', json.load(open(f'{HERE}/voice_index3.json')), lambda r: ('R', r[0]))
 def snap(e, t, lo, hi, side):
     """move a cut to the nearest quiet 20 ms frame between t+lo and t+hi"""
     i0, i1 = max(0, int((t + lo) * 50)), min(len(e) - 1, int((t + hi) * 50))

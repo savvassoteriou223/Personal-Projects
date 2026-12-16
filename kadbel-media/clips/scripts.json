@@ -1,60 +1,139 @@
 [
- {"id": "01-dashboard", "title": "Dashboard", "sub": "Your business at a glance", "lines": [
-  "The Dashboard is the first thing you see. It shows your whole business at a glance.",
-  "The buttons at the top are for everyday jobs. Receive a delivery, use something, throw something away, or move stock between places.",
-  "Below them, what your stock is worth, how many items need reordering, what expires this week, and what you threw away this month.",
-  "Further down, what's running low, what's about to expire, and the latest activity, with who did what."]},
- {"id": "02-stock-count", "title": "Stock count", "sub": "Check what's really on the shelves", "lines": [
-  "Stock count is where you check what's really on the shelves.",
-  "Pick the storage area, like the fridge, and type what you see next to each item. You can type packs too, like one case plus four.",
-  "Set shelf order puts the list in the order you walk past things, so counting goes faster.",
-  "When you're done, post the count. Kadbel corrects the stock, and records any difference in euros."]},
- {"id": "03-quick-scan", "title": "Quick scan", "sub": "Book stock with a barcode", "lines": [
-  "Quick scan is the fastest way to book stock, with a barcode scanner or your phone's camera.",
-  "Choose what each scan does: use, receive, or waste. Then scan. Every scan is booked straight away.",
-  "Made a mistake? Press Undo in the list below."]},
- {"id": "04-expiry", "title": "Expiry", "sub": "Use it before it goes off", "lines": [
-  "Expiry shows your dated stock, soonest first, so nothing goes off at the back of the fridge.",
-  "Add the date when a delivery comes in, or add it later right here.",
-  "Kadbel assumes the oldest stock is used first, and the dashboard warns you a week before."]},
- {"id": "05-recipes", "title": "Recipes", "sub": "What each sale uses up", "lines": [
-  "Recipes tell Kadbel what one sale uses up. A cappuccino, for example, uses coffee and milk.",
-  "Kadbel works out what each one costs you, and what share of the price that is.",
-  "Load the sales report from your till, and everything you sold comes out of stock by itself.",
-  "Under Made in-house, add sauces or doughs you prepare. Recording a batch takes the ingredients out, and puts the finished product in."]},
- {"id": "06-orders", "title": "Orders", "sub": "Buy from your suppliers", "lines": [
-  "Orders is where you buy from your suppliers.",
-  "Auto-fill looks at everything below its minimum level, and makes one order for each supplier.",
-  "Send it by WhatsApp or email, and mark it as sent.",
-  "When the delivery arrives, receive the whole order in one tap."]},
- {"id": "07-items", "title": "Items", "sub": "Everything you keep", "lines": [
-  "Items is the full list of everything you keep, with what's in stock, its status, and its value.",
-  "Search, or filter by category, storage area, or status, like only what's running low.",
-  "Add new items one by one, or import your whole list from Excel.",
-  "Open any item to see where it's stored, and its recent history."]},
- {"id": "08-suppliers", "title": "Suppliers", "sub": "The people you buy from", "lines": [
-  "Suppliers keeps the people you buy from, with a contact name, phone, and email.",
-  "Link your items to a supplier, and orders go to the right place.",
-  "Reports then show how much you spend with each one."]},
- {"id": "09-reports", "title": "Reports", "sub": "Your stock in euros", "lines": [
-  "Reports turn your records into money. Pick the last week, month, or year.",
-  "At the top, what you bought, what you used, what you threw away, and what went missing at counts.",
-  "Below, charts show where your stock went, what runs out soon, and what isn't moving.",
-  "Print it, or save it as a PDF for your accountant."]},
- {"id": "10-history", "title": "History", "sub": "Every stock movement", "lines": [
-  "History lists every stock movement. What came in, what went out, when, where, and who did it.",
-  "Filter by type, or export everything to Excel.",
-  "Made a mistake? Correct it, or undo it. The original stays on record."]},
- {"id": "11-stock-lists", "title": "Stock lists", "sub": "Build your own list", "lines": [
-  "Stock lists let you build your own list, with the columns, filters, and order you need.",
-  "For example, only what's running low, with the supplier and the minimum level.",
-  "Save it to use again, or export it to Excel."]},
- {"id": "12-changes", "title": "Changes", "sub": "Who changed what", "lines": [
-  "Changes records every edit to your setup. Items, prices, recipes, suppliers, and settings.",
-  "It shows who changed what, the old value, and the new one.",
-  "Nothing here can be edited or deleted, so you always know what happened. Only managers can see it."]},
- {"id": "13-settings", "title": "Settings", "sub": "Business, staff and language", "lines": [
-  "In Settings, set your business name, currency, and type. The type switches on the features you need, like expiry dates or recipes.",
-  "Add your staff. Each person gets their own login, and a role that decides what they can do.",
-  "Pick day or night mode, and your language. English, Greek, Spanish, or German."]}
+ {
+  "id": "01-dashboard",
+  "title": "Dashboard",
+  "sub": "Your business at a glance",
+  "lines": [
+   "The Dashboard is the first thing you see. It shows your whole business at a glance.",
+   "The buttons at the top are for everyday jobs. Receive a delivery, use something, throw something away, or move stock between places.",
+   "Below them, what your stock is worth, how many items need reordering, what expires this week, and what you threw away this month.",
+   "Further down, what's running low, what's about to expire, and the latest activity, with who did what."
+  ]
+ },
+ {
+  "id": "02-stock-count",
+  "title": "Stock count",
+  "sub": "Check what's really on the shelves",
+  "lines": [
+   "Stock count is where you check what's really on the shelves.",
+   "Pick the storage area, like the fridge, and type what you see next to each item. You can type packs too, like one case plus four.",
+   "Set shelf order puts the list in the order you walk past things, so counting goes faster.",
+   "When you're done, post the count. Kadbel corrects the stock, and records any difference in euros."
+  ]
+ },
+ {
+  "id": "03-quick-scan",
+  "title": "Quick scan",
+  "sub": "Book stock with a barcode",
+  "lines": [
+   "Quick scan is the fastest way to book stock, with a barcode scanner or your phone's camera.",
+   "Choose what each scan does: use, receive, or waste. Then scan. Every scan is booked straight away.",
+   "Made a mistake? Press Undo in the list below."
+  ]
+ },
+ {
+  "id": "04-expiry",
+  "title": "Expiry",
+  "sub": "Use it before it goes off",
+  "lines": [
+   "Expiry shows your dated stock, soonest first, so nothing goes off at the back of the fridge.",
+   "Add the date when a delivery comes in, or add it later right here.",
+   "Kadbel assumes the oldest stock is used first, and the dashboard warns you a week before."
+  ]
+ },
+ {
+  "id": "05-recipes",
+  "title": "Recipes",
+  "sub": "What each sale uses up",
+  "lines": [
+   "Recipes tell Kadbel what one sale uses up. A cappuccino, for example, uses coffee and milk.",
+   "Use the raw amount. If part of it is trimmed off, like peel, fat or bone, enter that too. It counts as waste on every sale.",
+   "Kadbel works out what each one costs you, and what share of the price that is.",
+   "Load the sales report from your till, and everything you sold comes out of stock by itself.",
+   "Under Made in-house, add sauces or doughs you prepare. Recording a batch takes the ingredients out, and puts the finished product in."
+  ]
+ },
+ {
+  "id": "06-orders",
+  "title": "Orders",
+  "sub": "Buy from your suppliers",
+  "lines": [
+   "Orders is where you buy from your suppliers.",
+   "Auto-fill looks at everything below its minimum level, and makes one order for each supplier.",
+   "Send it by WhatsApp or email, and mark it as sent.",
+   "When the delivery arrives, receive the whole order in one tap."
+  ]
+ },
+ {
+  "id": "07-items",
+  "title": "Items",
+  "sub": "Everything you keep",
+  "lines": [
+   "Items is the full list of everything you keep, with what's in stock, its status, and its value.",
+   "Search, or filter by category, storage area, or status, like only what's running low.",
+   "Add new items one by one, or import your whole list from Excel.",
+   "Open any item to see where it's stored, and its recent history."
+  ]
+ },
+ {
+  "id": "08-suppliers",
+  "title": "Suppliers",
+  "sub": "The people you buy from",
+  "lines": [
+   "Suppliers keeps the people you buy from, with a contact name, phone, and email.",
+   "Link your items to a supplier, and orders go to the right place.",
+   "Reports then show how much you spend with each one."
+  ]
+ },
+ {
+  "id": "09-reports",
+  "title": "Reports",
+  "sub": "Your stock in euros",
+  "lines": [
+   "Reports turn your records into money. Pick the last week, month, or year.",
+   "At the top, what you bought, what you used, what you threw away, and what went missing at counts.",
+   "Below, charts show where your stock went, what runs out soon, and what isn't moving.",
+   "Print it, or save it as a PDF for your accountant."
+  ]
+ },
+ {
+  "id": "10-history",
+  "title": "History",
+  "sub": "Every stock movement",
+  "lines": [
+   "History lists every stock movement. What came in, what went out, when, where, and who did it.",
+   "Filter by type, or export everything to Excel.",
+   "Made a mistake? Correct it, or undo it. The original stays on record."
+  ]
+ },
+ {
+  "id": "11-stock-lists",
+  "title": "Stock lists",
+  "sub": "Build your own list",
+  "lines": [
+   "Stock lists let you build your own list, with the columns, filters, and order you need.",
+   "For example, only what's running low, with the supplier and the minimum level.",
+   "Save it to use again, or export it to Excel."
+  ]
+ },
+ {
+  "id": "12-changes",
+  "title": "Changes",
+  "sub": "Who changed what",
+  "lines": [
+   "Changes records every edit to your setup. Items, prices, recipes, suppliers, and settings.",
+   "It shows who changed what, the old value, and the new one.",
+   "Nothing here can be edited or deleted, so you always know what happened. Only managers can see it."
+  ]
+ },
+ {
+  "id": "13-settings",
+  "title": "Settings",
+  "sub": "Business, staff and language",
+  "lines": [
+   "In Settings, set your business name, currency, and type. The type switches on the features you need, like expiry dates or recipes.",
+   "Add your staff. Each person gets their own login, and a role that decides what they can do.",
+   "Pick day or night mode, and your language. English, Greek, Spanish, or German."
+  ]
+ }
 ]

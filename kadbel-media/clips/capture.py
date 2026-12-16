@@ -63,6 +63,10 @@ def seed(pg):
     pg.evaluate("""async()=>{const set={'Coffee beans':['5201000000017'],'Milk':['5201000000024',30,40],'Croissant (frozen)':['5201000000031',80,120],'Sugar':['5201000000048']};
       for(const i of list('items')){const v=set[i.name];if(!v)continue;const n={...i,sku:v[0]};if(v[1]!=null){n.min=v[1];n.par=v[2]}await put('items',n)}}""")
     pg.reload(); pg.wait_for_selector('.stats')
+    # oranges for fresh juice: 0.6 kg raw per glass, 0.25 kg of it is peel
+    pg.evaluate("""async()=>{const sup=list('suppliers')[0];const id=uid();await put('items',{id,name:'Oranges',category:'Fruit',unit:'kg',packName:'box',packSize:10,min:5,par:15,cost:1.6,sku:'',supplierId:sup?sup.id:''});
+      await put('recipes',{id:uid(),name:'Fresh orange juice',price:4,yields:1,lines:[{itemId:id,qty:0.6,trim:0.25}]})}""")
+    pg.reload(); pg.wait_for_selector('.stats'); move_form(pg, 'receive', 'Oranges', 10, cost=1.6)
     move_form(pg, 'waste', 'Milk', 2, 'Spoiled'); move_form(pg, 'use', 'Coffee beans', 0.4); move_form(pg, 'waste', 'Croissant (frozen)', 4)
     move_form(pg, 'receive', 'Sugar', 2, cost=1.3)
     # till report: 42 cappuccinos today
@@ -119,12 +123,15 @@ def clips(R, pg):
         R.unspot(); R.click('dialog[open] [data-go]', 0.8)
         line(2); R.spot('main .card:has-text("Dated stock")', 'oldest stock is used first'); R.go('dashboard', 0.8); R.scroll('main .two', 0.8); R.spot('main .two .card:nth-child(2)', 'warns you a week before')
     def c05():
-        line(0); R.go('recipes', 1.0); R.spot('main table tbody tr:nth-child(1)', 'what one sale uses up', 4)
-        R.click('main [data-act=editrecipe]', 0.6); pg.wait_for_selector('dialog[open]'); R.spot('dialog[open] form', 'A cappuccino', 6); R.snap(1.5); R.unspot(); R.close()
-        line(1); R.spot('main table', 'works out what each one costs', 4)
-        line(2); R.move('main [data-act=salesimport]'); R.spot('main [data-act=salesimport]', 'Load the sales report'); R.snap(0.6); R.unspot()
+        line(0); R.go('recipes', 1.0); R.spot('main table tbody tr:has-text("Cappuccino")', 'what one sale uses up', 4)
+        R.click('main tr:has-text("Cappuccino") [data-act=editrecipe]', 0.6); pg.wait_for_selector('dialog[open]'); R.spot('dialog[open] form', 'A cappuccino', 6); R.snap(1.5); R.unspot(); R.close()
+        line(1); R.click('main tr:has-text("orange") [data-act=editrecipe]', 0.6); pg.wait_for_selector('dialog[open]')
+        R.spot('dialog[open] .line [data-k=qty]', 'Use the raw amount', 6); R.snap(2.0)
+        R.spot('dialog[open] .line [data-k=trim]', 'trimmed off', 6); R.snap(4.0); R.spot('dialog[open] p:has-text("Use the raw amount")', 'counts as waste', 6); R.snap(3.5); R.unspot(); R.close()
+        line(2); R.spot('main table', 'works out what each one costs', 4)
+        line(3); R.move('main [data-act=salesimport]'); R.spot('main [data-act=salesimport]', 'Load the sales report'); R.snap(0.6); R.unspot()
         R.click('main [data-act=salesimport]', 0.6); R.spot('dialog[open] form', 'comes out of stock', 6); R.snap(1.5); R.unspot(); R.close()
-        line(3); R.spot(card('Made in-house'), 'Made in-house', 4); R.move('main [data-act=newprep]'); R.snap(0.8)
+        line(4); R.spot(card('Made in-house'), 'Made in-house', 4); R.move('main [data-act=newprep]'); R.snap(0.8)
     def c06():
         line(0); R.go('orders', 1.2); R.spot('main .head', 'buy from your suppliers', 4)
         line(1); R.move('main [data-act=autoorder]'); R.spot('main [data-act=autoorder]', 'Auto-fill'); R.snap(0.6); R.unspot(); R.click('main [data-act=autoorder]', 0.6)
