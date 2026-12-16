@@ -67,6 +67,7 @@ def seed(pg):
     pg.evaluate("""async()=>{const sup=list('suppliers')[0];const id=uid();await put('items',{id,name:'Oranges',category:'Fruit',unit:'kg',packName:'box',packSize:10,min:5,par:15,cost:1.6,sku:'',supplierId:sup?sup.id:''});
       await put('recipes',{id:uid(),name:'Fresh orange juice',price:4,yields:1,lines:[{itemId:id,qty:0.6,trim:0.25}]})}""")
     pg.reload(); pg.wait_for_selector('.stats'); move_form(pg, 'receive', 'Oranges', 10, cost=1.6)
+    pg.evaluate("async()=>{await put('settings',{...S.settings,vat:9})}")
     move_form(pg, 'waste', 'Milk', 2, 'Spoiled'); move_form(pg, 'use', 'Coffee beans', 0.4); move_form(pg, 'waste', 'Croissant (frozen)', 4)
     move_form(pg, 'receive', 'Sugar', 2, cost=1.3)
     # till report: 42 cappuccinos today
