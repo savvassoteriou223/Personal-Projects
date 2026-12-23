@@ -1,5 +1,5 @@
 """Week 3 Reels (21 to 27 Dec 2026). Run: REELS_OUT=<repo>/kadbel-media/week3 python3 week3.py [name ...]
-Tue is German, Thu is Spanish (text-only: no German or Spanish app screens in shots/ yet).
+Tue was German (deleted 23 Dec). From 23 Dec 2026 all posts are in English only.
 Sat uses the warehouse screens from ../../app-screens (warehouse sample data only)."""
 import sys
 from PIL import Image, ImageDraw
@@ -46,10 +46,10 @@ render.REELS = {
    phone_scene('cafe-reports', 'See what went missing, in euros.', 3.0),
    end()], M + 'trap-s3.wav'),
  '4-thu-mistake': ([
-   ('paper', {'title': ('Antes:', 'pedir de memoria.'),
-              'lines': [('Leche', '¿20 L?', True), ('Café', 'como siempre', True), ('Azúcar', '¿?', True), ('Vasos', '2 cajas', False)]}),
-   slide_text([('Después:', F(BLACK, 96), OR), ('pide según tu stock real.', F(BLACK, 88), WH)], 2.6),
-   slide_text([('Importa tu lista de Excel.', F(BLACK, 80), WH), ('Cuenta en el móvil.', F(BLACK, 80), OR), ('Listo en minutos.', F(BOLD, 56), GR)], 2.8),
+   ('paper', {'title': ('Before:', 'ordering from memory.'),
+              'lines': [('Milk', '20 L?', True), ('Coffee', 'the usual', True), ('Sugar', '??', True), ('Cups', '2 boxes', False)]}),
+   slide_text([('After:', F(BLACK, 96), OR), ('order from your real stock.', F(BLACK, 88), WH)], 2.6),
+   slide_text([('Import your list from Excel.', F(BLACK, 80), WH), ('Count on your phone.', F(BLACK, 80), OR), ('Ready in minutes.', F(BOLD, 56), GR)], 2.8),
    end()], M + 'house-s3.wav'),
  '5-fri-offer': ([
    slide_text([('€19', F(BLACK, 300), OR), ('a month for early customers', F(BLACK, 72), WH), ('Try it free for 30 days first.', F(BOLD, 54), GR)], 3.2, label='OFFER'),
@@ -71,5 +71,5 @@ render.REELS = {
 
 if __name__ == '__main__':
     for n in (sys.argv[1:] or render.REELS):
-        HEADING['value'] = 'Pedido del jueves' if n == '4-thu-mistake' else 'Stock count'
+        HEADING['value'] = 'Thursday order' if n == '4-thu-mistake' else 'Stock count'
         render.render(n)
