@@ -198,8 +198,8 @@ def clips(R, pg):
         R.move('main [data-act=expmoves]'); R.spot('main [data-act=expmoves]', 'export everything'); R.snap(0.8); R.unspot()
         line(2); R.spot('main .card:last-child tbody tr:has([data-act=correct]) td:last-child', 'Correct it, or undo it', 6); R.move('main .card:last-child tbody tr:has([data-act=correct]) [data-act=correct]'); R.snap(1.5)
     def c11():
-        pg.evaluate("async()=>{for(const i of list('items'))if(i.name==='Sugar'||i.name==='Coffee beans')await put('items',{...i,min:i.name==='Sugar'?10:6})}"); pg.wait_for_timeout(300)
-        line(0); R.go('lists', 1.0); R.spot('main .card .row:nth-child(2)', 'the columns', 4); R.spot('main .card .row:first-child', 'filters', 4)
+        pg.evaluate("async()=>{for(const i of list('items'))if(i.name==='Sugar'||i.name==='Coffee beans')await put('items',{...i,min:Math.ceil((compute().total[i.id]||0)+2)})}"); pg.wait_for_timeout(300)
+        line(0); R.go('lists', 1.0); R.spot('main details[data-cols] .row', 'the columns', 4); R.spot('main .card .row:first-child', 'filters', 4)
         line(1); R.check('main input[data-v=low]', 0.6); R.check('main input[data-col=supplier]', 0.5); R.check('main input[data-col=min]', 0.8); R.spot('main .card:last-of-type', 'only what', 4)
         line(2); R.spot('main [data-act=saveview]', 'Save it'); R.move('main [data-act=saveview]'); R.snap(0.6); R.spot('main [data-act=expxlsx]', 'export it to Excel'); R.move('main [data-act=expxlsx]'); R.snap(0.6)
     def c12():

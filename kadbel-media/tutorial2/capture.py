@@ -46,7 +46,7 @@ with sync_playwright() as p:
     line(1); R.type('#setup [name=name]', 'Corner Café')
     R.spot('#setup label:has([name=type])', 'what kind of business'); R.select('#setup [name=type]', 'cafe')
     R.spot('#setup label:has([name=sample])', 'load some sample stock'); R.click('#setup [name=sample]', 0.9); R.unspot()
-    R.click('#setup [data-submit]', 0.3); pg.wait_for_selector('.stats'); pg.wait_for_timeout(500); R.snap(0.8, toast=False)
+    R.click('#setup [data-submit]', 0.3); pg.wait_for_selector('.stats'); pg.evaluate("store.set('startDone',true);render()"); pg.wait_for_timeout(500); R.snap(0.8, toast=False)
     # 2 home
     line(2); R.move('.stats'); R.snap(1.2, toast=False)
     low = 'main .two .card:first-child'
@@ -62,6 +62,7 @@ with sync_playwright() as p:
     for f, v, w in [('name', 'Oat milk', 'A name'), ('unit', 'L', 'a unit'), ('cost', '2.10', 'the cost'), ('min', '6', 'the level')]:
         R.spot(f'dialog label:has([name={f}])', w); R.type(f'dialog [name={f}]', v)
     R.unspot()
+    R.click('dialog details summary', 0.3)
     sup = pg.eval_on_selector_all('dialog [name=supplierId] option', 'o=>o.map(x=>x.value).filter(Boolean)')
     if sup: R.select('dialog [name=supplierId]', sup[0])
     R.click('dialog [data-go]', 1.0)
@@ -104,7 +105,7 @@ with sync_playwright() as p:
     R.click('nav [href="#items"]', 1.2); R.spot('#itemTable', 'out of stock by itself')
     # 12-14 count, on a phone
     mob = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True).new_page(); M = Rec(mob, 2, 'phone')
-    mob.goto('http://127.0.0.1:4995/'); mob.fill('#auth [name=name]', 'Maria'); mob.fill('#auth [name=password]', 'secret123'); mob.press('#auth [name=password]', 'Enter'); mob.wait_for_selector('.stats')
+    mob.goto('http://127.0.0.1:4995/'); mob.fill('#auth [name=name]', 'Maria'); mob.fill('#auth [name=password]', 'secret123'); mob.press('#auth [name=password]', 'Enter'); mob.wait_for_selector('.stats'); mob.evaluate("store.set('startDone',true);render()")
     line(12); M.snap(0.6, toast=False); mob.evaluate("location.hash='count'"); mob.wait_for_timeout(500); M.snap(1.0)
     M.spot('#countTable', 'walk the shelves', 4)
     line(13); ins = mob.locator('#countTable input')
