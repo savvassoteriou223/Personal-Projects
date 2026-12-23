@@ -23,12 +23,11 @@ button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;padding:0}
 input{-webkit-user-select:text;user-select:text}
 :focus-visible{outline:3px solid var(--out);outline-offset:2px}
-#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+#app{height:var(--h,100%);max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 u{text-decoration:none;display:inline-flex;flex:none;line-height:0}u svg{width:1em;height:1em;display:block}
-.ln strong u,.what u{font-size:22px;vertical-align:-4px;margin-right:8px;color:var(--ic)}.edge u{font-size:18px;margin-right:8px}
-#tray u,#plan .grid u,#plan .rev u{color:var(--ic)}#plan .grid [aria-pressed=true] u{color:inherit}
+.ln strong u{font-size:22px;vertical-align:-4px;margin-right:8px;color:var(--ic)}.edge u{font-size:18px;margin-right:8px}
 ::placeholder{color:inherit;opacity:.7}
 </style>
 </head>
@@ -82,29 +81,13 @@ header{padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;flex
 <main id="view"><div id="day"></div></main>
 <style>
 footer{position:relative;background:var(--panel);border-radius:26px 26px 0 0;padding:14px 0 calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -8px 30px rgba(20,24,60,.13);z-index:10}
-#tray{display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;grid-auto-columns:78px;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}#tray::-webkit-scrollbar{display:none}
-#tray button{height:66px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600}
-#tray button:active{background:var(--fill)}#tray u{text-decoration:none;font-size:27px;line-height:1.1}
-#tray button span{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #offer{display:flex;align-items:center;gap:8px;padding:0 16px 12px;font-size:15px;line-height:1.35}#offer span{flex:1}
-#mine{display:block;width:calc(100% - 32px);margin:0 16px 10px;min-height:52px;border-radius:26px;font-size:18px;background:var(--out);color:var(--on)}
-#panel{max-height:56vh;overflow-y:auto}
-#plan{position:absolute;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 0 0}
-#plan .top{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:44px}#plan .top span{flex:1;color:var(--mute);font-weight:600}
-#plan .in2{flex:1;overflow-y:auto;padding:6px 16px 20px;display:flex;flex-direction:column;gap:18px}
-#plan h1{font-size:27px;line-height:1.15;margin:6px 0 0;text-wrap:balance}#plan h1:focus{outline:none}#plan h2{font-size:17px;margin:0 0 8px}
-#plan .what{font-size:19px;font-weight:700;margin:0}
-#plan .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-#plan .grid button{min-height:80px;border-radius:20px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;padding:0 4px;overflow:hidden}
-#plan .grid u{text-decoration:none;font-size:30px;line-height:1.1}#plan .grid span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#plan .grid [aria-pressed=true]{background:var(--out);color:var(--on)}
-#plan .wrap{display:flex;flex-wrap:wrap;gap:8px}#plan .wrap .ch{background:var(--panel);min-height:48px;border-radius:24px;padding:0 16px}#plan .wrap .ch[aria-pressed=true]{background:var(--out);color:var(--on)}
-#plan .len{display:flex;align-items:center;gap:8px;margin-bottom:10px}#plan .len b{flex:1;text-align:center;font-size:25px;font-variant-numeric:tabular-nums}#plan .len button{width:56px;height:48px;border-radius:24px;background:var(--panel);font-size:24px;font-weight:700}
-#plan .rev{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border-radius:18px;padding:12px 14px;min-height:64px}#plan .rev u{text-decoration:none;font-size:26px}#plan .rev p{margin:0;flex:1;min-width:0}#plan .rev b{display:block;overflow-wrap:anywhere}#plan .rev p span{color:var(--mute);font-size:14.5px}#plan .rev em{font-style:normal;font-weight:600;color:var(--mute)}
-#plan .foot{padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);background:var(--panel);border-radius:26px 26px 0 0;box-shadow:0 -8px 30px rgba(20,24,60,.13)}#plan .foot .go{width:100%;min-height:54px;border-radius:27px;font-size:18px}#plan .go:disabled{opacity:.4;cursor:default}
-#plan .own{display:flex;gap:8px}#plan .own input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:var(--panel);padding:0 18px;font-size:17px}
-#type{display:flex;gap:8px;padding:0 16px 10px}
-#type input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:var(--fill);padding:0 18px;font-size:17px}
+#mine{display:block;width:calc(100% - 32px);margin:0 16px;min-height:56px;border-radius:28px;font-size:17px;font-weight:600;background:var(--out);color:var(--on)}
+#chat{height:100%;display:flex;flex-direction:column;gap:8px;padding:0 16px}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}#log::before{content:"";margin-top:auto}
+#log p{margin:0;padding:10px 14px;border-radius:18px;max-width:88%;overflow-wrap:anywhere;font-size:16.5px;line-height:1.35}#log .bot{background:var(--fill);align-self:flex-start;border-bottom-left-radius:5px}#log .me{background:var(--out);color:var(--on);align-self:flex-end;border-bottom-right-radius:5px}#log b{display:block;margin-top:2px}
+.tell{display:flex;gap:8px;margin:0}.tell input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:var(--fill);padding:0 18px;font-size:17px}
+.chat header{display:none}.chat #view{padding-top:env(safe-area-inset-top)}.chat footer{height:max(260px,52%);flex:none}.chat #bottom{height:100%}
 #panel{padding:0 16px;display:flex;flex-direction:column;gap:12px}
 .ln{display:flex;align-items:center;gap:8px;min-height:44px}
 .ln>span{flex:1;min-width:0}.ln strong{font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -120,7 +103,6 @@ footer{position:relative;background:var(--panel);border-radius:26px 26px 0 0;pad
 <div id="toast" role="alert" hidden></div>
 <div id="bottom"></div>
 </footer>
-<div id="plan" role="dialog" aria-modal="true" aria-labelledby="ph" hidden></div>
 </div>
 <script>
 // The day as pure data. No screen code here.
@@ -182,7 +164,7 @@ const Day = (() => {
   }
 
   // Puts everything without a fixed time where it fits. What no longer fits today goes to tomorrow, never into the night.
-  function flow(items, date, set, today, now) {
+  function flow(items, date, set, today, now, deep = 0) {
     if (date < today) return { items, moved: [] };
     const n = date === today ? now : null, moved = [];
     const loose = items.filter(i => i.date === date && !i.lock && !i.done && !(n !== null && i.start != null && i.start <= n && i.start + i.len > n))
@@ -196,12 +178,14 @@ const Day = (() => {
     let L = items.filter(i => !loose.includes(i)), cooked = 0;
     for (const x of loose) {
       const m = slot(L, x, set, n, isEat(x) ? cooked : 0);
+      // Longer than any day has room for: it gets a place anyway, and the warning says why.
+      if (m === null && deep > 6) { L = [...L, { ...x, start: set.wake + 60 + (x.out ? x.ready + x.travel : 0) }]; continue; }
       if (m === null) { L = [...L, { ...x, date: dayAdd(date, 1), start: null }]; moved.push(x); continue; }
       L = [...L, m === x.start ? x : { ...x, start: m }];
       if (isCook(x)) cooked = m + x.len;
     }
     let out = items.map(i => L.find(x => x.id === i.id));
-    if (moved.length) out = flow(out, dayAdd(date, 1), set, today, now).items;
+    if (moved.length) out = flow(out, dayAdd(date, 1), set, today, now, deep + 1).items;
     return { items: out, moved };
   }
 
@@ -325,26 +309,121 @@ const Sass = (() => {
     over: ['N, a day has 24 hours. I checked.', 'Cute plan, N. And sleep is when?', 'N, are there two of you?', 'Bold, N. Your bed disagrees.', 'N, your pillow filed a complaint.', 'This is a week, N. Not a day.'],
     norest: ['N, sitting down is allowed.', 'Not one break, N? Not one?', 'N, the sofa misses you.', 'You forgot to schedule breathing, N.'],
     clash: ['Two places at once, N? Teach me.', 'N, teleporting is not a thing yet.', 'Pick one, N. You are one person.'],
-    busy: ['It fits, N. Barely. Hands off.', 'N, step away from the buttons.', 'Main character schedule, N.', 'That is plenty, N. Truly.'],
+    busy: ['It fits, N. Barely. Hands off.', 'N, step away from the phone.', 'Main character schedule, N.', 'That is plenty, N. Truly.'],
     pushed: ['Nice try, N.', 'N, no.', 'Absolutely not, N.', 'Ambitious, N.'],
     fixed: ["Fixed. You're welcome, N.", 'Sorted. Try to look surprised, N.', 'There, N. Was that so hard?'],
     done: ['Done, N. Now do nothing. Beautifully.', 'All done, N. Sofa. Go.', 'Look at you, N. Finished.'],
     empty: ['Suspiciously free, N', 'Nothing planned, N? Who are you?', 'A free day, N. Frame it.'],
-    pick: ["What's the plan, N?", 'Talk to me, N. What do we have?', 'Tell me everything, N.'],
-    ask: ['And how long really, N?', 'Be honest, N. I will know.', 'Realistically, N. Not optimistically.', 'Whatever you were about to say, N, add a bit.'],
-    Date: ['How long is he worth, N?', 'Take your time with this one, N.'], Friends: ['"Just one drink", N? Sure.', 'And when do you all actually leave, N?'], Shower: ['With or without the concert, N?'],
-    Shopping: ['"Just one thing", N? Right.'], Work: ['How long are they keeping you, N?'], Call: ['A quick call, N? Define quick.'], Study: ['Studying, N, or sitting near a book?'], Clean: ['Clean clean, N, or guests are coming clean?'], Gym: ['Look at you, N. How long?'], Dance: ['Show off, N. How long?'],
-    prep: ['How long do you take to get ready, N? The real number.'],
-    check: ['Did I get that right, N?', 'Read it back to me, N.'],
-    planned: ['Planned, N. You just have to show up.', 'All sorted, N. I even left you air.', 'Your day, N. Do not improve it.'],
+    pick: ['Speak, N.', 'Go on, N. Overwhelm me.', 'Let me guess, N. Everything?', 'Your assistant is listening, N. Unpaid, but listening.'],
+    ask: ['Real number, N, not the hopeful one.', 'And do not say five minutes.', 'I have trust issues, N, so be honest.', 'Whatever you were about to say, add a bit.'],
+    Date: ['Ooh. How much of your evening does he deserve?', 'A date. Try not to be fashionably late.', 'Is this a quick hello or a whole film, N?'], Friends: ['"Just one drink", you said. Last time too, probably.', 'We both know goodbye alone takes 40 minutes.', 'Is there gossip? Add an hour.'], Shower: ['With or without the concert?', 'Are we washing or reflecting on life?'],
+    Shopping: ['"Just one thing", said nobody ever.', 'For one item, or for a new personality?'], Work: ['Ugh, them again.', 'How long are they keeping you hostage?'], Call: ['A quick call. Define quick.', 'Is this a call or a podcast?'], Study: ['Studying, or sitting near a book?', 'Does this include the 20 minutes of finding a pen?'], Clean: ['Clean, or guests are coming clean?', 'Will you find old photos and stop? Be honest.'],
+    Gym: ['Look who has a gym era.', 'Does that include the playlist crisis?'], Dance: ['Show off.', 'The floor has been warned.'], Walk: ['A walk. Very 19th century of you.', 'Around the block, or a journey of self discovery?'], Nap: ['Finally, a good idea.', 'My favourite one so far.'], Coffee: ['Coffee, or a three hour debrief with a cup in it?', 'So, gossip with a receipt.'], Cook: ['Chef N in the building.', 'Real cooking, or assembling?'], Laundry: ['The mountain calls.', 'Does this include folding, or is the chair doing that?'], Doctor: ['Very responsible. Who are you?', 'Add the waiting room, N. There is always a waiting room.'], Nails: ['Priorities. I respect it.', 'And the ten minutes of choosing a colour?'], Movie: ['A film, or an hour of choosing one?', 'Do trailers count?'], Eat: ['Sitting down, like a person, yes?', 'A proper break. I approve.'],
+    far: ['And how do we get there, magic carpet?', 'Traffic exists, N. Sadly.', 'Closer than you say or further than you admit?'],
+    prep: ['The big one, N. I will not judge. I will judge.', 'And "I am ready" means shoes on, N.'],
+    time: ['Almost there.', 'One more thing and I leave you alone.'],
+    planned: ['Look at that. A functioning day.', 'All you have to do is show up, N.', 'Your day, N. Do not improve it.', 'I even left you air. You are welcome.'],
+    long: ['Wow. Moving in there?', 'Clearing your schedule, I see.', 'That is a season, not an activity.'], quick: ['Adorable. I will pretend to believe that.', 'Record time. We will see.'],
+    gone: ['Gone. It never loved you anyway.', 'Deleted. Growth.', 'Cancelling plans, my favourite hobby.'], ok: ['Fine, fine.', 'Changed your mind? Shocking.', 'Done. Again.'],
+    huh: ['I speak three languages, N. That was none of them.', 'Come again?', 'Bless you.'],
     ready: ['And no, five more minutes is not a thing.', 'The outfit will not pick itself, N.', 'Start now and pretend you were always this organised.'],
     leave: ['Shoes. Keys. Go, N.', 'Out the door, N. The mirror agrees, you look great.', '"Almost ready" does not count, N.'],
     bed: ['Phone down, N. Yes, this phone.', 'Your bed called, N. It misses you.', 'Tomorrow can wait, N. That is its whole job.']
   };
+  const nm = s => s.replace(/\bN\b/g, N), at = {};
   // Same situation, same line: it must not change while she is looking at it.
-  const say = (kind, seed = '') => { let h = 7; for (const c of kind + seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 15; const a = L[kind] || L.ask; return a[(h >>> 0) % a.length].replace(/\bN\b/g, N); };
-  return { say, many: 6 };
+  const say = (kind, seed = '') => { let h = 7; for (const c of kind + seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 15; const a = L[kind]; return nm(a[(h >>> 0) % a.length]); };
+  // In conversation: never the same line twice in a row.
+  const next = kind => { const a = L[kind]; at[kind] = at[kind] == null ? Math.floor(Math.random() * a.length) : (at[kind] + 1) % a.length; return nm(a[at[kind]]); };
+  return { say, next, has: k => Boolean(L[k]), many: 6 };
 })();
+</script>
+<script>
+// Understands what she types. Pure text in, plain facts out, so it can be tested without a screen.
+const Talk = (() => {
+  const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, 'forty five': 45, fifty: 50, sixty: 60, ninety: 90 };
+  const H = '(?:h|hr|hrs|hour|hours)', M = '(?:m|min|mins|minute|minutes)', N = '(\\d+(?:[.,]\\d+)?)', f = s => parseFloat(s.replace(',', '.'));
+  const MEAL = [[/\bbreakfast\b/i, 480], [/\b(lunch|brunch)\b/i, 780], [/\bdinner\b/i, 1170]];
+  // Every length becomes {90}, every trip becomes <20>, so words like "and" can no longer break them.
+  function tidy(text) {
+    let s = ' ' + text.replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/\s+/g, ' ') + ' ';
+    const to = (re, fn) => { s = s.replace(re, (...a) => ' {' + Math.round(fn(...a)) + '} '); };
+    to(/\bhalf (?:an? )?(?:hour|h)\b/gi, () => 30); to(/\b(?:a )?quarter (?:of an )?hour\b/gi, () => 15);
+    s = s.replace(/\b(forty five|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)(?= (?:and a half )?(?:hours?|hrs?|minutes?|mins?)\b)/gi, x => NUM[x.toLowerCase()]);
+    s = s.replace(/\b(?:a )?couple(?: of)? (?=hours|hrs)/gi, '2 ').replace(/\b(?:about|around|like|maybe|roughly|approx\.?|probably) (?=\d|half)/gi, '');
+    to(new RegExp(N + ' ?' + H + ' (?:and )?(?:a )?half\\b', 'gi'), (m, a) => f(a) * 60 + 30); to(new RegExp(N + ' and a half ' + H + '\\b', 'gi'), (m, a) => f(a) * 60 + 30);
+    to(new RegExp('\\b\\d+ ?(?:-|to|or) ?' + N + ' ?' + H + '\\b', 'gi'), (m, a) => f(a) * 60); to(new RegExp('\\b\\d+ ?(?:-|to|or) ?' + N + ' ?' + M + '\\b', 'gi'), (m, a) => f(a));
+    to(new RegExp('\\b' + N + ' ?' + H + ' ?(?:and )?(\\d{1,2})(?: ?' + M + ')?\\b(?! ?(?:am|pm|:|m\\b|min|away|far|drive|walk|by |there|from ))', 'gi'), (m, a, b) => f(a) * 60 + +b);
+    to(new RegExp('\\b' + N + ' ?' + H + '\\b', 'gi'), (m, a) => f(a) * 60); to(new RegExp('\\b' + N + ' ?' + M + '\\b', 'gi'), (m, a) => f(a));
+    return s.replace(/\{(\d+)\}\s*(?:away|far|there|(?:to|and) (?:get|go|drive|walk) there|to get there|from (?:here|home)|(?:by|with the) (?:car|bus|foot|bike)|drive|driving|walk away|walking|of (?:driving|travel)|travel|trip|commute|each way|one way)\b/gi, '<$1>')
+      .replace(/\b(?:next door|very close|super close|just around the corner|around the corner)\b/gi, '<5>');
+  }
+  const hm = (h, m, ap, other) => { h = +h; m = +(m || 0); if (h > 24 || m > 59) return null; ap = (ap || '').toLowerCase()[0]; if (ap === 'p') h = h % 12 + 12; else if (ap === 'a') h %= 12; else if (other !== true && h >= 1 && h <= 7) h += 12; return h * 60 + m; };
+  // Takes the facts out of one piece of text; what is left over is the name.
+  function facts(s) {
+    let vague = false; const r = {}, cut = re => { const m = s.match(re); if (m) s = s.replace(m[0], ' '); return m; }; let m;
+    s = ' ' + s + ' ';
+    if ((m = cut(/<(\d+)>/))) { r.travel = +m[1]; r.out = true; }
+    if ((m = cut(/\s(?:from |between )?(\d{1,2})(?:[:.](\d{2}))? ?(am|pm)? ?(?:-|to|until|till|and) ?(\d{1,2})(?:[:.](\d{2}))? ?(am|pm)?(?=\s)/i)) && (m[3] || m[6] || m[2] || m[5] || /from|between|to|until|till|-/.test(m[0]))) {
+      const b = hm(m[4], m[5], m[6]); let a = hm(m[1], m[2], m[3] || (m[6] && +m[1] % 12 < +m[4] % 12 ? m[6] : ''), +m[1] >= 6); if (a != null && b != null) { let l = b - a; if (l <= 0) l += l + 720 > 0 ? 720 : 1440; r.start = a; r.len = Math.min(l, 840); }
+    }
+    if (r.start == null && (m = cut(/\s(?:at |from |around |by |to )?(\d{1,2})[:.](\d{2}) ?(am|pm)?(?=\s)/i) || cut(/\s(?:at |from |around |by |to )?(\d{1,2})() ?(am|pm)(?=\s)/i) || cut(/\s(?:at|from|around) (\d{1,2})()()(?: o'?clock)?(?=\s)/i) || cut(/\s(\d{1,2})()() o'?clock(?=\s)/i))) { const t = hm(m[1], m[2], m[3], m[1][0] === '0'); if (t != null) { r.start = t; vague = !m[3] && m[1][0] !== '0'; } }
+    if (r.start == null && cut(/\s(?:at )?(?:noon|midday)(?=\s)/i)) r.start = 720;
+    if ((m = cut(/\{(\d+)\}/)) && r.len == null) r.len = +m[1];
+    if ((m = cut(/\{(\d+)\}/)) && r.travel == null) { r.travel = +m[1]; r.out = true; }
+    if (r.start == null) { if (cut(/\s(?:in the |this |tomorrow )?morning(?=\s)|\sfirst thing(?=\s)/i)) r.near = 540; else if (cut(/\s(?:in the |this |tomorrow )?afternoon(?=\s)/i)) r.near = 870; else if (cut(/\s(?:in the |this |tomorrow )?evening(?=\s)|\s(?:tonight|at night|late|after work)(?=\s)/i)) r.near = 1140; else if (cut(/\s(?:any ?time|whenever|doesn'?t matter)(?=\s)/i)) r.near = null; }
+    if (cut(/\s(?:at|from|in) (?:my )?(?:home|house)(?=\s)|\s(?:it'?s )?online(?=\s)|\son zoom(?=\s)/i)) { r.out = false; delete r.travel; }
+    let k; for (k = 0; k < 14; k++) { const b = s; s = s.replace(/^\s*(?:ok|okay|so|hi|hey|hello|well|um|uh|first|firstly|later|maybe|please|i'?m|i'?d|i'?ll|i've|i|we|let'?s|want|wanna|need|have|has|had|got|gotta|gonna|going|would|like|love|should|must|can|to|go|do|doing|get|some|a|an|the|my|for|at|also|then|and|just|probably|in|on|it|of|is|takes?|will|with a|with the|squeeze in|plan|add) (?=\s*\S)/i, ' '); if (s === b) break; }
+    for (k = 0; k < 8; k++) { const b = s; s = s.replace(/\s(?:for|at|in|to|from|around|about|on|the|a|is|it|its|it's|takes?|will|be|should|of|and|then|also|but|which|that|please|too|done|today|starts?|starting|lasts?|by|away)\s*[.!?]*\s*$/i, ' '); if (s === b) break; }
+    const name = s.replace(/[{}<>]/g, ' ').replace(/^[\s.,!?:-]+|[\s.,!?:-]+$/g, '').replace(/\s+/g, ' ').slice(0, 40);
+    if (r.len > 840) delete r.len;
+    if (vague && r.start >= 480 && r.start < 720 && /\b(dinner|drinks|date|party|friends|movie|cinema|concert|bf|boyfriend)\b/i.test(name)) r.start += 720;
+    if (/\p{L}{2}/u.test(name)) { r.name = name[0].toUpperCase() + name.slice(1).replace(/\bsavvas\b/g, 'Savvas'); if (r.near === undefined && r.start == null) { const q = MEAL.find(([re]) => re.test(name)); if (q && !/\b(make|cook|prepare)\b/i.test(name)) r.near = q[1]; } }
+    return r;
+  }
+  function day(text, today) {
+    let s = ' ' + text + ' ', d = null; const { dayAdd } = Day;
+    const cut = re => { const m = s.match(re); if (m) s = s.replace(m[0], ' '); return m; };
+    if (cut(/\s(?:for |to |on )?tomorrow(?! (?:morning|afternoon|evening))(?=[\s,.!?])/i)) d = dayAdd(today, 1); else if (/\stomorrow\s/i.test(s)) d = dayAdd(today, 1); else if (cut(/\s(?:for )?today(?=[\s,.!?])/i)) d = today;
+    const w = cut(/\s(?:for |to |on |this |next )*(sun|mon|tues|wednes|thurs|fri|satur)day(?=[\s,.!?])/i);
+    if (w) { const k = ['sun', 'mon', 'tues', 'wednes', 'thurs', 'fri', 'satur'].indexOf(w[1].toLowerCase()); d = dayAdd(today, 1); while (new Date(d + 'T12:00').getDay() !== k) d = dayAdd(d, 1); }
+    return { text: s, date: d };
+  }
+  // "gym for an hour, laundry and dinner with Anna at 8" becomes three things with everything she already said.
+  function hear(text, today) {
+    const d = day(tidy(text), today), out = [];
+    let parts = d.text.replace(/\bgo(?:ing)? out\b/gi, 'going-out').split(/,|;|\n|&|\+|\.\s|!\s|\band then\b|\bthen\b|\bafter that\b|\band also\b|\balso\b|\bplus\b/i).flatMap(p => {
+      const a = p.split(/\s+and\s+/i), r = [];
+      a.forEach(x => { const q = r[r.length - 1]; if (q && /\b(meet|see|visit|with|call|buy|between|from)\b/i.test(q) && /^\s*(?:my |the )?\S+\s*(?:[{<].*|at .*|from .*|\d.*)?$/i.test(x) && !/\b(gym|laundry|shopping|dinner|lunch|breakfast|eat|cook|clean|study|work|shower|nap|sleep|walk|dance|yoga|coffee|drinks|nails|hair|dentist|doctor|movie)/i.test(x)) r[r.length - 1] = q + ' and ' + x; else r.push(x); });
+      return r;
+    });
+    for (const p of parts) {
+      if (!p.trim()) continue;
+      const x = facts(p.replace(/going-out/gi, 'going-out'));
+      if (x.name) { x.name = x.name.replace(/going-out/i, 'Going out'); out.push(x); }
+      else if (out.length && Object.keys(x).length) { const q = out[out.length - 1]; for (const k in x) if (q[k] == null || k === 'near') q[k] = x[k]; }
+      else if (Object.keys(x).length) out.push(x);
+    }
+    return { items: out, date: d.date };
+  }
+  // An answer to a question: "1 hour, 20 min away", "2h", "20", "home", "no idea".
+  function answer(text, want) {
+    if (want === 'go') text = text.replace(/((?:\d+|hour|min\w*|m|h))\s+(?:walk|run|drive|ride|bus|taxi)\b/gi, '$1');
+    const t = tidy(text), x = facts(day(t, '2026-01-01').text), bare = [...t.replace(/\{\d+\}|<\d+>|\d{1,2}[:.]\d\d|\d+ ?(?:am|pm)|at \d+/gi, ' ').matchAll(/\d+(?:[.,]\d+)?/g)].map(m => f(m[0]));
+    const len = n => (n <= 6 ? n * 60 : n);
+    if (/\b(home|here|my place|my house|nowhere|zero|not going)\b/i.test(t) && x.travel == null) x.out = false;
+    if (want === 'go') { if (x.travel == null && x.len != null) { x.travel = x.len; x.out = true; } if (x.len != null) delete x.len; if (x.travel == null && x.out !== false && bare.length) { x.travel = bare[0]; x.out = bare[0] > 0; } }
+    else if (want === 'ready') { if (x.len == null && bare.length) x.len = bare[0]; if (x.len == null && /\b(no|none|nothing|zero)\b/i.test(t)) x.len = 0; }
+    else { if (x.len == null && bare.length) x.len = len(bare.shift()); if (x.travel == null && x.out !== false && bare.length) { x.travel = bare[0]; x.out = bare[0] > 0; } }
+    if (x.len > 840) { delete x.len; x.silly = true; }
+    if (x.len != null) x.len = Math.min(840, x.len ? Math.max(5, Math.round(x.len / 5) * 5) : 0); if (x.travel != null) x.travel = Math.min(240, Math.round(x.travel / 5) * 5 || 5);
+    x.unsure = /\b(idk|dunno|no idea|not sure|don'?t know|whatever|you (?:decide|choose|pick)|skip|surprise me|no clue)\b/i.test(t);
+    return x;
+  }
+  const no = t => /^\s*(?:no|nope|nah|none|nothing|not really|no thanks|all flexible|flexible|any ?time|whenever|ok|okay|done|perfect|great|good|looks good|love it|thanks|thank you|thx|fine|yes|yep|yeah|cool|nice|that'?s (?:it|all|fine|good))(?:[\s,]*(?:thanks|thank you|thx|it|is|that'?s|for me|to me|fine|good|great|perfect|now|all|changes|set times?|yet))*[\s.!]*$/i.test(t);
+  return { hear, answer, no };
+})();
+if (typeof module !== 'undefined') module.exports = Talk;
 </script>
 <script>
 // Reminders: works out what should ring from the plan, and keeps the sender in step with every change.
@@ -449,8 +528,8 @@ const Icons = {
 // The screen. State in, picture out; every change goes through commit().
 (() => {
   const $ = s => document.querySelector(s), PX = 1.3, KEY = 'dayshape-1', { clock, iso, dayAdd } = Day;
-  const ICONS = [['Cook', 45], ['Eat', 30], ['Study', 90], ['Work', 480, 1], ['Gym', 75, 1], ['Friends', 120, 1], ['Shower', 20], ['Clean', 45], ['Coffee', 60, 1], ['Shopping', 45, 1], ['Dance', 60, 1], ['Date', 120, 1], ['Call', 20], ['Nap', 30], ['Walk', 40, 1], ['Doctor', 45, 1], ['Laundry', 20], ['Nails', 60, 1], ['Movie', 120]];
-  const GUESS = [[/cook/i, 'Cook'], [/eat|breakfast|lunch|meal/i, 'Eat'], [/stud|homework|exam|read/i, 'Study'], [/work|office|meeting/i, 'Work'], [/gym|yoga|pilates|run|train/i, 'Gym'], [/friend|party|drinks|dinner|birthday/i, 'Friends'], [/shower|bath/i, 'Shower'], [/clean|tidy/i, 'Clean'], [/coffee|cafe/i, 'Coffee'], [/shop|market|grocer|pharmacy|bank/i, 'Shopping'], [/dance/i, 'Dance'], [/\bbf\b|boyfriend|date/i, 'Date'], [/call|phone/i, 'Call'], [/nap/i, 'Nap'], [/walk/i, 'Walk'], [/nails|hair|lashes|brows|salon/i, 'Nails'], [/doctor|dentist/i, 'Doctor'], [/laundry/i, 'Laundry'], [/movie|film|netflix/i, 'Movie']];
+  const ICONS = [['Cook', 45], ['Eat', 30], ['Study', 90], ['Work', 480, 1], ['Gym', 75, 1], ['Friends', 120, 1], ['Shower', 20], ['Clean', 45], ['Coffee', 60, 1], ['Shopping', 45, 1], ['Dance', 60, 1], ['Date', 120, 1], ['Call', 20], ['Nap', 30], ['Walk', 40], ['Doctor', 45, 1], ['Laundry', 20], ['Nails', 60, 1], ['Movie', 120]];
+  const GUESS = [[/\b(cook|cooking|bake|baking|(make|prepare) (breakfast|lunch|dinner|food))\b/i, 'Cook'], [/\b(stud(y|ying)|homework|exam|read|reading|thesis|revise|revision)\b/i, 'Study'], [/\b(gym|yoga|pilates|train|training|workout|work out|swim|swimming|tennis|padel|crossfit)\b/i, 'Gym'], [/\b(call|phone|facetime|zoom)\b/i, 'Call'], [/\b(friends?|party|drinks|birthday|going out|(dinner|lunch|brunch) (with|out)|meet)\b/i, 'Friends'], [/^(eat|eating|breakfast|lunch|dinner|brunch|meal)\b/i, 'Eat'], [/\b(work|working|office|meeting|shift)\b/i, 'Work'], [/\b(shower|bath)\b/i, 'Shower'], [/\b(clean|cleaning|tidy|vacuum|dishes)\b/i, 'Clean'], [/\b(coffee|cafe)\b/i, 'Coffee'], [/\b(shop|shopping|market|supermarket|groceries|grocery|pharmacy|bank|errands|buy)\b/i, 'Shopping'], [/\b(dance|dancing)\b/i, 'Dance'], [/\b(bf|boyfriend|date|savvas)\b/i, 'Date'], [/\b(nap|rest|relax|chill|sleep|lie down)\b/i, 'Nap'], [/\b(walk|walking|run|running|jog|jogging|stroll|hike)\b/i, 'Walk'], [/\b(nails|hair|hairdresser|lashes|brows|salon)\b/i, 'Nails'], [/\b(doctor|dentist|physio|therapy|appointment)\b/i, 'Doctor'], [/\b(laundry|washing|ironing)\b/i, 'Laundry'], [/\b(cinema)\b/i, 'Friends'], [/\b(movie|film|netflix|series|tv)\b/i, 'Movie']];
   const kind = name => (ICONS.find(i => i[0].toLowerCase() === name.trim().toLowerCase()) || [(GUESS.find(([re]) => re.test(name)) || [])[1] || 'Other'])[0];
   const ico = k => { const u = document.createElement('u'); u.setAttribute('aria-hidden', 'true'); u.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + Icons[k] + '</svg>'; return u; };
   let S = { items: [], know: {}, series: [], made: {}, set: { wake: 420, bed: 1380, rest: 45 }, at: 0 };
@@ -518,26 +597,17 @@ const Icons = {
     S.items = r.items; persist();
   }
 
-  const fresh = (name, o = {}) => {
-    const g = GUESS.find(([re]) => re.test(name)), base = ICONS.find(i => i[0] === name) || (g && ICONS.find(i => i[0] === g[1])) || [name, 45];
-    const k = S.know[key(name)] || {}, home = /\bhome\b|online|zoom/i.test(name);
-    const it = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e4), name, date: o.date || date, start: o.start ?? null, len: k.len ?? base[1], out: k.out ?? (home ? false : Boolean(base[2])), travel: k.travel ?? 20, ready: k.ready ?? S.set.ready ?? 30, lock: o.start != null, done: false };
-    if (k.near != null && o.start == null) it.near = k.near;
-    return it;
+  // Some things only happen at home or start at the door: nobody asks how far away a walk is.
+  const NEAR = ['Cook', 'Eat', 'Study', 'Shower', 'Clean', 'Call', 'Nap', 'Walk', 'Laundry', 'Movie'];
+  const know = n => S.know[key(n)] || {};
+  const fresh = (x, day) => {
+    const kd = kind(x.name), base = ICONS.find(i => i[0] === kd) || ['', 45], k = know(x.name), stay = NEAR.includes(kd);
+    const out = x.out ?? (stay ? false : k.out ?? Boolean(base[2]));
+    const i = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e6), name: x.name, date: day, start: x.start ?? null, len: x.len ?? k.len ?? base[1], out, travel: x.travel ?? k.travel ?? 20, ready: k.ready ?? S.set.ready ?? 30, lock: x.start != null, done: false };
+    if (x.near != null) i.near = x.near; else if (i.start == null && ['Date', 'Friends'].includes(kd)) i.near = 1140;
+    i.askLen = x.len == null && k.len == null; i.askGo = !stay && x.out == null && x.travel == null && (out ? k.travel == null : k.out == null);
+    return i;
   };
-  function add(name, o = {}) {
-    if (!name) return;
-    const it = fresh(name, o), k = S.know[key(name)] || {};
-    date = it.date; sel = null; mode = 'tray';
-    commit(() => { S.items.push(it); });
-    const now = item(it.id);
-    if (now.date !== it.date) { toast(Sass.say('pushed', it.date + name) + ' ' + name + ' does not fit without losing sleep. It is on ' + dname(now.date).toLowerCase().replace(/^\w/, c => c.toUpperCase()) + '.', () => { S.items = S.items.filter(i => i.id !== it.id); persist(); draw(); }); return; }
-    // Something new needs an answer once: how long, and how far.
-    if (k.len == null || (now.out && k.travel == null)) sel = it.id;
-    draw(); show(it.id);
-    const many = S.items.filter(i => i.date === now.date && !i.done).length;
-    if (sel !== it.id) toast(name + ' at ' + clock(now.start) + (many >= Sass.many ? '. ' + many + ' things now.' + (date === today() ? ' ' + Sass.say('busy', now.date + many) : '') : ''), () => { S.items = S.items.filter(i => i.id !== it.id); S.items = flowAll(S.items, [date]).items; persist(); draw(); });
-  }
   const learn = (i, p) => { S.know[key(i.name)] = { ...S.know[key(i.name)], ...p }; };
   const change = (id, p, text) => commit(() => { S.items = S.items.map(i => (i.id === id ? { ...i, ...p } : i)); }, text);
 
@@ -576,7 +646,7 @@ const Icons = {
     });
     for (const id in old) if (!nodes[id]) old[id].remove();
     if (n !== null && n >= top0 && n < end) put('now', y(n));
-    if (!d.v.length) { const h = put('x', y(Math.max(wake, n ?? 0) + 60)); h.id = 'hint'; h.append(el('b', '', Sass.say('empty', date)), document.createTextNode('Tap Plan ' + (date === today() ? 'my day' : dname(date).replace('Tom', 'tom')) + ', tell me what you want to do, and I arrange it.')); }
+    if (!d.v.length) { const h = put('x', y(Math.max(wake, n ?? 0) + 60)); h.id = 'hint'; h.append(el('b', '', Sass.say('empty', date)), document.createTextNode('Tell me what you want to do and I arrange it while you talk.')); }
     head(d, n);
     if (!drag) { tabs(); bottom(); }
   }
@@ -618,8 +688,10 @@ const Icons = {
   }
   function bottom() {
     const f = $('#bottom'), i = sel && item(sel);
+    $('#app').classList.toggle('chat', mode === 'chat');
+    if (mode === 'chat') return;
     if (document.activeElement && f.contains(document.activeElement) && document.activeElement.tagName === 'INPUT' && f.dataset.k === mode + sel) return;
-    const st = f.dataset.k === 'tray' + null && $('#tray') ? $('#tray').scrollLeft : 0; f.textContent = ''; f.dataset.k = mode + sel;
+    f.textContent = ''; f.dataset.k = mode + sel;
     if (i) return panel(f, i);
     if (mode === 'sleep') return sleep(f);
     const o = Remind.offer();
@@ -629,100 +701,126 @@ const Icons = {
       else c.append(el('span', '', 'Want a reminder when to get ready and leave?'), btn('go soft', 'Later', () => { Remind.later(); draw(); toast('You can turn it on later: tap Bed in the day.'); }), btn('go', 'Turn on', flip(Remind.turnOn)));
       f.append(c);
     }
-    f.append(Object.assign(btn('go', 'Plan ' + (date === today() ? 'my day' : dname(date).replace('Tom', 'tom')), wizard), { id: 'mine' }));
-    const t = el('div'); t.id = 'type';
-    const inp = el('input'); inp.placeholder = 'or type: dentist 5pm'; inp.setAttribute('aria-label', 'Add something else'); inp.enterKeyHint = 'done'; inp.id = 'free';
-    const go = () => { const parts = inp.value.split(/,|\n/).map(x => Day.read(x, today())).filter(x => x.name); inp.value = ''; inp.blur(); f.dataset.k = ''; parts.forEach(x => add(x.name, x)); };
-    inp.onkeydown = e => { if (e.key === 'Enter') go(); };
-    t.append(inp, btn('go', 'Add', go)); f.append(t);
-    const tr = el('div'); tr.id = 'tray';
-    const n = {}; S.items.forEach(x => { n[x.name] = (n[x.name] || 0) + 1; });
-    const own = Object.keys(n).filter(x => !ICONS.some(c => c[0] === x)).map(x => [x]);
-    [...own, ...ICONS].map((x, k) => [x, (n[x[0]] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 24).forEach(([x]) => { const b = btn('', null, () => add(x[0]), 'Add ' + x[0]); b.append(ico(kind(x[0])), el('span', '', x[0])); tr.append(b); });
-    f.append(tr); tr.scrollLeft = st;
+    f.append(Object.assign(btn('', Day.look(S.items, date, S.set, nowFor(date)).v.length ? 'Add or change something' : 'Tell me what you want to do', chat), { id: 'mine' }));
   }
-  const short = m => (m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : ''));
   const picks = (label, list, val, fn, say = String) => { const w = el('div'); w.append(el('div', '', label)); w.firstChild.style.margin = '0 0 6px 2px'; const r = el('div', 'row'); (list.includes(val) || val == null ? list : [...list, val].sort((a, b) => a - b)).forEach(m => { const b = btn('ch', say(m), () => fn(m), label + ' ' + m); b.setAttribute('aria-pressed', m === val); r.append(b); }); w.append(r); return w; };
   function panel(f, i) {
     const p = el('div'); p.id = 'panel';
-    const a = el('div', 'ln'), known = S.know[key(i.name)]?.travel != null;
+    const a = el('div', 'ln');
     const time = el('label', 'ch'), ti = el('input'); ti.type = 'time'; ti.value = clock(i.start); ti.setAttribute('aria-label', 'Start time');
     ti.onblur = () => { const [h, m] = ti.value.split(':').map(Number); const v = h * 60 + m; if (Number.isFinite(v) && v !== i.start) { i = item(i.id); change(i.id, { start: v, lock: true }, i.name + ' at ' + clock(v)); } };
     time.style.width = '136px'; time.append(ti);
     const nm = el('strong', '', i.name); nm.prepend(ico(kind(i.name))); a.append(nm, time, btn('go', 'OK', () => { sel = null; draw(); })); p.append(a);
-    p.append(picks('How long', i.len >= 240 ? [240, 360, 480, 540] : [30, 60, 90, 120, 180], S.know[key(i.name)]?.len != null ? i.len : null, m => { learn(i, { len: m }); change(i.id, { len: m }); }, short));
-    if (i.out) p.append(picks('Minutes to get there', [5, 10, 20, 30, 45, 60], known ? i.travel : null, m => { learn(i, { travel: m }); change(i.id, { travel: m }); }));
-    if (i.out && known) p.append(picks('Minutes to get ready', [0, 10, 20, 30, 45, 60], i.ready, m => { learn(i, { ready: m }); change(i.id, { ready: m }); }));
-    const r = el('div', 'row'), hb = btn('ch', 'At home', () => { learn(i, { out: !i.out }); change(i.id, { out: !i.out }); }); hb.setAttribute('aria-pressed', !i.out);
-    r.append(hb,
-      btn('ch', date === today() ? 'Tomorrow' : 'Next day', () => { const to = dayAdd(date, 1), nm = i.name; sel = null; commit(() => { S.items = S.items.map(x => (x.id === i.id ? { ...x, date: to, start: x.lock ? x.start : null } : x)); }, nm + ' moved to ' + dname(to).toLowerCase(), [date, to]); }));
+    const tell = el('form', 'tell'), ch = el('input'); ch.placeholder = i.out ? '2 hours, 20 min away' : '2 hours'; ch.setAttribute('aria-label', 'Change ' + i.name); ch.autocomplete = 'off';
+    tell.onsubmit = e => {
+      e.preventDefault(); const a = Talk.answer(ch.value, 'len'), q = {};
+      if (a.len) q.len = a.len; if (a.travel != null) { q.travel = a.travel; q.out = true; } else if (a.out === false) q.out = false;
+      if (a.start != null) { q.start = a.start; q.lock = true; } else if (a.near != null) { q.start = null; q.lock = false; q.near = a.near; }
+      if (!Object.keys(q).length) return toast('Try "2 hours" or "at 6pm", Josephine.');
+      const { start, lock, near, ...keep } = q; learn(i, keep); ch.blur(); $('#bottom').dataset.k = ''; change(i.id, q, 'Changed.');
+    };
+    tell.append(ch, Object.assign(btn('go soft', 'Change'), { type: 'submit' })); p.append(tell);
+    const r = el('div', 'row');
+    r.append(btn('ch', date === today() ? 'Tomorrow' : 'Next day', () => { const to = dayAdd(date, 1), nm = i.name; sel = null; commit(() => { S.items = S.items.map(x => (x.id === i.id ? { ...x, date: to, start: x.lock ? x.start : null } : x)); }, nm + ' moved to ' + dname(to).toLowerCase(), [date, to]); }));
     const w = btn('ch', 'Weekly', () => (i.sid ? unweek(i) : week(i))); w.setAttribute('aria-pressed', Boolean(i.sid));
     r.append(w, btn('ch del', 'Delete', () => { sel = null; commit(() => { S.items = S.items.filter(x => x.id !== i.id); }, i.name + ' deleted'); }));
     p.append(r); f.append(p);
   }
-  // ---------- Plan my day: she says what, answers only what is new, and the day arranges itself ----------
-  const PART = [['Any time', null], ['Morning', 540], ['Afternoon', 870], ['Evening', 1140]], MEAL = [['Any time', null], ['Breakfast', 480], ['Lunch', 780], ['Dinner', 1170]];
-  function wizard() {
-    const w = $('#plan'), day0 = date; let day = date, chosen = [], extra = [], step = 'pick', at = 0, prep = false;
-    const close = () => { w.hidden = true; w.textContent = ''; $('header').inert = $('#view').inert = $('footer').inert = false; removeEventListener('keydown', esc); $('#mine')?.focus(); };
-    const esc = e => { if (e.key === 'Escape') close(); };
-    const know = i => S.know[key(i.name)] || {}, isNew = i => know(i).len == null || (i.out && know(i).travel == null);
-    const meal = i => /\beat\b|meal/i.test(i.name) && !i.out, evening = i => /friend|party|date|movie|drinks|\bbf\b/i.test(i.name) || ['Date', 'Friends'].includes(kind(i.name));
-    const make = (name, o = {}) => { const i = fresh(name, { ...o, date: day }), k = know(i); if (i.near == null && !i.lock && k.near === undefined && evening(i)) i.near = 1140; i.askLen = k.len == null; i.askGo = i.out && k.travel == null; return i; };
-    const when = i => (i.lock ? 'at ' + clock(i.start) : (meal(i) ? MEAL : PART).find(p => p[1] === (i.near ?? null))?.[0].toLowerCase() || 'any time');
-    const late = m => m != null && day === today() && nowM() > m + 150;
-    const page = (left, back, title, body, action, fn, off) => {
-      w.textContent = ''; const top = el('div', 'top'); top.append(btn('go soft', back ? 'Back' : 'Close', back || close), el('span', '', left)); if (back) top.append(btn('go soft', 'Close', close));
-      const b = el('div', 'in2'), h = el('h1', '', title); h.id = 'ph'; h.tabIndex = -1; b.append(h, ...body);
-      const foot = el('div', 'foot'), g = btn('go', action, fn); g.disabled = Boolean(off); foot.append(g); w.append(top, b, foot); return h;
-    };
-    const choice = (label, list, on, fn) => { const s = el('section'); s.append(el('h2', '', label)); const r = el('div', 'wrap'); list.forEach(([t, v]) => { const b = btn('ch', t, () => fn(v), label + ' ' + t); b.setAttribute('aria-pressed', on(v)); r.append(b); }); s.append(r); return s; };
-    const redraw = keep => { const s = keep ? w.querySelector('.in2').scrollTop : 0, h = ({ pick, ask, prep: ready, check })[step](); w.querySelector('.in2').scrollTop = s; if (!keep) h.focus({ preventScroll: true }); };
-    const next = () => { step = 'ask'; while (at < chosen.length && !chosen[at].open) at++; if (at >= chosen.length) step = prep || S.set.ready != null || !chosen.some(i => i.out && know(i).ready == null) ? 'check' : 'prep'; redraw(); };
+  // ---------- the conversation: she writes, the day above changes with every answer ----------
+  function chat() {
+    let mine = [], ask = null, last = null, askedTime = false, greeted = false; const past = [];
+    const f = $('#bottom'), WHERE = { Gym: 'the gym', Friends: 'where you are meeting them', Date: 'your date', Work: 'work', Coffee: 'the coffee', Shopping: 'the shops', Dance: 'dance', Doctor: 'the appointment', Nails: 'the salon' };
+    sel = null; mode = 'chat'; f.textContent = ''; f.dataset.k = 'chat';
+    const top = el('div', 'ln'), name = el('strong'); top.append(name, btn('go', 'Done', () => leave()));
+    const log = el('div'); log.id = 'log'; log.setAttribute('role', 'log');
+    const form = el('form', 'tell'), inp = el('input'); inp.autocomplete = 'off'; inp.enterKeyHint = 'send'; inp.setAttribute('aria-label', 'Write to Dayshape'); inp.maxLength = 400;
+    form.append(inp, Object.assign(btn('go', 'Send'), { type: 'submit' })); form.onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); inp.value = ''; if (t) { put('me', t); hear(t); } };
+    const c = el('div'); c.id = 'chat'; c.append(top, log, form); f.append(c); draw(); name.textContent = dname(date);
+    const put = (k, joke, fact) => { const m = el('p', k, joke); if (fact) m.append(joke ? ' ' : '', el('b', '', fact)); log.append(m); log.scrollTop = log.scrollHeight; };
+    const bot = (joke, fact, hint) => { put('bot', joke, fact); inp.placeholder = hint || 'Write here'; };
+    const leave = () => { mode = 'tray'; f.dataset.k = ''; inp.blur(); draw(); home(); };
+    const live = () => S.items.filter(i => !i.done && (i.date === date || mine.some(m => m.id === i.id)));
+    const find = n => { const l = n.toLowerCase(), k = kind(n), L = live(); return L.find(i => i.name.toLowerCase() === l) || L.find(i => l.includes(i.name.toLowerCase()) || i.name.toLowerCase().includes(l)) || (k !== 'Other' ? L.find(i => kind(i.name) === k && (n.split(' ').length === 1 || i.name.split(' ').length === 1)) : null); };
 
-    function pick() {
-      const days = el('div', 'wrap'); [...new Set([today(), dayAdd(today(), 1), day0])].forEach(d => { const b = btn('ch', dname(d), () => { day = d; chosen.forEach(i => { i.date = d; }); redraw(true); }); b.setAttribute('aria-pressed', d === day); days.append(b); });
-      const count = {}; S.items.forEach(x => { count[x.name] = (count[x.name] || 0) + 1; });
-      const own = Object.keys(count).filter(x => !ICONS.some(c => c[0] === x)).map(x => [x]);
-      const all = [...own, ...ICONS].filter(x => !extra.includes(x[0])).map((x, k) => [x, (count[x[0]] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 27).map(x => x[0]);
-      const g = el('div', 'grid');
-      [...extra.map(n => [n]), ...all].forEach(([n]) => { const b = btn('', null, () => { chosen = chosen.some(i => i.name === n) ? chosen.filter(i => i.name !== n) : [...chosen, make(n)]; redraw(true); }, n); b.append(ico(kind(n)), el('span', '', n)); b.setAttribute('aria-pressed', chosen.some(i => i.name === n)); g.append(b); });
-      const o = el('div', 'own'), inp = el('input'); inp.placeholder = 'or type: nails 4pm'; inp.setAttribute('aria-label', 'Something else'); inp.enterKeyHint = 'done';
-      const more = () => { inp.value.split(/,|\n/).map(x => Day.read(x, today())).filter(x => x.name && !chosen.some(i => i.name === x.name)).forEach(x => { if (x.date) day = x.date; chosen.push(make(x.name, { start: x.start })); if (!ICONS.some(c => c[0] === x.name)) extra.unshift(x.name); }); chosen.forEach(i => { i.date = day; }); redraw(true); };
-      inp.onkeydown = e => { if (e.key === 'Enter') more(); }; o.append(inp, btn('go soft', 'Add', more));
-      return page('Pick all you want', null, Sass.say('pick', day), [days, o, g], chosen.length ? 'Next (' + chosen.length + ')' : 'Pick something first', () => { if (inp.value.trim()) return more(); chosen.forEach(i => { i.open = i.askLen || i.askGo; }); at = 0; prep = false; next(); }, !chosen.length);
+    // Everything from this conversation is arranged again after every answer, so the day is always the best one so far.
+    function arrange(focus) {
+      const strip = ({ askLen, askGo, ...i }) => ({ ...i, start: i.lock ? i.start : null }), ids = new Set(mine.map(i => i.id)), before = Object.fromEntries(S.items.map(i => [i.id, i.start])); let moved = [];
+      const running = i => i.date === today() && !i.lock && before[i.id] != null && before[i.id] <= nowM() && item(i.id)?.date === today();
+      const kept = mine.filter(running); S.items = [...S.items.filter(i => !ids.has(i.id)), ...kept.map(i => ({ ...strip(i), start: before[i.id] }))];
+      for (const d of new Set(mine.map(i => i.date))) { const p = Day.plan(S.items, mine.filter(i => i.date === d && !kept.includes(i)).map(strip), d, S.set, today(), nowM()); S.items = p.items; moved.push(...p.moved); }
+      persist(); draw(); if (focus && item(focus) && item(focus).date === date) show(focus);
+      return moved;
     }
-    function ask() {
-      const i = chosen[at], set = p => { Object.assign(i, p); redraw(true); }, steps = i.len >= 240 ? [240, 360, 480, 540] : [15, 30, 45, 60, 90, 120, 180, 240];
-      const base = GUESS.find(([re]) => re.test(i.name)), L = el('section'), row = el('div', 'len'), by = d => set({ len: Math.max(5, Math.min(840, i.len + d)), askLen: false });
-      L.append(el('h2', '', 'How long does it take?')); row.append(btn('', '−', () => by(-15), '15 minutes less'), el('b', '', i.askLen ? '?' : span(i.len)), btn('', '+', () => by(15), '15 minutes more')); L.append(row);
-      const r = el('div', 'wrap'); steps.forEach(m => { const b = btn('ch', span(m), () => set({ len: m, askLen: false })); b.setAttribute('aria-pressed', !i.askLen && i.len === m); r.append(b); }); L.append(r);
-      const W = choice('When?', [...(meal(i) ? MEAL : PART).filter(p => !late(p[1])), ['Exact time', 'at']], v => (v === 'at' ? i.lock : !i.lock && (i.near ?? null) === v), v => set(v === 'at' ? { lock: true, start: i.start ?? Math.min(1380, Day.up5(Math.max(i.near ?? 1080, day === today() ? nowM() + 60 : 0))) } : { lock: false, start: null, near: v }));
-      if (i.lock) { const l = el('label', 'ch'), t = el('input'); t.type = 'time'; t.value = clock(i.start); t.setAttribute('aria-label', 'Start time'); t.onchange = () => { const [h, m] = t.value.split(':').map(Number); if (Number.isFinite(h * 60 + m)) i.start = h * 60 + m; }; l.style.cssText = 'display:inline-block;width:150px;margin-top:10px;background:var(--panel)'; l.append(t); W.append(l); }
-      const G = choice('How far is it?', [['At home', 0], ...[5, 10, 20, 30, 45, 60].map(m => [m + ' min', m])], v => !i.askGo && (v === 0 ? !i.out : i.out && i.travel === v), v => set(v ? { out: true, travel: v, askGo: false } : { out: false, askGo: false }));
-      const open = chosen.filter(x => x.open), k = open.indexOf(i), last = k === open.length - 1;
-      const what = el('p', 'what', i.name); what.prepend(ico(kind(i.name)));
-      const h = page(open.length > 1 ? k + 1 + ' of ' + open.length : '', () => { let b = at - 1; while (b >= 0 && !chosen[b].open) b--; if (b < 0) step = 'pick'; else at = b; redraw(); }, Sass.say(base && !i.edit ? base[1] : 'ask', i.name), [what, L, W, G], i.askLen ? 'How long first' : i.askGo ? 'And how far?' : last ? 'Done' : 'Next', () => { if (i.edit) { i.edit = false; chosen.forEach(x => { x.open = false; }); } at++; next(); }, i.askLen || i.askGo);
-      return h;
+    const patch = (i, x) => {
+      if (x.len) { i.len = x.len; i.askLen = false; } if (x.travel != null) { i.travel = x.travel; i.out = true; i.askGo = false; } else if (x.out === false) { i.out = false; i.askGo = false; }
+      if (x.start != null) { i.start = x.start; i.lock = true; } else if (x.near !== undefined) { i.lock = false; i.start = null; i.near = x.near; }
+      const q = {}; if (!i.askLen) q.len = i.len; if (!i.askGo && !NEAR.includes(kind(i.name))) { q.out = i.out; if (i.out) q.travel = i.travel; } learn(i, q); last = i.id; late(i);
+    };
+    // A set time that is already over today can only mean tomorrow.
+    const late = i => { if (i.lock && i.date === today() && i.start + i.len <= nowM()) { i.date = dayAdd(today(), 1); bot(clock(i.start) + ' has left the building, Josephine.', i.name + ' is on tomorrow.'); } };
+    const own = i => { let m = mine.find(x => x.id === i.id); if (!m) { m = { ...i, near: i.lock ? i.near : i.near ?? i.start }; mine.push(m); } return m; };
+
+    function next(note) {
+      const i = mine.find(x => x.askLen || x.askGo), moved = arrange(i ? i.id : last), n = note ? note + ' ' : '';
+      if (i) {
+        ask = { id: i.id, want: i.askLen ? 'len' : 'go' };
+        const k = kind(i.name), far = k === 'Other' ? 'Is it at home, or how many minutes away?' : 'How many minutes from your place to ' + WHERE[k] + '?';
+        if (i.askLen) bot(n + Sass.next(Sass.has(k) ? k : 'ask'), i.name + ': how long?', i.askGo ? '1 hour, 20 min away' : '1 hour'); else bot(n + Sass.next('far'), far, k === 'Other' ? 'home, or 15 min' : '15 min');
+        return;
+      }
+      if (S.set.ready == null && mine.some(x => x.out)) { ask = { want: 'ready' }; return bot(n + Sass.next('prep'), 'How many minutes to get ready before you go out?', '30 min'); }
+      if (!askedTime && mine.length > 1 && !mine.some(x => x.lock)) { askedTime = true; ask = { want: 'time' }; return bot(n + Sass.next('time'), 'Is anything at a set time?', 'gym at 6pm, or no'); }
+      ask = null; askedTime = true;
+      const d = Day.look(S.items, date, S.set, nowFor(date)), gone = moved.map(x => item(x.id)).filter(Boolean);
+      if (d.clash || d.over) { ask = { want: 'fix' }; return bot(n + Sass.next(d.clash ? 'clash' : 'over'), (d.clash ? d.v[d.clashK - 1].i.name + ' runs into ' + d.clash.i.name + '.' : 'You would be in bed at ' + clock(d.bedAt) + '.') + ' Shall I fix it?', 'yes, or tell me what to change'); }
+      if (gone.length) return bot(n + Sass.next('pushed'), gone.map(x => x.name).join(' and ') + (gone.length > 1 ? ' do' : ' does') + ' not fit before bed, so ' + (gone.length > 1 ? 'they are' : 'it is') + ' on ' + dname(gone[0].date).replace('Tom', 'tom') + '.', 'change something, or done');
+      const e = d.v.length ? d.v[d.v.length - 1] : null;
+      bot(n + Sass.next(d.v.length >= Sass.many ? 'busy' : d.noRest ? 'norest' : 'planned'), e ? 'Free from ' + clock(d.back) + ', bed at ' + clock(S.set.bed) + '.' : '', 'change something, or done');
     }
-    function ready() {
-      return page('Last question, only once', () => { step = 'pick'; redraw(); }, Sass.say('prep'), [choice('To get ready before going out', [0, 10, 20, 30, 45, 60, 90].map(m => [m ? m + ' min' : 'No time at all', m]), v => S.set.ready === v, v => { S.set.ready = v; chosen.forEach(i => { if (know(i).ready == null) i.ready = v; }); redraw(true); })], 'Next', () => { prep = true; step = 'check'; redraw(); }, S.set.ready == null);
+
+    function hear(t) {
+      const undo = /^\s*(undo|go back|take (that|it) back)\b/i.test(t);
+      if (undo) { const p = past.pop(); if (!p) return bot('There is nothing to undo, Josephine. Rare.'); S = JSON.parse(p.S); mine = JSON.parse(p.mine); date = p.date; ask = null; persist(); draw(); return bot('We never speak of it again.', 'Undone.'); }
+      past.push({ S: JSON.stringify(S), mine: JSON.stringify(mine), date }); if (past.length > 20) past.shift();
+      const gone = t.match(/^\s*(?:please |ok |actually |and )*(?:remove|delete|cancel|drop|skip|forget(?: about)?|no more|take out|i(?:'m| am) not doing|not)\s+(?:the |my )?(.+)/i);
+      if (gone && !/^(it|that)$/i.test(gone[1].trim())) {
+        const L = Talk.hear(gone[1], today()).items.map(x => x.name && find(x.name)).filter(Boolean);
+        if (!L.length) return bot('I looked everywhere, Josephine.', 'There is no "' + gone[1].trim() + '" in your day.');
+        const ids = L.map(i => i.id); S.items = S.items.filter(i => !ids.includes(i.id)); mine = mine.filter(i => !ids.includes(i.id)); return next(Sass.next('gone'));
+      }
+      if (gone || /^\s*(cancel|never ?mind|skip) ?(it|that)?\s*$/i.test(t)) { const id = ask?.id || last; if (id) { S.items = S.items.filter(i => i.id !== id); mine = mine.filter(i => i.id !== id); last = null; return next(Sass.next('gone')); } }
+      if (ask?.want === 'fix') {
+        if (/^\s*(yes|yep|yeah|ok|okay|sure|please|fix|do it|go)\b/i.test(t)) { const r = Day.fix(S.items, date, S.set, today(), nowM()); S.items = r.items; mine = []; ask = null; persist(); draw(); return bot(r.said.length ? Sass.next('fixed') : 'You set both times yourself, Josephine.', r.said.length ? r.said.join('. ') + (r.ok ? '.' : '. Still tight, so drop something.') : 'Tell me which one moves.', 'change something, or done'); }
+        if (Talk.no(t)) { ask = null; return bot('Your funeral, Josephine.', 'I left it as it is.', 'change something, or done'); }
+      }
+      if (ask?.want === 'ready') { const a = Talk.answer(t, 'ready'); if (a.len == null && !a.unsure) { past.pop(); return bot('That is not a number, Josephine.', 'Something like 30 min.', '30 min'); } const m = a.len ?? 30; S.set = { ...S.set, ready: Math.min(180, m) }; mine.forEach(i => { if (know(i.name).ready == null) i.ready = S.set.ready; }); return next(m >= 60 ? 'An hour. Art takes time.' : m <= 10 ? m + ' minutes. Sure you do.' : 'Noted, and I am holding you to it.'); }
+      if (ask?.id) {
+        const i = mine.find(x => x.id === ask.id), a = Talk.answer(t, ask.want), hit = a.name && find(a.name), other = a.name && (hit ? hit.id !== i.id : kind(a.name) !== 'Other' && kind(a.name) !== kind(i.name));
+        if (!other) {
+          if (a.unsure) { const w = ask.want; if (w === 'len') i.askLen = false; else i.askGo = false; return next(w === 'len' ? 'Then I say ' + span(i.len) + '.' : 'Then I say ' + i.travel + ' minutes.'); }
+          if (a.len || a.travel != null || a.out === false) { const w = ask.want; patch(i, a); return next(w === 'len' && a.len ? (a.len >= 180 ? Sass.next('long') : a.len <= 15 ? Sass.next('quick') : '') : a.travel >= 45 ? 'That is basically abroad.' : ''); }
+          if (a.start != null || a.near !== undefined) { patch(i, a); return next('Got the time.'); }
+          if (Talk.no(t)) { mine.forEach(m => { m.askLen = m.askGo = false; }); askedTime = true; return next('Fine, I guess the rest.'); }
+          past.pop(); return bot(a.silly ? 'That is a lifestyle, Josephine, not a plan.' : Sass.next('huh'), ask.want === 'len' ? 'How long is ' + i.name + '? Like 1 hour or 30 min.' : 'How many minutes away? Or say home.', ask.want === 'len' ? '1 hour' : '15 min');
+        }
+      }
+      if (Talk.no(t)) { if (ask?.want === 'time') return next(); past.pop(); if (!mine.length && !greeted) return bot('Then I have nothing to plan, Josephine. Living the dream.'); return leave(); }
+      const h = Talk.hear(t.replace(/^\s*(?:please |ok |actually |no |and )*(?:make|change|move|set|put|switch|push)\s+(?!breakfast|lunch|dinner|food)(?:the |my )?/i, ''), today()), fact = x => x.len != null || x.travel != null || x.out != null || x.start != null || x.near !== undefined;
+      const hits = h.items.map(x => (x.name ? find(x.name) : last && item(last)));
+      if (!h.items.some(x => x.name) && !(h.items.length && last)) { if (h.date) { date = h.date; name.textContent = dname(date); draw(); home(); return bot('Fine, ' + dname(date) + '.', 'What are we doing?', 'gym, laundry, date at 8'); } past.pop(); return bot(Sass.next('huh'), 'Tell me what you want to do.', 'gym, laundry, date at 8'); }
+      if (h.date && h.date !== date && !hits.some(Boolean)) { date = h.date; name.textContent = dname(date); }
+      let said = '', fresh1 = 0;
+      h.items.forEach((x, k) => {
+        const had = hits[k];
+        if (had) { const m = own(had); if (h.date && h.date !== m.date) { m.date = h.date; if (!m.lock) m.near = x.near ?? null; said = m.name + ' moved to ' + dname(h.date).replace('Tom', 'tom') + '.'; } else if (!fact(x)) said = m.name + ' is already in there.'; patch(m, x); if (!said) said = Sass.next('ok'); }
+        else if (x.name) { const n = fresh(x, h.date || date); if (x.len != null || x.travel != null) patch(n, x); mine.push(n); last = n.id; late(n); fresh1++; }
+      });
+      greeted = true; next(fresh1 > 4 ? fresh1 + ' things. In one day. Okay.' : said);
     }
-    function check() {
-      const rows = el('div', 'in2'); rows.style.cssText = 'padding:0;gap:8px;flex:none';
-      chosen.forEach((i, k) => { const b = btn('rev', null, () => { chosen.forEach(x => { x.open = false; }); i.open = i.edit = true; at = k; step = 'ask'; redraw(); }, 'Change ' + i.name), p = el('p'); p.append(el('b', '', i.name), el('span', '', span(i.len) + ', ' + when(i) + (i.out ? ', ' + i.travel + ' min away' : ', at home'))); b.append(ico(kind(i.name)), p, el('em', '', 'Change')); rows.append(b); });
-      return page(dname(day), () => { step = 'pick'; redraw(); }, Sass.say('check', day), [rows], 'Plan it', go);
-    }
-    function go() {
-      const before = JSON.stringify(S), add = chosen.map(({ askLen, askGo, open, edit, ...i }) => i);
-      add.forEach(i => learn(i, { len: i.len, out: i.out, near: i.lock ? know(i).near : i.near ?? null, ...(i.out ? { travel: i.travel, ready: i.ready } : {}) }));
-      const r = Day.plan(S.items, add, day, S.set, today(), nowM()); S.items = r.items; date = day; sel = null; mode = 'tray'; persist(); close(); $('#bottom').dataset.k = ''; draw();
-      const d = Day.look(S.items, day, S.set, nowFor(day)), names = r.moved.map(i => i.name).join(' and ');
-      if (d.v[0]) $('#view').scrollTop = Math.max(0, y(Math.min(...add.filter(i => item(i.id).date === day).map(i => { const x = d.v.find(v => v.i.id === i.id); return x ? x.from : 1e4; }))) - 30);
-      toast(names ? Sass.say('pushed', day + names) + ' ' + names + (r.moved.length > 1 ? ' do' : ' does') + ' not fit without losing sleep. Moved to ' + (day === today() ? 'tomorrow.' : 'the next day.') : d.clash || d.over || d.noRest ? 'Planned, but look up there, Josephine.' : Sass.say('planned', day + add.length), () => { const { know: k, set } = S; S = { ...JSON.parse(before), know: k, set }; persist(); draw(); });
-    }
-    $('header').inert = $('#view').inert = $('footer').inert = true; w.hidden = false; addEventListener('keydown', esc); redraw();
+    bot(Sass.next('pick'), 'What do you want to do ' + (date === today() ? 'today' : 'on ' + dname(date)).replace('on Tom', 'tom') + '?', 'gym, laundry, date at 8'); inp.focus();
   }
+  // Keep the box above the iPhone keyboard.
+  if (window.visualViewport) { const fit = () => { document.documentElement.style.setProperty('--h', visualViewport.height + 'px'); if (mode === 'chat') { scrollTo(0, 0); const l = $('#log'); if (l) l.scrollTop = l.scrollHeight; } }; visualViewport.addEventListener('resize', fit); fit(); }
   function week(i) {
     commit(() => {
       const sid = 's' + Date.now().toString(36), { id, date: d, done, ...p } = i;
@@ -775,7 +873,7 @@ const Icons = {
   }
   document.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
   document.addEventListener('contextmenu', e => { if (e.target.closest('.b')) e.preventDefault(); });
-  $('#view').addEventListener('click', e => { if (!e.target.closest('.b,.edge') && (sel || mode !== 'tray')) { sel = null; mode = 'tray'; draw(); } });
+  $('#view').addEventListener('click', e => { if (!e.target.closest('.b,.edge') && (sel || mode === 'sleep')) { sel = null; mode = 'tray'; draw(); } });
 
   let seen = today();
   const tick = () => { if (drag || (document.activeElement && document.activeElement.tagName === 'INPUT')) return; if (today() !== seen) { if (date <= seen) date = today(); seen = today(); } catchUp(); draw(); Remind.sync(); };
