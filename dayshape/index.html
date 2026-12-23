@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="Dayshape">
 <style>
 /* layout: a slim header, the day as one tall picture, a tray of activities at the thumb */
-:root{--bg:#f6f7fb;--panel:#fff;--ink:#191b2a;--mute:#5d6178;--line:#e2e4ee;--fill:#eceef5;--home:#12806f;--homeT:#cdeee7;--out:#5b45d6;--outT:#dcd6fb;--outM:#b9aef5;--night:#1a1e3c;--nightI:#c9cff2;--now:#e2432f;--bad:#c5301d;--badT:#fde4df;--on:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15172a;--panel:#20233c;--ink:#eef0fb;--mute:#a7acc9;--line:#2d3150;--fill:#2c3052;--home:#157c6c;--homeT:#1d4a48;--out:#6a54df;--outT:#332d63;--outM:#4a4091;--night:#090b18;--nightI:#8e96c4;--now:#ff7461;--bad:#ff9382;--badT:#4b2430;--on:#fff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15172a;--panel:#20233c;--ink:#eef0fb;--mute:#a7acc9;--line:#2d3150;--fill:#2c3052;--home:#157c6c;--homeT:#1d4a48;--out:#6a54df;--outT:#332d63;--outM:#4a4091;--night:#090b18;--nightI:#8e96c4;--now:#ff7461;--bad:#ff9382;--badT:#4b2430;--on:#fff;color-scheme:dark}
+:root{--ic:#5b45d6;--bg:#f6f7fb;--panel:#fff;--ink:#191b2a;--mute:#5d6178;--line:#e2e4ee;--fill:#eceef5;--home:#12806f;--homeT:#cdeee7;--out:#5b45d6;--outT:#dcd6fb;--outM:#b9aef5;--night:#1a1e3c;--nightI:#c9cff2;--now:#e2432f;--bad:#c5301d;--badT:#fde4df;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15172a;--panel:#20233c;--ink:#eef0fb;--mute:#a7acc9;--line:#2d3150;--fill:#2c3052;--home:#157c6c;--homeT:#1d4a48;--out:#6a54df;--ic:#b3a6ff;--outT:#332d63;--outM:#4a4091;--night:#090b18;--nightI:#8e96c4;--now:#ff7461;--bad:#ff9382;--badT:#4b2430;--on:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15172a;--panel:#20233c;--ink:#eef0fb;--mute:#a7acc9;--line:#2d3150;--fill:#2c3052;--home:#157c6c;--homeT:#1d4a48;--out:#6a54df;--ic:#b3a6ff;--outT:#332d63;--outM:#4a4091;--night:#090b18;--nightI:#8e96c4;--now:#ff7461;--bad:#ff9382;--badT:#4b2430;--on:#fff;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.35 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -26,6 +26,9 @@ input{-webkit-user-select:text;user-select:text}
 #app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
+u{text-decoration:none;display:inline-flex;flex:none;line-height:0}u svg{width:1em;height:1em;display:block}
+.ln strong u,.what u{font-size:22px;vertical-align:-4px;margin-right:8px;color:var(--ic)}.edge u{font-size:18px;margin-right:8px}
+#tray u,#plan .grid u,#plan .rev u{color:var(--ic)}#plan .grid [aria-pressed=true] u{color:inherit}
 ::placeholder{color:inherit;opacity:.7}
 </style>
 </head>
@@ -416,11 +419,40 @@ const Remind = (() => {
 })();
 </script>
 <script>
+// Line icons: Lucide, ISC License, (c) Lucide Icons and Contributors, lucide.dev/license
+const Icons = {
+ "Cook": "<path d=\"M2 12h20\" /> <path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"m4 8 16-4\" /> <path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\" />",
+ "Eat": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" />",
+ "Study": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />",
+ "Work": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />",
+ "Gym": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />",
+ "Friends": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />",
+ "Shower": "<path d=\"m4 4 2.5 2.5\" /> <path d=\"M13.5 6.5a4.95 4.95 0 0 0-7 7\" /> <path d=\"M15 5 5 15\" /> <path d=\"M14 17v.01\" /> <path d=\"M10 16v.01\" /> <path d=\"M13 13v.01\" /> <path d=\"M16 10v.01\" /> <path d=\"M11 20v.01\" /> <path d=\"M17 14v.01\" /> <path d=\"M20 11v.01\" />",
+ "Clean": "<path d=\"m16 22-1-4\" /> <path d=\"M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1\" /> <path d=\"M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z\" /> <path d=\"m8 22 1-4\" />",
+ "Coffee": "<path d=\"M10 2v2\" /> <path d=\"M14 2v2\" /> <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" /> <path d=\"M6 2v2\" />",
+ "Shopping": "<path d=\"M16 10a4 4 0 0 1-8 0\" /> <path d=\"M3.103 6.034h17.794\" /> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />",
+ "Dance": "<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" /> <circle cx=\"6\" cy=\"19\" r=\"3\" />",
+ "Date": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />",
+ "Call": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />",
+ "Nap": "<path d=\"M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8\" /> <path d=\"M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4\" /> <path d=\"M3 18h18\" />",
+ "Walk": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />",
+ "Doctor": "<path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" />",
+ "Laundry": "<path d=\"M3 6h3\" /> <path d=\"M17 6h.01\" /> <rect width=\"18\" height=\"20\" x=\"3\" y=\"2\" rx=\"2\" /> <circle cx=\"12\" cy=\"13\" r=\"5\" /> <path d=\"M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5\" />",
+ "Nails": "<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />",
+ "Movie": "<path d=\"m12.296 3.464 3.02 3.956\" /> <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" /> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> <path d=\"m6.18 5.276 3.1 3.899\" />",
+ "Other": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />",
+ "Up": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />",
+ "Bed": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />"
+};
+</script>
+<script>
 // The screen. State in, picture out; every change goes through commit().
 (() => {
   const $ = s => document.querySelector(s), PX = 1.3, KEY = 'dayshape-1', { clock, iso, dayAdd } = Day;
-  const ICONS = [['Cook', '🍳', 45], ['Eat', '🍽️', 30], ['Study', '📚', 90], ['Work', '💼', 480, 1], ['Gym', '🏋️', 75, 1], ['Friends', '👯', 120, 1], ['Shower', '🚿', 20], ['Clean', '🧹', 45], ['Coffee', '☕', 60, 1], ['Shopping', '🛒', 45, 1], ['Dance', '💃', 60, 1], ['Date', '❤️', 120, 1], ['Call', '📞', 20], ['Nap', '😴', 30], ['Walk', '🚶', 40, 1], ['Doctor', '🩺', 45, 1], ['Laundry', '🧺', 20], ['Nails', '💅', 60, 1], ['Movie', '🎬', 120]];
+  const ICONS = [['Cook', 45], ['Eat', 30], ['Study', 90], ['Work', 480, 1], ['Gym', 75, 1], ['Friends', 120, 1], ['Shower', 20], ['Clean', 45], ['Coffee', 60, 1], ['Shopping', 45, 1], ['Dance', 60, 1], ['Date', 120, 1], ['Call', 20], ['Nap', 30], ['Walk', 40, 1], ['Doctor', 45, 1], ['Laundry', 20], ['Nails', 60, 1], ['Movie', 120]];
   const GUESS = [[/cook/i, 'Cook'], [/eat|breakfast|lunch|meal/i, 'Eat'], [/stud|homework|exam|read/i, 'Study'], [/work|office|meeting/i, 'Work'], [/gym|yoga|pilates|run|train/i, 'Gym'], [/friend|party|drinks|dinner|birthday/i, 'Friends'], [/shower|bath/i, 'Shower'], [/clean|tidy/i, 'Clean'], [/coffee|cafe/i, 'Coffee'], [/shop|market|grocer|pharmacy|bank/i, 'Shopping'], [/dance/i, 'Dance'], [/\bbf\b|boyfriend|date/i, 'Date'], [/call|phone/i, 'Call'], [/nap/i, 'Nap'], [/walk/i, 'Walk'], [/nails|hair|lashes|brows|salon/i, 'Nails'], [/doctor|dentist/i, 'Doctor'], [/laundry/i, 'Laundry'], [/movie|film|netflix/i, 'Movie']];
+  const kind = name => (ICONS.find(i => i[0].toLowerCase() === name.trim().toLowerCase()) || [(GUESS.find(([re]) => re.test(name)) || [])[1] || 'Other'])[0];
+  const ico = k => { const u = document.createElement('u'); u.setAttribute('aria-hidden', 'true'); u.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + Icons[k] + '</svg>'; return u; };
   let S = { items: [], know: {}, series: [], made: {}, set: { wake: 420, bed: 1380, rest: 45 }, at: 0 };
   let date = iso(new Date()), sel = null, drag = null, toastT, ref = null, saveT, mode = 'tray';
   try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
@@ -487,9 +519,9 @@ const Remind = (() => {
   }
 
   const fresh = (name, o = {}) => {
-    const g = GUESS.find(([re]) => re.test(name)), base = ICONS.find(i => i[0] === name) || (g && ICONS.find(i => i[0] === g[1])) || [name, '⭐', 45];
+    const g = GUESS.find(([re]) => re.test(name)), base = ICONS.find(i => i[0] === name) || (g && ICONS.find(i => i[0] === g[1])) || [name, 45];
     const k = S.know[key(name)] || {}, home = /\bhome\b|online|zoom/i.test(name);
-    const it = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e4), name, icon: base[1], date: o.date || date, start: o.start ?? null, len: k.len ?? base[2], out: k.out ?? (home ? false : Boolean(base[3])), travel: k.travel ?? 20, ready: k.ready ?? S.set.ready ?? 30, lock: o.start != null, done: false };
+    const it = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e4), name, date: o.date || date, start: o.start ?? null, len: k.len ?? base[1], out: k.out ?? (home ? false : Boolean(base[2])), travel: k.travel ?? 20, ready: k.ready ?? S.set.ready ?? 30, lock: o.start != null, done: false };
     if (k.near != null && o.start == null) it.near = k.near;
     return it;
   };
@@ -521,8 +553,8 @@ const Remind = (() => {
     const put = (c, t, h, txt) => { const e = el('div', c + ' x', txt); e.style.top = t + 'px'; if (h != null) e.style.height = h + 'px'; box.append(e); return e; };
     put('night', 0, y(wake)); put('night', y(bed), y(end) - y(bed));
     for (let m = Math.ceil(wake / 60) * 60; m < bed; m += 60) if (m - wake > 15 && bed - m > 15) put('hr', y(m)).append(el('i', '', clock(m)));
-    const e1 = btn('edge am x', '☀️  Up at ' + clock(wake), () => { sel = null; mode = 'sleep'; bottom(); }); e1.style.top = y(wake) + 'px';
-    const e2 = btn('edge x', '🌙  Bed at ' + clock(bed), () => { sel = null; mode = 'sleep'; bottom(); }); e2.style.top = y(bed) + 'px'; box.append(e1, e2);
+    const e1 = btn('edge am x', 'Up at ' + clock(wake), () => { sel = null; mode = 'sleep'; bottom(); }); e1.style.top = y(wake) + 'px';
+    const e2 = btn('edge x', 'Bed at ' + clock(bed), () => { sel = null; mode = 'sleep'; bottom(); }); e2.style.top = y(bed) + 'px'; e1.prepend(ico('Up')); e2.prepend(ico('Bed')); box.append(e1, e2);
     if (d.v.length) for (const g of d.gaps) if (g[1] - g[0] >= 25) put('free', y(g[0]), (g[1] - g[0]) * PX, (d.rest === g || g[1] - g[0] >= Math.max(30, S.set.rest) ? 'Rest ' : 'Free ') + span(g[1] - g[0]));
     const old = nodes; nodes = {};
     d.v.forEach(x => {
@@ -537,7 +569,7 @@ const Remind = (() => {
       part('r', from, x.ready, 'Get ready ' + clock(from));
       part('t' + (x.ready ? '' : ' top'), x.start - x.go, x.go, 'Leave ' + clock(x.start - x.go) + (x.how === 'before' ? ', be ready before' : ''));
       const m = part('m' + (x.go || x.ready ? (x.back ? '' : ' end') : x.back ? ' start' : ' only'), x.start, i.len, '');
-      m.append(el('u', '', i.icon), el('span', '', i.name), el('em', '', clock(x.start) + ' to ' + clock(x.end)));
+      m.append(ico(kind(i.name)), el('span', '', i.name), el('em', '', clock(x.start) + ' to ' + clock(x.end)));
       part('k', x.end, x.back, 'Home ' + clock(x.to));
       grip.hidden = !(sel === i.id || (drag && drag.id === i.id && drag.grip)); grip.style.top = (x.end - from) * PX - 22 + 'px';
       if (!b.isConnected) box.append(b);
@@ -605,8 +637,8 @@ const Remind = (() => {
     t.append(inp, btn('go', 'Add', go)); f.append(t);
     const tr = el('div'); tr.id = 'tray';
     const n = {}; S.items.forEach(x => { n[x.name] = (n[x.name] || 0) + 1; });
-    const own = Object.keys(n).filter(x => !ICONS.some(c => c[0] === x)).map(x => [x, S.items.find(q => q.name === x).icon]);
-    [...own, ...ICONS].map((x, k) => [x, (n[x[0]] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 24).forEach(([x]) => { const b = btn('', null, () => add(x[0]), 'Add ' + x[0]); b.append(el('u', '', x[1]), el('span', '', x[0])); tr.append(b); });
+    const own = Object.keys(n).filter(x => !ICONS.some(c => c[0] === x)).map(x => [x]);
+    [...own, ...ICONS].map((x, k) => [x, (n[x[0]] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 24).forEach(([x]) => { const b = btn('', null, () => add(x[0]), 'Add ' + x[0]); b.append(ico(kind(x[0])), el('span', '', x[0])); tr.append(b); });
     f.append(tr); tr.scrollLeft = st;
   }
   const short = m => (m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : ''));
@@ -617,7 +649,7 @@ const Remind = (() => {
     const time = el('label', 'ch'), ti = el('input'); ti.type = 'time'; ti.value = clock(i.start); ti.setAttribute('aria-label', 'Start time');
     ti.onblur = () => { const [h, m] = ti.value.split(':').map(Number); const v = h * 60 + m; if (Number.isFinite(v) && v !== i.start) { i = item(i.id); change(i.id, { start: v, lock: true }, i.name + ' at ' + clock(v)); } };
     time.style.width = '136px'; time.append(ti);
-    a.append(el('strong', '', i.icon + ' ' + i.name), time, btn('go', 'OK', () => { sel = null; draw(); })); p.append(a);
+    const nm = el('strong', '', i.name); nm.prepend(ico(kind(i.name))); a.append(nm, time, btn('go', 'OK', () => { sel = null; draw(); })); p.append(a);
     p.append(picks('How long', i.len >= 240 ? [240, 360, 480, 540] : [30, 60, 90, 120, 180], S.know[key(i.name)]?.len != null ? i.len : null, m => { learn(i, { len: m }); change(i.id, { len: m }); }, short));
     if (i.out) p.append(picks('Minutes to get there', [5, 10, 20, 30, 45, 60], known ? i.travel : null, m => { learn(i, { travel: m }); change(i.id, { travel: m }); }));
     if (i.out && known) p.append(picks('Minutes to get ready', [0, 10, 20, 30, 45, 60], i.ready, m => { learn(i, { ready: m }); change(i.id, { ready: m }); }));
@@ -635,7 +667,7 @@ const Remind = (() => {
     const close = () => { w.hidden = true; w.textContent = ''; $('header').inert = $('#view').inert = $('footer').inert = false; removeEventListener('keydown', esc); $('#mine')?.focus(); };
     const esc = e => { if (e.key === 'Escape') close(); };
     const know = i => S.know[key(i.name)] || {}, isNew = i => know(i).len == null || (i.out && know(i).travel == null);
-    const meal = i => /\beat\b|meal/i.test(i.name) && !i.out, evening = i => /friend|party|date|movie|drinks|\bbf\b/i.test(i.name) || i.icon === '❤️' || i.icon === '👯';
+    const meal = i => /\beat\b|meal/i.test(i.name) && !i.out, evening = i => /friend|party|date|movie|drinks|\bbf\b/i.test(i.name) || ['Date', 'Friends'].includes(kind(i.name));
     const make = (name, o = {}) => { const i = fresh(name, { ...o, date: day }), k = know(i); if (i.near == null && !i.lock && k.near === undefined && evening(i)) i.near = 1140; i.askLen = k.len == null; i.askGo = i.out && k.travel == null; return i; };
     const when = i => (i.lock ? 'at ' + clock(i.start) : (meal(i) ? MEAL : PART).find(p => p[1] === (i.near ?? null))?.[0].toLowerCase() || 'any time');
     const late = m => m != null && day === today() && nowM() > m + 150;
@@ -651,10 +683,10 @@ const Remind = (() => {
     function pick() {
       const days = el('div', 'wrap'); [...new Set([today(), dayAdd(today(), 1), day0])].forEach(d => { const b = btn('ch', dname(d), () => { day = d; chosen.forEach(i => { i.date = d; }); redraw(true); }); b.setAttribute('aria-pressed', d === day); days.append(b); });
       const count = {}; S.items.forEach(x => { count[x.name] = (count[x.name] || 0) + 1; });
-      const own = Object.keys(count).filter(x => !ICONS.some(c => c[0] === x)).map(x => [x, S.items.find(q => q.name === x).icon]);
+      const own = Object.keys(count).filter(x => !ICONS.some(c => c[0] === x)).map(x => [x]);
       const all = [...own, ...ICONS].filter(x => !extra.includes(x[0])).map((x, k) => [x, (count[x[0]] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 27).map(x => x[0]);
       const g = el('div', 'grid');
-      [...extra.map(n => [n, chosen.find(i => i.name === n)?.icon || '⭐']), ...all].forEach(([n, ic]) => { const b = btn('', null, () => { chosen = chosen.some(i => i.name === n) ? chosen.filter(i => i.name !== n) : [...chosen, make(n)]; redraw(true); }, n); b.append(el('u', '', ic), el('span', '', n)); b.setAttribute('aria-pressed', chosen.some(i => i.name === n)); g.append(b); });
+      [...extra.map(n => [n]), ...all].forEach(([n]) => { const b = btn('', null, () => { chosen = chosen.some(i => i.name === n) ? chosen.filter(i => i.name !== n) : [...chosen, make(n)]; redraw(true); }, n); b.append(ico(kind(n)), el('span', '', n)); b.setAttribute('aria-pressed', chosen.some(i => i.name === n)); g.append(b); });
       const o = el('div', 'own'), inp = el('input'); inp.placeholder = 'or type: nails 4pm'; inp.setAttribute('aria-label', 'Something else'); inp.enterKeyHint = 'done';
       const more = () => { inp.value.split(/,|\n/).map(x => Day.read(x, today())).filter(x => x.name && !chosen.some(i => i.name === x.name)).forEach(x => { if (x.date) day = x.date; chosen.push(make(x.name, { start: x.start })); if (!ICONS.some(c => c[0] === x.name)) extra.unshift(x.name); }); chosen.forEach(i => { i.date = day; }); redraw(true); };
       inp.onkeydown = e => { if (e.key === 'Enter') more(); }; o.append(inp, btn('go soft', 'Add', more));
@@ -669,7 +701,7 @@ const Remind = (() => {
       if (i.lock) { const l = el('label', 'ch'), t = el('input'); t.type = 'time'; t.value = clock(i.start); t.setAttribute('aria-label', 'Start time'); t.onchange = () => { const [h, m] = t.value.split(':').map(Number); if (Number.isFinite(h * 60 + m)) i.start = h * 60 + m; }; l.style.cssText = 'display:inline-block;width:150px;margin-top:10px;background:var(--panel)'; l.append(t); W.append(l); }
       const G = choice('How far is it?', [['At home', 0], ...[5, 10, 20, 30, 45, 60].map(m => [m + ' min', m])], v => !i.askGo && (v === 0 ? !i.out : i.out && i.travel === v), v => set(v ? { out: true, travel: v, askGo: false } : { out: false, askGo: false }));
       const open = chosen.filter(x => x.open), k = open.indexOf(i), last = k === open.length - 1;
-      const what = el('p', 'what', i.icon + ' ' + i.name);
+      const what = el('p', 'what', i.name); what.prepend(ico(kind(i.name)));
       const h = page(open.length > 1 ? k + 1 + ' of ' + open.length : '', () => { let b = at - 1; while (b >= 0 && !chosen[b].open) b--; if (b < 0) step = 'pick'; else at = b; redraw(); }, Sass.say(base && !i.edit ? base[1] : 'ask', i.name), [what, L, W, G], i.askLen ? 'How long first' : i.askGo ? 'And how far?' : last ? 'Done' : 'Next', () => { if (i.edit) { i.edit = false; chosen.forEach(x => { x.open = false; }); } at++; next(); }, i.askLen || i.askGo);
       return h;
     }
@@ -678,7 +710,7 @@ const Remind = (() => {
     }
     function check() {
       const rows = el('div', 'in2'); rows.style.cssText = 'padding:0;gap:8px;flex:none';
-      chosen.forEach((i, k) => { const b = btn('rev', null, () => { chosen.forEach(x => { x.open = false; }); i.open = i.edit = true; at = k; step = 'ask'; redraw(); }, 'Change ' + i.name), p = el('p'); p.append(el('b', '', i.name), el('span', '', span(i.len) + ', ' + when(i) + (i.out ? ', ' + i.travel + ' min away' : ', at home'))); b.append(el('u', '', i.icon), p, el('em', '', 'Change')); rows.append(b); });
+      chosen.forEach((i, k) => { const b = btn('rev', null, () => { chosen.forEach(x => { x.open = false; }); i.open = i.edit = true; at = k; step = 'ask'; redraw(); }, 'Change ' + i.name), p = el('p'); p.append(el('b', '', i.name), el('span', '', span(i.len) + ', ' + when(i) + (i.out ? ', ' + i.travel + ' min away' : ', at home'))); b.append(ico(kind(i.name)), p, el('em', '', 'Change')); rows.append(b); });
       return page(dname(day), () => { step = 'pick'; redraw(); }, Sass.say('check', day), [rows], 'Plan it', go);
     }
     function go() {
