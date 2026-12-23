@@ -256,6 +256,27 @@ const Day = (() => {
 if (typeof module !== 'undefined') module.exports = Day;
 </script>
 <script>
+// The attitude. Jokes go first, the useful fact always follows. Never about food, body or being tired.
+const Sass = (() => {
+  const N = 'Josephine', L = {
+    over: ['N, a day has 24 hours. I checked.', 'Cute plan, N. And sleep is when?', 'N, are there two of you?', 'Bold, N. Your bed disagrees.', 'N, your pillow filed a complaint.', 'This is a week, N. Not a day.'],
+    norest: ['N, sitting down is allowed.', 'Not one break, N? Not one?', 'N, the sofa misses you.', 'You forgot to schedule breathing, N.'],
+    clash: ['Two places at once, N? Teach me.', 'N, teleporting is not a thing yet.', 'Pick one, N. You are one person.'],
+    busy: ['It fits, N. Barely. Hands off.', 'N, step away from the buttons.', 'Main character schedule, N.', 'That is plenty, N. Truly.'],
+    pushed: ['Nice try, N.', 'N, no.', 'Absolutely not, N.', 'Ambitious, N.'],
+    fixed: ["Fixed. You're welcome, N.", 'Sorted. Try to look surprised, N.', 'There, N. Was that so hard?'],
+    done: ['Done, N. Now do nothing. Beautifully.', 'All done, N. Sofa. Go.', 'Look at you, N. Finished.'],
+    empty: ['Suspiciously free, N', 'Nothing planned, N? Who are you?', 'A free day, N. Frame it.'],
+    ready: ['And no, five more minutes is not a thing.', 'The outfit will not pick itself, N.', 'Start now and pretend you were always this organised.'],
+    leave: ['Shoes. Keys. Go, N.', 'Out the door, N. The mirror agrees, you look great.', '"Almost ready" does not count, N.'],
+    bed: ['Phone down, N. Yes, this phone.', 'Your bed called, N. It misses you.', 'Tomorrow can wait, N. That is its whole job.']
+  };
+  // Same situation, same line: it must not change while she is looking at it.
+  const say = (kind, seed = '') => { let h = 7; for (const c of kind + seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 15; const a = L[kind]; return a[(h >>> 0) % a.length].replace(/\bN\b/g, N); };
+  return { say, many: 6 };
+})();
+</script>
+<script>
 // Reminders: works out what should ring from the plan, and keeps the sender in step with every change.
 const Remind = (() => {
   const URL0 = '', K = 'dayshape-push';
@@ -278,10 +299,10 @@ const Remind = (() => {
       const d = dayAdd(today, k);
       for (const x of Day.look(items, d, set).v) {
         const n = x.i.name, go = x.start - x.go;
-        if (x.i.out) { if (x.ready) add(d, go - x.ready, 'Get ready for ' + n, 'Leave at ' + clock(go), 'r' + x.i.id); add(d, go, 'Leave now for ' + n, 'It starts at ' + clock(x.start), 'g' + x.i.id); }
+        if (x.i.out) { if (x.ready) add(d, go - x.ready, 'Get ready for ' + n, 'Leave at ' + clock(go) + '. ' + Sass.say('ready', x.i.id + d), 'r' + x.i.id); add(d, go, 'Leave now for ' + n, 'It starts at ' + clock(x.start) + '. ' + Sass.say('leave', x.i.id + d), 'g' + x.i.id); }
         else add(d, x.start, n, 'Until ' + clock(x.end), 'g' + x.i.id);
       }
-      add(d, set.bed - 30, 'Time to wind down', 'Bed at ' + clock(set.bed), 'bed' + d);
+      add(d, set.bed - 30, 'Time to wind down', 'Bed at ' + clock(set.bed) + '. ' + Sass.say('bed', d), 'bed' + d);
     }
     return out.sort((a, b) => a.at - b.at).slice(0, 190);
   }
@@ -361,7 +382,7 @@ const Remind = (() => {
     fn();
     const r = flowAll(S.items, days);
     S.items = r.items;
-    if (r.moved.length) text = r.moved.map(x => x.name).join(' and ') + (r.moved.length > 1 ? ' do' : ' does') + ' not fit without losing sleep. Moved to ' + (date === today() ? 'tomorrow.' : 'the next day.');
+    if (r.moved.length) text = Sass.say('pushed', date + r.moved[0].name) + ' ' + r.moved.map(x => x.name).join(' and ') + (r.moved.length > 1 ? ' do' : ' does') + ' not fit without losing sleep. Moved to ' + (date === today() ? 'tomorrow.' : 'the next day.');
     persist(); draw();
     if (text) toast(text, () => { S = JSON.parse(before); sel = had && item(had) ? had : null; persist(); draw(); });
   }
@@ -406,11 +427,12 @@ const Remind = (() => {
     date = it.date; sel = null; mode = 'tray';
     commit(() => { S.items.push(it); });
     const now = item(it.id);
-    if (now.date !== it.date) { toast(name + ' does not fit without losing sleep. It is on ' + dname(now.date).toLowerCase().replace(/^\w/, c => c.toUpperCase()) + '.', () => { S.items = S.items.filter(i => i.id !== it.id); persist(); draw(); }); return; }
+    if (now.date !== it.date) { toast(Sass.say('pushed', it.date + name) + ' ' + name + ' does not fit without losing sleep. It is on ' + dname(now.date).toLowerCase().replace(/^\w/, c => c.toUpperCase()) + '.', () => { S.items = S.items.filter(i => i.id !== it.id); persist(); draw(); }); return; }
     // Only a new place needs an answer: how far is it.
     if (now.out && k.travel == null) sel = it.id;
     draw(); show(it.id);
-    if (sel !== it.id) toast(name + ' at ' + clock(now.start), () => { S.items = S.items.filter(i => i.id !== it.id); S.items = flowAll(S.items, [date]).items; persist(); draw(); });
+    const many = S.items.filter(i => i.date === now.date && !i.done).length;
+    if (sel !== it.id) toast(name + ' at ' + clock(now.start) + (many >= Sass.many ? '. ' + many + ' things now.' + (date === today() ? ' ' + Sass.say('busy', now.date + many) : '') : ''), () => { S.items = S.items.filter(i => i.id !== it.id); S.items = flowAll(S.items, [date]).items; persist(); draw(); });
   }
   const learn = (i, p) => { S.know[key(i.name)] = { ...S.know[key(i.name)], ...p }; };
   const change = (id, p, text) => commit(() => { S.items = S.items.map(i => (i.id === id ? { ...i, ...p } : i)); }, text);
@@ -450,7 +472,7 @@ const Remind = (() => {
     });
     for (const id in old) if (!nodes[id]) old[id].remove();
     if (n !== null && n >= top0 && n < end) put('now', y(n));
-    if (!d.v.length) { const h = put('x', y(Math.max(wake, n ?? 0) + 60)); h.id = 'hint'; h.append(el('b', '', 'Nothing yet'), document.createTextNode('Tap something below. It lands at a good time, and you can drag it anywhere.')); }
+    if (!d.v.length) { const h = put('x', y(Math.max(wake, n ?? 0) + 60)); h.id = 'hint'; h.append(el('b', '', Sass.say('empty', date)), document.createTextNode('Tap something below. It lands at a good time, and you can drag it anywhere.')); }
     head(d, n);
     if (!drag) { tabs(); bottom(); }
   }
@@ -463,9 +485,10 @@ const Remind = (() => {
     if (d.clash || d.over || (d.noRest && !busy)) {
       s.className = 'bad';
       const prev = d.clash && d.v[d.clashK - 1].i.name;
-      line(d.clash ? prev + ' runs into ' + d.clash.i.name : d.over ? 'Bed only at ' + clock(d.bedAt) : 'No time to rest', d.clash ? d.clash.late + ' min too late' : d.over ? span(d.over) + ' less sleep' : 'Less than ' + S.set.rest + ' min free', btn('go', 'Fix it', repair));
+      line(Sass.say(d.clash ? 'clash' : d.over ? 'over' : 'norest', date + d.v.length), d.clash ? prev + ' runs into ' + d.clash.i.name + ', ' + d.clash.late + ' min too late' : d.over ? 'Bed only at ' + clock(d.bedAt) + ', ' + span(d.over) + ' less sleep' : 'Less than ' + S.set.rest + ' min of rest', btn('go', 'Fix it', repair));
       return;
     }
+    if (n === null && d.v.length >= Sass.many) { line(Sass.say('busy', date + d.v.length), bedText + ', ' + restText); return; }
     if (n === null) { line(d.v.length ? 'Starts ' + clock(Math.min(...d.v.map(x => x.start - x.go - x.ready))) : 'All free', bedText + (d.v.length ? ', ' + restText : '')); return; }
     if (nx && nx.i.out && n >= nx.start - nx.go) { line('Leave for ' + nx.i.name + ' now', 'There at ' + clock(Math.max(nx.start, n + nx.go)) + (n + nx.go > nx.start ? ', ' + (n + nx.go - nx.start) + ' min late' : '')); s.classList.toggle('bad', n + nx.go > nx.start); return; }
     if (cur) { line(cur.i.name + ' until ' + clock(cur.end), nx ? 'Then ' + nx.i.name + ' at ' + clock(nx.start) : 'Then nothing. ' + bedText, btn('go soft', '+15', () => change(cur.i.id, { len: cur.i.len + 15 }, '15 min more. The rest moved.'), 'I need 15 more minutes'), btn('go', 'Done', () => finish(cur.i.id))); return; }
@@ -475,13 +498,13 @@ const Remind = (() => {
       else line('Free for ' + span(f - n), (nx.i.out ? (nx.ready ? 'Then get ready for ' : 'Then leave for ') : 'Then ') + nx.i.name + ' at ' + clock(f));
       return;
     }
-    line(d.v.length ? 'Done for today' : 'All free', bedText);
+    line(d.v.length || S.items.some(i => i.date === date && i.done) ? Sass.say('done', date) : 'All free', bedText);
   }
   const finish = id => { const i = item(id); change(id, i.start + 5 < nowM() ? { len: Math.max(5, Math.ceil((nowM() - i.start) / 5) * 5), lock: true } : { done: true }, i.name + ' done'); };
   function repair() {
     const r = Day.fix(S.items, date, S.set, today(), nowM());
-    if (!r.said.length) { const c = Day.look(S.items, date, S.set, nowFor(date)); sel = c.clash ? c.clash.i.id : c.v.length ? c.v[c.v.length - 1].i.id : null; draw(); if (sel) show(sel); toast('Both times are fixed. Drag one of them.'); return; }
-    commit(() => { S.items = r.items; }, r.said.join('. ') + (r.ok ? '.' : '. Still tight.'), [date, dayAdd(date, 1)]);
+    if (!r.said.length) { const c = Day.look(S.items, date, S.set, nowFor(date)); sel = c.clash ? c.clash.i.id : c.v.length ? c.v[c.v.length - 1].i.id : null; draw(); if (sel) show(sel); toast('You set both times, Josephine. Drag one of them.'); return; }
+    commit(() => { S.items = r.items; }, (r.ok ? Sass.say('fixed', date + r.said[0]) + ' ' : '') + r.said.join('. ') + (r.ok ? '.' : '. Still tight, Josephine. Drop something.'), [date, dayAdd(date, 1)]);
   }
   function tabs() {
     const t = $('#days'), at = t.scrollLeft; t.textContent = '';
