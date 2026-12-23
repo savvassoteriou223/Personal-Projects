@@ -86,6 +86,9 @@ footer{position:relative;background:var(--panel);border-radius:26px 26px 0 0;pad
 #chat{height:100%;display:flex;flex-direction:column;gap:8px;padding:0 16px}
 #log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}#log::before{content:"";margin-top:auto}
 #log p{margin:0;padding:10px 14px;border-radius:18px;max-width:88%;overflow-wrap:anywhere;font-size:16.5px;line-height:1.35}#log .bot{background:var(--fill);align-self:flex-start;border-bottom-left-radius:5px}#log .me{background:var(--out);color:var(--on);align-self:flex-end;border-bottom-right-radius:5px}#log b{display:block;margin-top:2px}
+#quick{display:flex;gap:8px;overflow-x:auto;flex:none;margin:0 -16px;padding:0 16px;scrollbar-width:none}#quick::-webkit-scrollbar{display:none}#quick .ch{flex:none;min-height:46px;border-radius:23px;padding:0 17px;white-space:nowrap;background:none;box-shadow:inset 0 0 0 2px var(--ic);display:inline-flex;align-items:center;gap:8px}#quick .ch u{font-size:20px;color:var(--ic)}#quick .ch:active,#quick .ch[aria-pressed=true]{background:var(--out);color:var(--on);box-shadow:none}#quick .ch[aria-pressed=true] u{color:inherit}
+#quick.many{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:max-content}
+#panel .row .ch{font-size:15px;white-space:nowrap}
 .tell{display:flex;gap:8px;margin:0}.tell input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:var(--fill);padding:0 18px;font-size:17px}
 .chat header{display:none}.chat #view{padding-top:env(safe-area-inset-top)}.chat footer{height:max(260px,52%);flex:none}.chat #bottom{height:100%}
 #panel{padding:0 16px;display:flex;flex-direction:column;gap:12px}
@@ -420,7 +423,7 @@ const Talk = (() => {
     x.unsure = /\b(idk|dunno|no idea|not sure|don'?t know|whatever|you (?:decide|choose|pick)|skip|surprise me|no clue)\b/i.test(t);
     return x;
   }
-  const no = t => /^\s*(?:no|nope|nah|none|nothing|not really|no thanks|all flexible|flexible|any ?time|whenever|ok|okay|done|perfect|great|good|looks good|love it|thanks|thank you|thx|fine|yes|yep|yeah|cool|nice|that'?s (?:it|all|fine|good))(?:[\s,]*(?:thanks|thank you|thx|it|is|that'?s|for me|to me|fine|good|great|perfect|now|all|changes|set times?|yet))*[\s.!]*$/i.test(t);
+  const no = t => /^\s*(?:no,? you decide|no|nope|nah|none|nothing|not really|no thanks|no,? you (?:decide|choose)|leave it|all flexible|flexible|any ?time|whenever|ok|okay|done|perfect|great|good|looks good|love it|thanks|thank you|thx|fine|yes|yep|yeah|cool|nice|that'?s (?:it|all|fine|good))(?:[\s,]*(?:thanks|thank you|thx|it|is|that'?s|for me|to me|fine|good|great|perfect|now|all|changes|set times?|yet))*[\s.!]*$/i.test(t);
   return { hear, answer, no };
 })();
 if (typeof module !== 'undefined') module.exports = Talk;
@@ -703,6 +706,7 @@ const Icons = {
     }
     f.append(Object.assign(btn('', Day.look(S.items, date, S.set, nowFor(date)).v.length ? 'Add or change something' : 'Tell me what you want to do', chat), { id: 'mine' }));
   }
+  const lengths = i => { const b = (ICONS.find(x => x[0] === kind(i.name)) || ['', 45])[1]; return b >= 240 ? [240, 300, 360, 480, 540] : b >= 100 ? [60, 90, 120, 180, 240] : b >= 40 ? [30, 45, 60, 90, 120] : [10, 20, 30, 45, 60]; };
   const picks = (label, list, val, fn, say = String) => { const w = el('div'); w.append(el('div', '', label)); w.firstChild.style.margin = '0 0 6px 2px'; const r = el('div', 'row'); (list.includes(val) || val == null ? list : [...list, val].sort((a, b) => a - b)).forEach(m => { const b = btn('ch', say(m), () => fn(m), label + ' ' + m); b.setAttribute('aria-pressed', m === val); r.append(b); }); w.append(r); return w; };
   function panel(f, i) {
     const p = el('div'); p.id = 'panel';
@@ -711,7 +715,7 @@ const Icons = {
     ti.onblur = () => { const [h, m] = ti.value.split(':').map(Number); const v = h * 60 + m; if (Number.isFinite(v) && v !== i.start) { i = item(i.id); change(i.id, { start: v, lock: true }, i.name + ' at ' + clock(v)); } };
     time.style.width = '136px'; time.append(ti);
     const nm = el('strong', '', i.name); nm.prepend(ico(kind(i.name))); a.append(nm, time, btn('go', 'OK', () => { sel = null; draw(); })); p.append(a);
-    const tell = el('form', 'tell'), ch = el('input'); ch.placeholder = i.out ? '2 hours, 20 min away' : '2 hours'; ch.setAttribute('aria-label', 'Change ' + i.name); ch.autocomplete = 'off';
+    const tell = el('form', 'tell'), ch = el('input'); ch.placeholder = i.out ? 'or type: 20 min away' : 'or type: at 6pm'; ch.setAttribute('aria-label', 'Change ' + i.name); ch.autocomplete = 'off';
     tell.onsubmit = e => {
       e.preventDefault(); const a = Talk.answer(ch.value, 'len'), q = {};
       if (a.len) q.len = a.len; if (a.travel != null) { q.travel = a.travel; q.out = true; } else if (a.out === false) q.out = false;
@@ -719,7 +723,7 @@ const Icons = {
       if (!Object.keys(q).length) return toast('Try "2 hours" or "at 6pm", Josephine.');
       const { start, lock, near, ...keep } = q; learn(i, keep); ch.blur(); $('#bottom').dataset.k = ''; change(i.id, q, 'Changed.');
     };
-    tell.append(ch, Object.assign(btn('go soft', 'Change'), { type: 'submit' })); p.append(tell);
+    tell.append(ch, Object.assign(btn('go soft', 'Change'), { type: 'submit' })); const qk = el('div', 'row'); lengths(i).forEach(m => { const b = btn('ch', span(m), () => { learn(i, { len: m }); change(i.id, { len: m }); }); b.setAttribute('aria-pressed', i.len === m); qk.append(b); }); p.append(qk, tell);
     const r = el('div', 'row');
     r.append(btn('ch', date === today() ? 'Tomorrow' : 'Next day', () => { const to = dayAdd(date, 1), nm = i.name; sel = null; commit(() => { S.items = S.items.map(x => (x.id === i.id ? { ...x, date: to, start: x.lock ? x.start : null } : x)); }, nm + ' moved to ' + dname(to).toLowerCase(), [date, to]); }));
     const w = btn('ch', 'Weekly', () => (i.sid ? unweek(i) : week(i))); w.setAttribute('aria-pressed', Boolean(i.sid));
@@ -734,10 +738,24 @@ const Icons = {
     const top = el('div', 'ln'), name = el('strong'); top.append(name, btn('go', 'Done', () => leave()));
     const log = el('div'); log.id = 'log'; log.setAttribute('role', 'log');
     const form = el('form', 'tell'), inp = el('input'); inp.autocomplete = 'off'; inp.enterKeyHint = 'send'; inp.setAttribute('aria-label', 'Write to Dayshape'); inp.maxLength = 400;
-    form.append(inp, Object.assign(btn('go', 'Send'), { type: 'submit' })); form.onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); inp.value = ''; if (t) { put('me', t); hear(t); } };
-    const c = el('div'); c.id = 'chat'; c.append(top, log, form); f.append(c); draw(); name.textContent = dname(date);
+    const go2 = Object.assign(btn('go', 'Send'), { type: 'submit' }); form.append(inp, go2); form.onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); inp.value = ''; const all = [...picked, t].filter(Boolean).join(', '); if (all) send(all); };
+    const send = t => { picked = []; put('me', t); hear(t); }, quick = el('div'); quick.id = 'quick'; let picked = [];
+    // Answers to tap. One ending in "..." starts the sentence for her; activities can be picked together.
+    const offer = (list, many) => {
+      quick.textContent = ''; quick.className = many ? 'many' : ''; quick.scrollLeft = 0;
+      list.forEach(o => { const b = btn('ch', null, () => {
+        if (many) { picked = picked.includes(o) ? picked.filter(x => x !== o) : [...picked, o]; b.setAttribute('aria-pressed', picked.includes(o)); go2.textContent = picked.length ? 'Plan ' + picked.length : 'Send'; }
+        else if (o === 'Add something') { offer(things(), true); put('bot', Sass.next('pick')); inp.placeholder = 'or type: dentist 5pm'; }
+        else if (o.endsWith('...')) { inp.value = o.slice(0, -3) + ' '; inp.focus(); }
+        else if (o === 'Done') leave(); else send(o);
+      }); if (many) { b.append(ico(kind(o))); b.setAttribute('aria-pressed', 'false'); } b.append(o); quick.append(b); });
+      go2.textContent = 'Send'; log.scrollTop = log.scrollHeight;
+    };
+    const things = () => { const n = {}; S.items.forEach(x => { n[x.name] = (n[x.name] || 0) + 1; }); const have = S.items.filter(i => i.date === date && !i.done).map(i => i.name); return [...new Set([...Object.keys(n), ...ICONS.map(i => i[0])])].filter(x => !have.includes(x)).map((x, k) => [x, (n[x] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 24).map(x => x[0]); };
+    const c = el('div'); c.id = 'chat'; c.append(top, log, quick, form); f.append(c); draw(); name.textContent = dname(date);
     const put = (k, joke, fact) => { const m = el('p', k, joke); if (fact) m.append(joke ? ' ' : '', el('b', '', fact)); log.append(m); log.scrollTop = log.scrollHeight; };
-    const bot = (joke, fact, hint) => { put('bot', joke, fact); inp.placeholder = hint || 'Write here'; };
+    const bot = (joke, fact, hint, opts, many) => { put('bot', joke, fact); if (hint) inp.placeholder = 'or type: ' + hint; if (opts) offer(opts, many); else if (!quick.children.length) offer(END); };
+    const END = ['Done', 'Add something', 'Undo'];
     const leave = () => { mode = 'tray'; f.dataset.k = ''; inp.blur(); draw(); home(); };
     const live = () => S.items.filter(i => !i.done && (i.date === date || mine.some(m => m.id === i.id)));
     const find = n => { const l = n.toLowerCase(), k = kind(n), L = live(); return L.find(i => i.name.toLowerCase() === l) || L.find(i => l.includes(i.name.toLowerCase()) || i.name.toLowerCase().includes(l)) || (k !== 'Other' ? L.find(i => kind(i.name) === k && (n.split(' ').length === 1 || i.name.split(' ').length === 1)) : null); };
@@ -765,22 +783,22 @@ const Icons = {
       if (i) {
         ask = { id: i.id, want: i.askLen ? 'len' : 'go' };
         const k = kind(i.name), far = k === 'Other' ? 'Is it at home, or how many minutes away?' : 'How many minutes from your place to ' + WHERE[k] + '?';
-        if (i.askLen) bot(n + Sass.next(Sass.has(k) ? k : 'ask'), i.name + ': how long?', i.askGo ? '1 hour, 20 min away' : '1 hour'); else bot(n + Sass.next('far'), far, k === 'Other' ? 'home, or 15 min' : '15 min');
+        if (i.askLen) bot(n + Sass.next(Sass.has(k) ? k : 'ask'), i.name + ': how long?', '50 min', [...lengths(i).map(span), 'No idea']); else bot(n + Sass.next('far'), far, '25 min', [...(k === 'Other' ? ['Home'] : []), '5 min', '10 min', '15 min', '20 min', '30 min', '45 min', '1 h']);
         return;
       }
-      if (S.set.ready == null && mine.some(x => x.out)) { ask = { want: 'ready' }; return bot(n + Sass.next('prep'), 'How many minutes to get ready before you go out?', '30 min'); }
-      if (!askedTime && mine.length > 1 && !mine.some(x => x.lock)) { askedTime = true; ask = { want: 'time' }; return bot(n + Sass.next('time'), 'Is anything at a set time?', 'gym at 6pm, or no'); }
+      if (S.set.ready == null && mine.some(x => x.out)) { ask = { want: 'ready' }; return bot(n + Sass.next('prep'), 'How long to get ready before you go out?', '25 min', ['10 min', '20 min', '30 min', '45 min', '1 h', '1 h 30']); }
+      if (!askedTime && mine.length > 1 && !mine.some(x => x.lock)) { askedTime = true; ask = { want: 'time' }; return bot(n + Sass.next('time'), 'Is anything at a set time?', 'gym at 6pm', ['No, you decide', ...mine.slice(0, 6).map(x => x.name + ' at...')]); }
       ask = null; askedTime = true;
       const d = Day.look(S.items, date, S.set, nowFor(date)), gone = moved.map(x => item(x.id)).filter(Boolean);
-      if (d.clash || d.over) { ask = { want: 'fix' }; return bot(n + Sass.next(d.clash ? 'clash' : 'over'), (d.clash ? d.v[d.clashK - 1].i.name + ' runs into ' + d.clash.i.name + '.' : 'You would be in bed at ' + clock(d.bedAt) + '.') + ' Shall I fix it?', 'yes, or tell me what to change'); }
-      if (gone.length) return bot(n + Sass.next('pushed'), gone.map(x => x.name).join(' and ') + (gone.length > 1 ? ' do' : ' does') + ' not fit before bed, so ' + (gone.length > 1 ? 'they are' : 'it is') + ' on ' + dname(gone[0].date).replace('Tom', 'tom') + '.', 'change something, or done');
+      if (d.clash || d.over) { ask = { want: 'fix' }; return bot(n + Sass.next(d.clash ? 'clash' : 'over'), (d.clash ? d.v[d.clashK - 1].i.name + ' runs into ' + d.clash.i.name + '.' : 'You would be in bed at ' + clock(d.bedAt) + '.') + ' Shall I fix it?', 'date at 9pm', ['Yes, fix it', 'Leave it']); }
+      if (gone.length) return bot(n + Sass.next('pushed'), gone.map(x => x.name).join(' and ') + (gone.length > 1 ? ' do' : ' does') + ' not fit before bed, so ' + (gone.length > 1 ? 'they are' : 'it is') + ' on ' + dname(gone[0].date).replace('Tom', 'tom') + '.', 'gym in the evening', END);
       const e = d.v.length ? d.v[d.v.length - 1] : null;
-      bot(n + Sass.next(d.v.length >= Sass.many ? 'busy' : d.noRest ? 'norest' : 'planned'), e ? 'Free from ' + clock(d.back) + ', bed at ' + clock(S.set.bed) + '.' : '', 'change something, or done');
+      bot(n + Sass.next(d.v.length >= Sass.many ? 'busy' : d.noRest ? 'norest' : 'planned'), e ? 'Free from ' + clock(d.back) + ', bed at ' + clock(S.set.bed) + '.' : '', 'gym in the evening', END);
     }
 
     function hear(t) {
       const undo = /^\s*(undo|go back|take (that|it) back)\b/i.test(t);
-      if (undo) { const p = past.pop(); if (!p) return bot('There is nothing to undo, Josephine. Rare.'); S = JSON.parse(p.S); mine = JSON.parse(p.mine); date = p.date; ask = null; persist(); draw(); return bot('We never speak of it again.', 'Undone.'); }
+      if (undo) { const p = past.pop(); if (!p) return bot('There is nothing to undo, Josephine. Rare.'); S = JSON.parse(p.S); mine = JSON.parse(p.mine); date = p.date; ask = null; persist(); draw(); return bot('We never speak of it again.', 'Undone.', 'gym in the evening', END); }
       past.push({ S: JSON.stringify(S), mine: JSON.stringify(mine), date }); if (past.length > 20) past.shift();
       const gone = t.match(/^\s*(?:please |ok |actually |and )*(?:remove|delete|cancel|drop|skip|forget(?: about)?|no more|take out|i(?:'m| am) not doing|not)\s+(?:the |my )?(.+)/i);
       if (gone && !/^(it|that)$/i.test(gone[1].trim())) {
@@ -790,10 +808,10 @@ const Icons = {
       }
       if (gone || /^\s*(cancel|never ?mind|skip) ?(it|that)?\s*$/i.test(t)) { const id = ask?.id || last; if (id) { S.items = S.items.filter(i => i.id !== id); mine = mine.filter(i => i.id !== id); last = null; return next(Sass.next('gone')); } }
       if (ask?.want === 'fix') {
-        if (/^\s*(yes|yep|yeah|ok|okay|sure|please|fix|do it|go)\b/i.test(t)) { const r = Day.fix(S.items, date, S.set, today(), nowM()); S.items = r.items; mine = []; ask = null; persist(); draw(); return bot(r.said.length ? Sass.next('fixed') : 'You set both times yourself, Josephine.', r.said.length ? r.said.join('. ') + (r.ok ? '.' : '. Still tight, so drop something.') : 'Tell me which one moves.', 'change something, or done'); }
-        if (Talk.no(t)) { ask = null; return bot('Your funeral, Josephine.', 'I left it as it is.', 'change something, or done'); }
+        if (/^\s*(yes|yep|yeah|ok|okay|sure|please|fix|do it|go)\b/i.test(t)) { const r = Day.fix(S.items, date, S.set, today(), nowM()); S.items = r.items; mine = []; ask = null; persist(); draw(); return bot(r.said.length ? Sass.next('fixed') : 'You set both times yourself, Josephine.', r.said.length ? r.said.join('. ') + (r.ok ? '.' : '. Still tight, so drop something.') : 'Tell me which one moves.', 'date at 9pm', END); }
+        if (Talk.no(t)) { ask = null; return bot('Your funeral, Josephine.', 'I left it as it is.', 'date at 9pm', END); }
       }
-      if (ask?.want === 'ready') { const a = Talk.answer(t, 'ready'); if (a.len == null && !a.unsure) { past.pop(); return bot('That is not a number, Josephine.', 'Something like 30 min.', '30 min'); } const m = a.len ?? 30; S.set = { ...S.set, ready: Math.min(180, m) }; mine.forEach(i => { if (know(i.name).ready == null) i.ready = S.set.ready; }); return next(m >= 60 ? 'An hour. Art takes time.' : m <= 10 ? m + ' minutes. Sure you do.' : 'Noted, and I am holding you to it.'); }
+      if (ask?.want === 'ready') { const a = Talk.answer(t, 'ready'); if (a.len == null && !a.unsure) { past.pop(); return bot('That is not a number, Josephine.', 'Something like 30 min.'); } const m = a.len ?? 30; S.set = { ...S.set, ready: Math.min(180, m) }; mine.forEach(i => { if (know(i.name).ready == null) i.ready = S.set.ready; }); return next(m >= 60 ? 'An hour. Art takes time.' : m <= 10 ? m + ' minutes. Sure you do.' : 'Noted, and I am holding you to it.'); }
       if (ask?.id) {
         const i = mine.find(x => x.id === ask.id), a = Talk.answer(t, ask.want), hit = a.name && find(a.name), other = a.name && (hit ? hit.id !== i.id : kind(a.name) !== 'Other' && kind(a.name) !== kind(i.name));
         if (!other) {
@@ -801,13 +819,13 @@ const Icons = {
           if (a.len || a.travel != null || a.out === false) { const w = ask.want; patch(i, a); return next(w === 'len' && a.len ? (a.len >= 180 ? Sass.next('long') : a.len <= 15 ? Sass.next('quick') : '') : a.travel >= 45 ? 'That is basically abroad.' : ''); }
           if (a.start != null || a.near !== undefined) { patch(i, a); return next('Got the time.'); }
           if (Talk.no(t)) { mine.forEach(m => { m.askLen = m.askGo = false; }); askedTime = true; return next('Fine, I guess the rest.'); }
-          past.pop(); return bot(a.silly ? 'That is a lifestyle, Josephine, not a plan.' : Sass.next('huh'), ask.want === 'len' ? 'How long is ' + i.name + '? Like 1 hour or 30 min.' : 'How many minutes away? Or say home.', ask.want === 'len' ? '1 hour' : '15 min');
+          past.pop(); return bot(a.silly ? 'That is a lifestyle, Josephine, not a plan.' : Sass.next('huh'), ask.want === 'len' ? 'How long is ' + i.name + '? Like 1 hour or 30 min.' : 'How many minutes away? Or say home.');
         }
       }
       if (Talk.no(t)) { if (ask?.want === 'time') return next(); past.pop(); if (!mine.length && !greeted) return bot('Then I have nothing to plan, Josephine. Living the dream.'); return leave(); }
       const h = Talk.hear(t.replace(/^\s*(?:please |ok |actually |no |and )*(?:make|change|move|set|put|switch|push)\s+(?!breakfast|lunch|dinner|food)(?:the |my )?/i, ''), today()), fact = x => x.len != null || x.travel != null || x.out != null || x.start != null || x.near !== undefined;
       const hits = h.items.map(x => (x.name ? find(x.name) : last && item(last)));
-      if (!h.items.some(x => x.name) && !(h.items.length && last)) { if (h.date) { date = h.date; name.textContent = dname(date); draw(); home(); return bot('Fine, ' + dname(date) + '.', 'What are we doing?', 'gym, laundry, date at 8'); } past.pop(); return bot(Sass.next('huh'), 'Tell me what you want to do.', 'gym, laundry, date at 8'); }
+      if (!h.items.some(x => x.name) && !(h.items.length && last)) { if (h.date) { date = h.date; name.textContent = dname(date); draw(); home(); return bot('Fine, ' + dname(date) + '.', 'What are we doing?', 'gym, date at 8', things(), true); } past.pop(); return bot(Sass.next('huh'), 'Tell me what you want to do.', 'gym, date at 8', things(), true); }
       if (h.date && h.date !== date && !hits.some(Boolean)) { date = h.date; name.textContent = dname(date); }
       let said = '', fresh1 = 0;
       h.items.forEach((x, k) => {
@@ -817,7 +835,7 @@ const Icons = {
       });
       greeted = true; next(fresh1 > 4 ? fresh1 + ' things. In one day. Okay.' : said);
     }
-    bot(Sass.next('pick'), 'What do you want to do ' + (date === today() ? 'today' : 'on ' + dname(date)).replace('on Tom', 'tom') + '?', 'gym, laundry, date at 8'); inp.focus();
+    bot(Sass.next('pick'), 'What do you want to do ' + (date === today() ? 'today' : 'on ' + dname(date)).replace('on Tom', 'tom') + '?', 'nails 4pm', things(), true);
   }
   // Keep the box above the iPhone keyboard.
   if (window.visualViewport) { const fit = () => { document.documentElement.style.setProperty('--h', visualViewport.height + 'px'); if (mode === 'chat') { scrollTo(0, 0); const l = $('#log'); if (l) l.scrollTop = l.scrollHeight; } }; visualViewport.addEventListener('resize', fit); fit(); }
