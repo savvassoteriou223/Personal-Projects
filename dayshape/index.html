@@ -431,7 +431,7 @@ if (typeof module !== 'undefined') module.exports = Talk;
 <script>
 // Reminders: works out what should ring from the plan, and keeps the sender in step with every change.
 const Remind = (() => {
-  const URL0 = '', K = 'dayshape-push';
+  const URL0 = 'https://dayshape-push.savvas-soteriou223.workers.dev', K = 'dayshape-push';
   let st = { on: false, id: '', sent: null, hide: false }, reg = null, key = null, timer, busy = false, list = () => [], redraw = () => {};
   try { st = { ...st, ...JSON.parse(localStorage.getItem(K) || '{}') }; } catch (e) {}
   const save = () => { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} };
