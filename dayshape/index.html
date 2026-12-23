@@ -84,6 +84,22 @@ footer{position:relative;background:var(--panel);border-radius:26px 26px 0 0;pad
 #tray button:active{background:var(--fill)}#tray u{text-decoration:none;font-size:27px;line-height:1.1}
 #tray button span{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #offer{display:flex;align-items:center;gap:8px;padding:0 16px 12px;font-size:15px;line-height:1.35}#offer span{flex:1}
+#mine{display:block;width:calc(100% - 32px);margin:0 16px 10px;min-height:52px;border-radius:26px;font-size:18px;background:var(--out);color:var(--on)}
+#panel{max-height:56vh;overflow-y:auto}
+#plan{position:absolute;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 0 0}
+#plan .top{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:44px}#plan .top span{flex:1;color:var(--mute);font-weight:600}
+#plan .in2{flex:1;overflow-y:auto;padding:6px 16px 20px;display:flex;flex-direction:column;gap:18px}
+#plan h1{font-size:27px;line-height:1.15;margin:6px 0 0;text-wrap:balance}#plan h1:focus{outline:none}#plan h2{font-size:17px;margin:0 0 8px}
+#plan .what{font-size:19px;font-weight:700;margin:0}
+#plan .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+#plan .grid button{min-height:80px;border-radius:20px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;padding:0 4px;overflow:hidden}
+#plan .grid u{text-decoration:none;font-size:30px;line-height:1.1}#plan .grid span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plan .grid [aria-pressed=true]{background:var(--out);color:var(--on)}
+#plan .wrap{display:flex;flex-wrap:wrap;gap:8px}#plan .wrap .ch{background:var(--panel);min-height:48px;border-radius:24px;padding:0 16px}#plan .wrap .ch[aria-pressed=true]{background:var(--out);color:var(--on)}
+#plan .len{display:flex;align-items:center;gap:8px;margin-bottom:10px}#plan .len b{flex:1;text-align:center;font-size:25px;font-variant-numeric:tabular-nums}#plan .len button{width:56px;height:48px;border-radius:24px;background:var(--panel);font-size:24px;font-weight:700}
+#plan .rev{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border-radius:18px;padding:12px 14px;min-height:64px}#plan .rev u{text-decoration:none;font-size:26px}#plan .rev p{margin:0;flex:1;min-width:0}#plan .rev b{display:block;overflow-wrap:anywhere}#plan .rev p span{color:var(--mute);font-size:14.5px}#plan .rev em{font-style:normal;font-weight:600;color:var(--mute)}
+#plan .foot{padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);background:var(--panel);border-radius:26px 26px 0 0;box-shadow:0 -8px 30px rgba(20,24,60,.13)}#plan .foot .go{width:100%;min-height:54px;border-radius:27px;font-size:18px}#plan .go:disabled{opacity:.4;cursor:default}
+#plan .own{display:flex;gap:8px}#plan .own input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:var(--panel);padding:0 18px;font-size:17px}
 #type{display:flex;gap:8px;padding:0 16px 10px}
 #type input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:var(--fill);padding:0 18px;font-size:17px}
 #panel{padding:0 16px;display:flex;flex-direction:column;gap:12px}
@@ -101,6 +117,7 @@ footer{position:relative;background:var(--panel);border-radius:26px 26px 0 0;pad
 <div id="toast" role="alert" hidden></div>
 <div id="bottom"></div>
 </footer>
+<div id="plan" role="dialog" aria-modal="true" aria-labelledby="ph" hidden></div>
 </div>
 <script>
 // The day as pure data. No screen code here.
@@ -167,6 +184,12 @@ const Day = (() => {
     const n = date === today ? now : null, moved = [];
     const loose = items.filter(i => i.date === date && !i.lock && !i.done && !(n !== null && i.start != null && i.start <= n && i.start + i.len > n))
       .sort((a, b) => (isCook(b) - isCook(a)) || (a.start ?? 1e4) - (b.start ?? 1e4));
+    // A day that already works is left alone.
+    if (loose.every(i => i.start != null)) {
+      const d = look(items, date, set, n), ids = new Set(loose.map(i => i.id)), lead = n === null ? set.wake : Math.max(n + 1, set.wake);
+      const cook = Math.max(-1, ...loose.filter(isCook).map(i => i.start + i.len));
+      if (!d.clash && !d.over && d.v.every(x => !ids.has(x.i.id) || (x.from >= lead && x.how !== 'before' && x.how !== 'quick' && !(isEat(x.i) && x.start < cook)))) return { items, moved };
+    }
     let L = items.filter(i => !loose.includes(i)), cooked = 0;
     for (const x of loose) {
       const m = slot(L, x, set, n, isEat(x) ? cooked : 0);
@@ -177,6 +200,43 @@ const Day = (() => {
     let out = items.map(i => L.find(x => x.id === i.id));
     if (moved.length) out = flow(out, dayAdd(date, 1), set, today, now).items;
     return { items: out, moved };
+  }
+
+  // Arranges a whole list at once: tries many orders and keeps the calmest day.
+  // Agreed times stay, preferred parts of the day are respected, dinner is cooked just before it, and there is air between things.
+  function plan(items, fresh, date, set, today, now) {
+    const n = date === today ? now : null, old = items.filter(i => i.date === date && !i.lock && !i.done && i.start != null && !(n !== null && i.start <= n));
+    const loose = [...fresh.filter(i => !i.lock), ...old.map(i => ({ ...i, start: null, near: i.near ?? i.start, was: i }))];
+    const base = [...items.filter(i => !old.includes(i)), ...fresh.filter(i => i.lock)], t0 = Date.now();
+    const run = (order, pad, first) => {
+      let L = base, cost = pad ? 0 : 120; const out = [], eat = order.filter(isEat).pop(), cook = order.find(isCook);
+      if (eat && cook && cook.near == null) { const rest = order.filter(x => x !== cook && x !== eat); order = first ? [eat, cook, ...rest] : [...rest, eat, cook]; }
+      for (const x of order) {
+        let it = { ...x, len: x.len + (isCook(x) ? 0 : pad) };
+        if (x === eat && first && x.near == null) it.near = first; // home cooking means lunch or dinner, not 8 in the morning
+        const e = x === cook && eat && L.find(i => i.id === eat.id);
+        if (e && x.near == null) it.near = e.start - it.len;
+        const m = slot(L, it, set, n);
+        if (m === null) { out.push(x); cost += x.out ? 1500 : 1000; continue; }
+        if (e && m + x.len > e.start) cost += 700;
+        if (it.near != null && x !== cook) cost += Math.min(400, Math.abs(m - it.near));
+        L = [...L, { ...it, start: m }];
+      }
+      const d = look(L, date, set, n);
+      if (d.noRest) cost += 500;
+      return { L, out, cost: cost + d.over * 5 };
+    };
+    const big = x => (x.out ? x.travel * 2 + x.ready : 0) + x.len;
+    const orders = [[...loose].sort((a, b) => (b.near != null) - (a.near != null) || big(b) - big(a)), loose, [...loose].sort((a, b) => big(b) - big(a)), [...loose].sort((a, b) => (a.near ?? 2e3) - (b.near ?? 2e3)), [...loose].sort((a, b) => big(a) - big(b))];
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 10; k++) orders.push(loose.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]));
+    let best = null;
+    const both = loose.some(isCook) && loose.some(isEat) ? [780, 1170, 0] : [0];
+    for (const o of orders) for (const first of both) for (const pad of [15, 0]) { if (best && Date.now() - t0 > 350) break; const r = run(o, pad, first); if (!best || r.cost < best.cost) best = r; }
+    const lens = new Map(loose.map(x => [x.id, x.len])), clean = ({ was, ...i }) => ({ ...i, len: lens.get(i.id) ?? i.len, near: was ? was.near : i.near });
+    let L = [...best.L.map(i => (loose.some(x => x.id === i.id) ? clean({ ...i, near: loose.find(x => x.id === i.id).near }) : i)), ...best.out.map(i => clean({ ...i, date: dayAdd(date, 1), start: null }))];
+    if (best.out.length) L = flow(L, dayAdd(date, 1), set, today, now).items;
+    return { items: L, moved: best.out };
   }
 
   // One tap: makes the day work with as few changes as possible. Agreed start times are never touched.
@@ -251,7 +311,7 @@ const Day = (() => {
     const name = s.replace(/\s+/g, ' ').trim().slice(0, 40);
     return { name: name ? name[0].toUpperCase() + name.slice(1) : '', date, start };
   }
-  return { look, slot, flow, fix, clock, read, iso, dayAdd, up5 };
+  return { look, slot, flow, plan, fix, clock, read, iso, dayAdd, up5 };
 })();
 if (typeof module !== 'undefined') module.exports = Day;
 </script>
@@ -267,12 +327,19 @@ const Sass = (() => {
     fixed: ["Fixed. You're welcome, N.", 'Sorted. Try to look surprised, N.', 'There, N. Was that so hard?'],
     done: ['Done, N. Now do nothing. Beautifully.', 'All done, N. Sofa. Go.', 'Look at you, N. Finished.'],
     empty: ['Suspiciously free, N', 'Nothing planned, N? Who are you?', 'A free day, N. Frame it.'],
+    pick: ["What's the plan, N?", 'Talk to me, N. What do we have?', 'Tell me everything, N.'],
+    ask: ['And how long really, N?', 'Be honest, N. I will know.', 'Realistically, N. Not optimistically.', 'Whatever you were about to say, N, add a bit.'],
+    Date: ['How long is he worth, N?', 'Take your time with this one, N.'], Friends: ['"Just one drink", N? Sure.', 'And when do you all actually leave, N?'], Shower: ['With or without the concert, N?'],
+    Shopping: ['"Just one thing", N? Right.'], Work: ['How long are they keeping you, N?'], Call: ['A quick call, N? Define quick.'], Study: ['Studying, N, or sitting near a book?'], Clean: ['Clean clean, N, or guests are coming clean?'], Gym: ['Look at you, N. How long?'], Dance: ['Show off, N. How long?'],
+    prep: ['How long do you take to get ready, N? The real number.'],
+    check: ['Did I get that right, N?', 'Read it back to me, N.'],
+    planned: ['Planned, N. You just have to show up.', 'All sorted, N. I even left you air.', 'Your day, N. Do not improve it.'],
     ready: ['And no, five more minutes is not a thing.', 'The outfit will not pick itself, N.', 'Start now and pretend you were always this organised.'],
     leave: ['Shoes. Keys. Go, N.', 'Out the door, N. The mirror agrees, you look great.', '"Almost ready" does not count, N.'],
     bed: ['Phone down, N. Yes, this phone.', 'Your bed called, N. It misses you.', 'Tomorrow can wait, N. That is its whole job.']
   };
   // Same situation, same line: it must not change while she is looking at it.
-  const say = (kind, seed = '') => { let h = 7; for (const c of kind + seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 15; const a = L[kind]; return a[(h >>> 0) % a.length].replace(/\bN\b/g, N); };
+  const say = (kind, seed = '') => { let h = 7; for (const c of kind + seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 15; const a = L[kind] || L.ask; return a[(h >>> 0) % a.length].replace(/\bN\b/g, N); };
   return { say, many: 6 };
 })();
 </script>
@@ -352,8 +419,8 @@ const Remind = (() => {
 // The screen. State in, picture out; every change goes through commit().
 (() => {
   const $ = s => document.querySelector(s), PX = 1.3, KEY = 'dayshape-1', { clock, iso, dayAdd } = Day;
-  const ICONS = [['Cook', '🍳', 45], ['Eat', '🍽️', 30], ['Study', '📚', 90], ['Work', '💼', 480, 1], ['Gym', '🏋️', 75, 1], ['Friends', '👯', 120, 1], ['Shower', '🚿', 20], ['Clean', '🧹', 45], ['Coffee', '☕', 60, 1], ['Shopping', '🛒', 45, 1], ['Dance', '💃', 60, 1], ['Date', '❤️', 120, 1], ['Call', '📞', 20], ['Nap', '😴', 30], ['Walk', '🚶', 40, 1], ['Doctor', '🩺', 45, 1], ['Laundry', '🧺', 20], ['Movie', '🎬', 120]];
-  const GUESS = [[/cook/i, 'Cook'], [/eat|breakfast|lunch|meal/i, 'Eat'], [/stud|homework|exam|read/i, 'Study'], [/work|office|meeting/i, 'Work'], [/gym|yoga|pilates|run|train/i, 'Gym'], [/friend|party|drinks|dinner|birthday/i, 'Friends'], [/shower|bath/i, 'Shower'], [/clean|tidy/i, 'Clean'], [/coffee|cafe/i, 'Coffee'], [/shop|market|grocer|pharmacy|bank/i, 'Shopping'], [/dance/i, 'Dance'], [/\bbf\b|boyfriend|date/i, 'Date'], [/call|phone/i, 'Call'], [/nap/i, 'Nap'], [/walk/i, 'Walk'], [/doctor|dentist|hair|nails/i, 'Doctor'], [/laundry/i, 'Laundry'], [/movie|film|netflix/i, 'Movie']];
+  const ICONS = [['Cook', '🍳', 45], ['Eat', '🍽️', 30], ['Study', '📚', 90], ['Work', '💼', 480, 1], ['Gym', '🏋️', 75, 1], ['Friends', '👯', 120, 1], ['Shower', '🚿', 20], ['Clean', '🧹', 45], ['Coffee', '☕', 60, 1], ['Shopping', '🛒', 45, 1], ['Dance', '💃', 60, 1], ['Date', '❤️', 120, 1], ['Call', '📞', 20], ['Nap', '😴', 30], ['Walk', '🚶', 40, 1], ['Doctor', '🩺', 45, 1], ['Laundry', '🧺', 20], ['Nails', '💅', 60, 1], ['Movie', '🎬', 120]];
+  const GUESS = [[/cook/i, 'Cook'], [/eat|breakfast|lunch|meal/i, 'Eat'], [/stud|homework|exam|read/i, 'Study'], [/work|office|meeting/i, 'Work'], [/gym|yoga|pilates|run|train/i, 'Gym'], [/friend|party|drinks|dinner|birthday/i, 'Friends'], [/shower|bath/i, 'Shower'], [/clean|tidy/i, 'Clean'], [/coffee|cafe/i, 'Coffee'], [/shop|market|grocer|pharmacy|bank/i, 'Shopping'], [/dance/i, 'Dance'], [/\bbf\b|boyfriend|date/i, 'Date'], [/call|phone/i, 'Call'], [/nap/i, 'Nap'], [/walk/i, 'Walk'], [/nails|hair|lashes|brows|salon/i, 'Nails'], [/doctor|dentist/i, 'Doctor'], [/laundry/i, 'Laundry'], [/movie|film|netflix/i, 'Movie']];
   let S = { items: [], know: {}, series: [], made: {}, set: { wake: 420, bed: 1380, rest: 45 }, at: 0 };
   let date = iso(new Date()), sel = null, drag = null, toastT, ref = null, saveT, mode = 'tray';
   try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
@@ -419,17 +486,22 @@ const Remind = (() => {
     S.items = r.items; persist();
   }
 
-  function add(name, o = {}) {
-    if (!name) return;
+  const fresh = (name, o = {}) => {
     const g = GUESS.find(([re]) => re.test(name)), base = ICONS.find(i => i[0] === name) || (g && ICONS.find(i => i[0] === g[1])) || [name, '⭐', 45];
     const k = S.know[key(name)] || {}, home = /\bhome\b|online|zoom/i.test(name);
-    const it = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e4), name, icon: base[1], date: o.date || date, start: o.start ?? null, len: k.len ?? base[2], out: k.out ?? (home ? false : Boolean(base[3])), travel: k.travel ?? 20, ready: k.ready ?? 30, lock: o.start != null, done: false };
+    const it = { id: 'p' + Date.now().toString(36) + Math.floor(Math.random() * 1e4), name, icon: base[1], date: o.date || date, start: o.start ?? null, len: k.len ?? base[2], out: k.out ?? (home ? false : Boolean(base[3])), travel: k.travel ?? 20, ready: k.ready ?? S.set.ready ?? 30, lock: o.start != null, done: false };
+    if (k.near != null && o.start == null) it.near = k.near;
+    return it;
+  };
+  function add(name, o = {}) {
+    if (!name) return;
+    const it = fresh(name, o), k = S.know[key(name)] || {};
     date = it.date; sel = null; mode = 'tray';
     commit(() => { S.items.push(it); });
     const now = item(it.id);
     if (now.date !== it.date) { toast(Sass.say('pushed', it.date + name) + ' ' + name + ' does not fit without losing sleep. It is on ' + dname(now.date).toLowerCase().replace(/^\w/, c => c.toUpperCase()) + '.', () => { S.items = S.items.filter(i => i.id !== it.id); persist(); draw(); }); return; }
-    // Only a new place needs an answer: how far is it.
-    if (now.out && k.travel == null) sel = it.id;
+    // Something new needs an answer once: how long, and how far.
+    if (k.len == null || (now.out && k.travel == null)) sel = it.id;
     draw(); show(it.id);
     const many = S.items.filter(i => i.date === now.date && !i.done).length;
     if (sel !== it.id) toast(name + ' at ' + clock(now.start) + (many >= Sass.many ? '. ' + many + ' things now.' + (date === today() ? ' ' + Sass.say('busy', now.date + many) : '') : ''), () => { S.items = S.items.filter(i => i.id !== it.id); S.items = flowAll(S.items, [date]).items; persist(); draw(); });
@@ -472,7 +544,7 @@ const Remind = (() => {
     });
     for (const id in old) if (!nodes[id]) old[id].remove();
     if (n !== null && n >= top0 && n < end) put('now', y(n));
-    if (!d.v.length) { const h = put('x', y(Math.max(wake, n ?? 0) + 60)); h.id = 'hint'; h.append(el('b', '', Sass.say('empty', date)), document.createTextNode('Tap something below. It lands at a good time, and you can drag it anywhere.')); }
+    if (!d.v.length) { const h = put('x', y(Math.max(wake, n ?? 0) + 60)); h.id = 'hint'; h.append(el('b', '', Sass.say('empty', date)), document.createTextNode('Tap Plan ' + (date === today() ? 'my day' : dname(date).replace('Tom', 'tom')) + ', tell me what you want to do, and I arrange it.')); }
     head(d, n);
     if (!drag) { tabs(); bottom(); }
   }
@@ -525,6 +597,7 @@ const Remind = (() => {
       else c.append(el('span', '', 'Want a reminder when to get ready and leave?'), btn('go soft', 'Later', () => { Remind.later(); draw(); toast('You can turn it on later: tap Bed in the day.'); }), btn('go', 'Turn on', flip(Remind.turnOn)));
       f.append(c);
     }
+    f.append(Object.assign(btn('go', 'Plan ' + (date === today() ? 'my day' : dname(date).replace('Tom', 'tom')), wizard), { id: 'mine' }));
     const t = el('div'); t.id = 'type';
     const inp = el('input'); inp.placeholder = 'or type: dentist 5pm'; inp.setAttribute('aria-label', 'Add something else'); inp.enterKeyHint = 'done'; inp.id = 'free';
     const go = () => { const parts = inp.value.split(/,|\n/).map(x => Day.read(x, today())).filter(x => x.name); inp.value = ''; inp.blur(); f.dataset.k = ''; parts.forEach(x => add(x.name, x)); };
@@ -536,7 +609,8 @@ const Remind = (() => {
     [...own, ...ICONS].map((x, k) => [x, (n[x[0]] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 24).forEach(([x]) => { const b = btn('', null, () => add(x[0]), 'Add ' + x[0]); b.append(el('u', '', x[1]), el('span', '', x[0])); tr.append(b); });
     f.append(tr); tr.scrollLeft = st;
   }
-  const picks = (label, list, val, fn) => { const w = el('div'); w.append(el('div', '', label)); w.firstChild.style.margin = '0 0 6px 2px'; const r = el('div', 'row'); (list.includes(val) || val == null ? list : [...list, val].sort((a, b) => a - b)).forEach(m => { const b = btn('ch', String(m), () => fn(m), label + ' ' + m); b.setAttribute('aria-pressed', m === val); r.append(b); }); w.append(r); return w; };
+  const short = m => (m < 60 ? m + 'm' : Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : ''));
+  const picks = (label, list, val, fn, say = String) => { const w = el('div'); w.append(el('div', '', label)); w.firstChild.style.margin = '0 0 6px 2px'; const r = el('div', 'row'); (list.includes(val) || val == null ? list : [...list, val].sort((a, b) => a - b)).forEach(m => { const b = btn('ch', say(m), () => fn(m), label + ' ' + m); b.setAttribute('aria-pressed', m === val); r.append(b); }); w.append(r); return w; };
   function panel(f, i) {
     const p = el('div'); p.id = 'panel';
     const a = el('div', 'ln'), known = S.know[key(i.name)]?.travel != null;
@@ -544,6 +618,7 @@ const Remind = (() => {
     ti.onblur = () => { const [h, m] = ti.value.split(':').map(Number); const v = h * 60 + m; if (Number.isFinite(v) && v !== i.start) { i = item(i.id); change(i.id, { start: v, lock: true }, i.name + ' at ' + clock(v)); } };
     time.style.width = '136px'; time.append(ti);
     a.append(el('strong', '', i.icon + ' ' + i.name), time, btn('go', 'OK', () => { sel = null; draw(); })); p.append(a);
+    p.append(picks('How long', i.len >= 240 ? [240, 360, 480, 540] : [30, 60, 90, 120, 180], S.know[key(i.name)]?.len != null ? i.len : null, m => { learn(i, { len: m }); change(i.id, { len: m }); }, short));
     if (i.out) p.append(picks('Minutes to get there', [5, 10, 20, 30, 45, 60], known ? i.travel : null, m => { learn(i, { travel: m }); change(i.id, { travel: m }); }));
     if (i.out && known) p.append(picks('Minutes to get ready', [0, 10, 20, 30, 45, 60], i.ready, m => { learn(i, { ready: m }); change(i.id, { ready: m }); }));
     const r = el('div', 'row'), hb = btn('ch', 'At home', () => { learn(i, { out: !i.out }); change(i.id, { out: !i.out }); }); hb.setAttribute('aria-pressed', !i.out);
@@ -552,6 +627,69 @@ const Remind = (() => {
     const w = btn('ch', 'Weekly', () => (i.sid ? unweek(i) : week(i))); w.setAttribute('aria-pressed', Boolean(i.sid));
     r.append(w, btn('ch del', 'Delete', () => { sel = null; commit(() => { S.items = S.items.filter(x => x.id !== i.id); }, i.name + ' deleted'); }));
     p.append(r); f.append(p);
+  }
+  // ---------- Plan my day: she says what, answers only what is new, and the day arranges itself ----------
+  const PART = [['Any time', null], ['Morning', 540], ['Afternoon', 870], ['Evening', 1140]], MEAL = [['Any time', null], ['Breakfast', 480], ['Lunch', 780], ['Dinner', 1170]];
+  function wizard() {
+    const w = $('#plan'), day0 = date; let day = date, chosen = [], extra = [], step = 'pick', at = 0, prep = false;
+    const close = () => { w.hidden = true; w.textContent = ''; $('header').inert = $('#view').inert = $('footer').inert = false; removeEventListener('keydown', esc); $('#mine')?.focus(); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    const know = i => S.know[key(i.name)] || {}, isNew = i => know(i).len == null || (i.out && know(i).travel == null);
+    const meal = i => /\beat\b|meal/i.test(i.name) && !i.out, evening = i => /friend|party|date|movie|drinks|\bbf\b/i.test(i.name) || i.icon === '❤️' || i.icon === '👯';
+    const make = (name, o = {}) => { const i = fresh(name, { ...o, date: day }), k = know(i); if (i.near == null && !i.lock && k.near === undefined && evening(i)) i.near = 1140; i.askLen = k.len == null; i.askGo = i.out && k.travel == null; return i; };
+    const when = i => (i.lock ? 'at ' + clock(i.start) : (meal(i) ? MEAL : PART).find(p => p[1] === (i.near ?? null))?.[0].toLowerCase() || 'any time');
+    const late = m => m != null && day === today() && nowM() > m + 150;
+    const page = (left, back, title, body, action, fn, off) => {
+      w.textContent = ''; const top = el('div', 'top'); top.append(btn('go soft', back ? 'Back' : 'Close', back || close), el('span', '', left)); if (back) top.append(btn('go soft', 'Close', close));
+      const b = el('div', 'in2'), h = el('h1', '', title); h.id = 'ph'; h.tabIndex = -1; b.append(h, ...body);
+      const foot = el('div', 'foot'), g = btn('go', action, fn); g.disabled = Boolean(off); foot.append(g); w.append(top, b, foot); return h;
+    };
+    const choice = (label, list, on, fn) => { const s = el('section'); s.append(el('h2', '', label)); const r = el('div', 'wrap'); list.forEach(([t, v]) => { const b = btn('ch', t, () => fn(v), label + ' ' + t); b.setAttribute('aria-pressed', on(v)); r.append(b); }); s.append(r); return s; };
+    const redraw = keep => { const s = keep ? w.querySelector('.in2').scrollTop : 0, h = ({ pick, ask, prep: ready, check })[step](); w.querySelector('.in2').scrollTop = s; if (!keep) h.focus({ preventScroll: true }); };
+    const next = () => { step = 'ask'; while (at < chosen.length && !chosen[at].open) at++; if (at >= chosen.length) step = prep || S.set.ready != null || !chosen.some(i => i.out && know(i).ready == null) ? 'check' : 'prep'; redraw(); };
+
+    function pick() {
+      const days = el('div', 'wrap'); [...new Set([today(), dayAdd(today(), 1), day0])].forEach(d => { const b = btn('ch', dname(d), () => { day = d; chosen.forEach(i => { i.date = d; }); redraw(true); }); b.setAttribute('aria-pressed', d === day); days.append(b); });
+      const count = {}; S.items.forEach(x => { count[x.name] = (count[x.name] || 0) + 1; });
+      const own = Object.keys(count).filter(x => !ICONS.some(c => c[0] === x)).map(x => [x, S.items.find(q => q.name === x).icon]);
+      const all = [...own, ...ICONS].filter(x => !extra.includes(x[0])).map((x, k) => [x, (count[x[0]] || 0) * 100 - k]).sort((a, b) => b[1] - a[1]).slice(0, 27).map(x => x[0]);
+      const g = el('div', 'grid');
+      [...extra.map(n => [n, chosen.find(i => i.name === n)?.icon || '⭐']), ...all].forEach(([n, ic]) => { const b = btn('', null, () => { chosen = chosen.some(i => i.name === n) ? chosen.filter(i => i.name !== n) : [...chosen, make(n)]; redraw(true); }, n); b.append(el('u', '', ic), el('span', '', n)); b.setAttribute('aria-pressed', chosen.some(i => i.name === n)); g.append(b); });
+      const o = el('div', 'own'), inp = el('input'); inp.placeholder = 'or type: nails 4pm'; inp.setAttribute('aria-label', 'Something else'); inp.enterKeyHint = 'done';
+      const more = () => { inp.value.split(/,|\n/).map(x => Day.read(x, today())).filter(x => x.name && !chosen.some(i => i.name === x.name)).forEach(x => { if (x.date) day = x.date; chosen.push(make(x.name, { start: x.start })); if (!ICONS.some(c => c[0] === x.name)) extra.unshift(x.name); }); chosen.forEach(i => { i.date = day; }); redraw(true); };
+      inp.onkeydown = e => { if (e.key === 'Enter') more(); }; o.append(inp, btn('go soft', 'Add', more));
+      return page('Pick all you want', null, Sass.say('pick', day), [days, o, g], chosen.length ? 'Next (' + chosen.length + ')' : 'Pick something first', () => { if (inp.value.trim()) return more(); chosen.forEach(i => { i.open = i.askLen || i.askGo; }); at = 0; prep = false; next(); }, !chosen.length);
+    }
+    function ask() {
+      const i = chosen[at], set = p => { Object.assign(i, p); redraw(true); }, steps = i.len >= 240 ? [240, 360, 480, 540] : [15, 30, 45, 60, 90, 120, 180, 240];
+      const base = GUESS.find(([re]) => re.test(i.name)), L = el('section'), row = el('div', 'len'), by = d => set({ len: Math.max(5, Math.min(840, i.len + d)), askLen: false });
+      L.append(el('h2', '', 'How long does it take?')); row.append(btn('', '−', () => by(-15), '15 minutes less'), el('b', '', i.askLen ? '?' : span(i.len)), btn('', '+', () => by(15), '15 minutes more')); L.append(row);
+      const r = el('div', 'wrap'); steps.forEach(m => { const b = btn('ch', span(m), () => set({ len: m, askLen: false })); b.setAttribute('aria-pressed', !i.askLen && i.len === m); r.append(b); }); L.append(r);
+      const W = choice('When?', [...(meal(i) ? MEAL : PART).filter(p => !late(p[1])), ['Exact time', 'at']], v => (v === 'at' ? i.lock : !i.lock && (i.near ?? null) === v), v => set(v === 'at' ? { lock: true, start: i.start ?? Math.min(1380, Day.up5(Math.max(i.near ?? 1080, day === today() ? nowM() + 60 : 0))) } : { lock: false, start: null, near: v }));
+      if (i.lock) { const l = el('label', 'ch'), t = el('input'); t.type = 'time'; t.value = clock(i.start); t.setAttribute('aria-label', 'Start time'); t.onchange = () => { const [h, m] = t.value.split(':').map(Number); if (Number.isFinite(h * 60 + m)) i.start = h * 60 + m; }; l.style.cssText = 'display:inline-block;width:150px;margin-top:10px;background:var(--panel)'; l.append(t); W.append(l); }
+      const G = choice('How far is it?', [['At home', 0], ...[5, 10, 20, 30, 45, 60].map(m => [m + ' min', m])], v => !i.askGo && (v === 0 ? !i.out : i.out && i.travel === v), v => set(v ? { out: true, travel: v, askGo: false } : { out: false, askGo: false }));
+      const open = chosen.filter(x => x.open), k = open.indexOf(i), last = k === open.length - 1;
+      const what = el('p', 'what', i.icon + ' ' + i.name);
+      const h = page(open.length > 1 ? k + 1 + ' of ' + open.length : '', () => { let b = at - 1; while (b >= 0 && !chosen[b].open) b--; if (b < 0) step = 'pick'; else at = b; redraw(); }, Sass.say(base && !i.edit ? base[1] : 'ask', i.name), [what, L, W, G], i.askLen ? 'How long first' : i.askGo ? 'And how far?' : last ? 'Done' : 'Next', () => { if (i.edit) { i.edit = false; chosen.forEach(x => { x.open = false; }); } at++; next(); }, i.askLen || i.askGo);
+      return h;
+    }
+    function ready() {
+      return page('Last question, only once', () => { step = 'pick'; redraw(); }, Sass.say('prep'), [choice('To get ready before going out', [0, 10, 20, 30, 45, 60, 90].map(m => [m ? m + ' min' : 'No time at all', m]), v => S.set.ready === v, v => { S.set.ready = v; chosen.forEach(i => { if (know(i).ready == null) i.ready = v; }); redraw(true); })], 'Next', () => { prep = true; step = 'check'; redraw(); }, S.set.ready == null);
+    }
+    function check() {
+      const rows = el('div', 'in2'); rows.style.cssText = 'padding:0;gap:8px;flex:none';
+      chosen.forEach((i, k) => { const b = btn('rev', null, () => { chosen.forEach(x => { x.open = false; }); i.open = i.edit = true; at = k; step = 'ask'; redraw(); }, 'Change ' + i.name), p = el('p'); p.append(el('b', '', i.name), el('span', '', span(i.len) + ', ' + when(i) + (i.out ? ', ' + i.travel + ' min away' : ', at home'))); b.append(el('u', '', i.icon), p, el('em', '', 'Change')); rows.append(b); });
+      return page(dname(day), () => { step = 'pick'; redraw(); }, Sass.say('check', day), [rows], 'Plan it', go);
+    }
+    function go() {
+      const before = JSON.stringify(S), add = chosen.map(({ askLen, askGo, open, edit, ...i }) => i);
+      add.forEach(i => learn(i, { len: i.len, out: i.out, near: i.lock ? know(i).near : i.near ?? null, ...(i.out ? { travel: i.travel, ready: i.ready } : {}) }));
+      const r = Day.plan(S.items, add, day, S.set, today(), nowM()); S.items = r.items; date = day; sel = null; mode = 'tray'; persist(); close(); $('#bottom').dataset.k = ''; draw();
+      const d = Day.look(S.items, day, S.set, nowFor(day)), names = r.moved.map(i => i.name).join(' and ');
+      if (d.v[0]) $('#view').scrollTop = Math.max(0, y(Math.min(...add.filter(i => item(i.id).date === day).map(i => { const x = d.v.find(v => v.i.id === i.id); return x ? x.from : 1e4; }))) - 30);
+      toast(names ? Sass.say('pushed', day + names) + ' ' + names + (r.moved.length > 1 ? ' do' : ' does') + ' not fit without losing sleep. Moved to ' + (day === today() ? 'tomorrow.' : 'the next day.') : d.clash || d.over || d.noRest ? 'Planned, but look up there, Josephine.' : Sass.say('planned', day + add.length), () => { const { know: k, set } = S; S = { ...JSON.parse(before), know: k, set }; persist(); draw(); });
+    }
+    $('header').inert = $('#view').inert = $('footer').inert = true; w.hidden = false; addEventListener('keydown', esc); redraw();
   }
   function week(i) {
     commit(() => {
