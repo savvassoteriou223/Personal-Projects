@@ -10,7 +10,7 @@ self.addEventListener('fetch', e => {
 });
 self.addEventListener('push', e => {
   let m = {}; try { m = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(m.title || 'Josephine\'s Day', { body: m.body || '', tag: m.tag || 'dayshape', icon: 'icon-192.png', badge: 'icon-192.png' }));
+  e.waitUntil(self.registration.showNotification(m.title || 'Dayshape', { body: m.body || '', tag: m.tag || 'dayshape', icon: 'icon-192.png', badge: 'icon-192.png' }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
