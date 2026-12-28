@@ -27,8 +27,8 @@ render.paper = paper
 M = 'music/'
 render.REELS = {
  '1-mon-fact': ([
-   slide_text([('4 to 10%', F(BLACK, 190), OR), ('of food bought by restaurants is wasted before it reaches a customer.', F(BLACK, 66), WH),
-               ('Source: FoodPrint', F(BOLD, 44), GR)], 4.0, label='FACT'),
+   # 28 Dec 2026: no other company or organisation is named in posts any more, so no quoted statistics
+   slide_text([('Food you paid for.', F(BLACK, 100), WH), ('In the bin.', F(BLACK, 130), OR), ('Do you know how much?', F(BOLD, 60), GR)], 4.0),
    kenburns('cafe-waste', 'Log every loss.', 3.0),
    end()], M + 'funk-s4.wav'),
  '2-tue-tip': ([
