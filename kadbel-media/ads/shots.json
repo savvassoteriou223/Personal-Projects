@@ -1,0 +1,21 @@
+{
+ "home": {
+  "file": "/home/claude/ad1/shots/home.jpg",
+  "tap": null
+ },
+ "count": {
+  "file": "/home/claude/ad1/shots/count.jpg",
+  "tap": [
+   338.6682692307692,
+   342.25961538461536
+  ]
+ },
+ "reports": {
+  "file": "/home/claude/ad1/shots/reports.jpg",
+  "tap": null
+ },
+ "gap": {
+  "file": "/home/claude/ad1/shots/gap.jpg",
+  "tap": null
+ }
+}
