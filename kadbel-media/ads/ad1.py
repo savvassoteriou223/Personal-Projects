@@ -1,4 +1,4 @@
-"""Greek ad 1 (28 Dec 2026): cafés, bars, restaurants in Cyprus and Greece. Text stays between 14% and 65% of the height, clear of Instagram's own buttons.
+"""Greek ad 1 (28 Dec 2026): cafés, bars, restaurants in Cyprus and Greece. Text stays between 14% and 65% of the height, clear of Instagram's own buttons. In the feed Meta shows only the middle 1350 px (285 to 1635): captions start at 345.
 Run: REELS_OUT=. python3 ad1.py [stills]"""
 import os,sys,json
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tools','reels2'))
@@ -7,11 +7,11 @@ from render import *
 A=os.path.dirname(os.path.abspath(__file__));TAP=json.load(open(A+'/shots.json')) if os.path.exists(A+'/shots.json') else {}
 def phone(name,cap,dur,tap=None,at=1.6,note=None,mark=None):
     c=Image.new('RGB',(W,H),BG);d=ImageDraw.Draw(c);f=F(BLACK,74)
-    for i,l in enumerate(wrap(cap,f,W-60)):d.text((W//2,285+i*94),l,font=f,fill=WH,anchor='mt')
-    pw=1000;ph=int(1920*pw/1080);x=(W-pw)//2;y=450
+    for i,l in enumerate(wrap(cap,f,W-60)):d.text((W//2,345+i*94),l,font=f,fill=WH,anchor='mt')
+    pw=1000;ph=int(1920*pw/1080);x=(W-pw)//2;y=510
     im=Image.open(f'{A}/{name}.jpg').convert('RGB').resize((pw,ph),Image.LANCZOS);m=Image.new('L',(pw,ph),0);ImageDraw.Draw(m).rounded_rectangle([0,0,pw-1,ph-1],36,fill=255)
     d.rounded_rectangle([x-3,y-3,x+pw+2,y+ph+2],38,fill=(52,52,52));c.paste(im,(x,y),m);k=pw/1080;base=np.array(c);N=text_layer([(note,F(BOLD,34),GR)]) if note else None
-    if N is not None:paste(base,N,0,385)
+    if N is not None:paste(base,N,0,445)
     def fr(t):
         o=base
         if tap and t>=at:
